@@ -34,7 +34,7 @@ button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--car
 .tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;white-space:nowrap}
 .empty{padding:44px 16px;text-align:center;color:var(--soft)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.tabs{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;width:100%;flex-wrap:wrap}
 .tabs button{background:none;border-color:transparent;color:var(--soft)}
 .tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
@@ -52,7 +52,7 @@ button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--car
 details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
 footer{margin-top:40px;font-size:13px;color:var(--soft);max-width:70ch}
-@media(max-width:800px){.top{grid-template-columns:1fr}.tabs{width:100%}.bar select{flex:1 1 44%;min-width:0}}
+@media(max-width:800px){.top{grid-template-columns:1fr}.bar select{flex:1 1 44%;min-width:0}}
 </style>
 </head>
 <body><div class="wrap">
