@@ -7,3 +7,5 @@
 !/lib.mjs
 !/track.mjs
 !/test.mjs
+!/build.mjs
+/site/data/finder.json

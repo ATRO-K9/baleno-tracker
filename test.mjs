@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { merge, toCar, parsePage, findModel, stats, priceDrops, markOdd } from './lib.mjs';
+import { fairPrices, resale } from './build.mjs';
+import { pick, verdict, readBudget, firstOffer, costOf3Years, moneyBuys } from './site/advice.js';
 
 const empty = { cars: [], checks: [] };
 const T = h => new Date(Date.UTC(2026, 11, 16, h)).toISOString();
@@ -53,4 +55,34 @@ test('fake prices are marked, old cheap cars are not', () => {
   const cars = [c(2020, 8e6), c(2021, 9e6), c(2021, 85e5), c(2020, 5e5), c(1985, 4e5), c(2020, 1234)];
   markOdd(cars);
   assert.deepEqual(cars.map(x => !!x.odd), [false, false, false, true, false, true]);
+});
+
+const full = (id, year, km, p, title = `Honda Fit ${year}`) => ({ id, year, km, title, prices: [{ p }] });
+test('fair price comes from similar cars and not from the car itself', () => {
+  const cars = [1, 2, 3, 4, 5].map(i => full('c' + i, 2018, 60000, 8e6)).concat(full('cheap', 2018, 60000, 6e6));
+  const fair = fairPrices(cars, 'Honda Fit');
+  assert.equal(fair.get('cheap'), 8e6); assert.ok(fair.get('c1') < 8e6);
+  assert.equal(fairPrices(cars.slice(0, 5), 'Honda Fit').size, 0);
+});
+test('resale finds a 10% yearly loss, and says nothing when there is no pattern', () => {
+  const cars = []; for (let y = 2016; y <= 2025; y++) for (let i = 0; i < 2; i++) cars.push(full(y + '' + i, y, 1, 1e7 * 0.9 ** (2026 - y)));
+  assert.equal(resale(cars, 2026).loss, 0.1);
+  assert.equal(resale(cars.map((c, i) => full(c.id, c.year, 1, i % 4 < 2 ? 5e6 : 9e6)), 2026).loss, null);
+  assert.equal(resale(cars.slice(0, 4), 2026).loss, null);
+});
+test('budget can be rupees or lakhs', () => {
+  assert.equal(readBudget('7,500,000'), 75e5); assert.equal(readBudget('75'), 75e5); assert.equal(readBudget('75 lakhs'), 75e5); assert.equal(readBudget(''), null);
+});
+test('picks prefer good resale, and skip suspicious, over budget and import cars', () => {
+  const c = (key, price, fair, loss, more) => ({ key, name: key, price, fair, loss, km: 5e4, kmTypical: 5e4, condition: 'Used', ...more });
+  const cars = [c('keeps', 7e6, 7e6, 0.03), c('drops', 7e6, 7e6, 0.12), c('fake', 6e6, 9e6, 0.03), c('over', 9e6, 9e6, 0.01), c('import', 7e6, 7e6, 0.01, { condition: 'Import' }), c('unknown', 7e6, 7e6, null)];
+  assert.deepEqual(pick(cars, { budget: 75e5 }).map(x => x.key), ['keeps', 'drops']);
+  assert.equal(verdict(cars[2]), 'suspicious');
+  assert.equal(pick([1, 2, 3].map(() => cars[0]), { budget: 75e5 }).length, 1);
+  assert.equal(moneyBuys([1, 2, 3].map(() => cars[0]), { budget: 75e5 })[0].n, 3);
+});
+test('first offer and the 3 year cost', () => {
+  assert.equal(firstOffer({ price: 8e6, fair: 7e6 }), 6650000);
+  assert.equal(costOf3Years({ price: 1e7, fair: 1e7 }, 0.1), 271e4);
+  assert.equal(costOf3Years({ price: 9e6, fair: 1e7 }, 0), -5e5); // only half of the discount counts
 });
