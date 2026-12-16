@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2650000}],"id":"6ae8a4db090298969aae76ad","title":"Jeep Cherokee 1973","slug":"jeep-cherokee-1973-for-sale-badulla","year":1973,"km":224000,"town":"Badulla","shop":"","photo":"1b80e99c-69bd-44da-b07a-2dc6e5bfd593","posted":"2026-11-02T14:57:31.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2650000}],"id":"6ae8a4db090298969aae76ad","title":"Jeep Cherokee 1973","slug":"jeep-cherokee-1973-for-sale-badulla","year":1973,"km":224000,"town":"Badulla","shop":"","photo":"1b80e99c-69bd-44da-b07a-2dc6e5bfd593","posted":"2026-11-02T14:57:31.000Z","body":"SUV / 4x4","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":2650000,"min":2650000}]}

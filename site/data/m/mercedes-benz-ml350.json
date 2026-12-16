@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17900000}],"id":"6b1d52965acbd95f3eb0ac0d","title":"Mercedes Benz ML350 2010","slug":"mercedes-benz-ml350-ml-350-2010-for-sale-colombo","year":2010,"km":160355,"town":"Colombo","shop":"","photo":"aeca4dc3-8848-462a-a18a-5e5408f1893b","posted":"2026-12-12T13:56:38.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17900000}],"id":"6b1d52965acbd95f3eb0ac0d","title":"Mercedes Benz ML350 2010","slug":"mercedes-benz-ml350-ml-350-2010-for-sale-colombo","year":2010,"km":160355,"town":"Colombo","shop":"","photo":"aeca4dc3-8848-462a-a18a-5e5408f1893b","posted":"2026-12-12T13:56:38.000Z","body":"SUV / 4x4","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":17900000,"min":17900000}]}

@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6000000}],"id":"6b1b97d2cc9e6e62d357dc7f","title":"Subaru Impreza EJ15 2006","slug":"subaru-impreza-ej15-2006-for-sale-colombo","year":2006,"km":100000,"town":"Colombo","shop":"Suren Auto Mart","photo":"9c9ce0d3-ffd9-4f72-a8b7-a23e9b8a91bb","posted":"2026-12-11T06:27:30.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6000000}],"id":"6b1b97d2cc9e6e62d357dc7f","title":"Subaru Impreza EJ15 2006","slug":"subaru-impreza-ej15-2006-for-sale-colombo","year":2006,"km":100000,"town":"Colombo","shop":"Suren Auto Mart","photo":"9c9ce0d3-ffd9-4f72-a8b7-a23e9b8a91bb","posted":"2026-12-11T06:27:30.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":6000000,"min":6000000}]}

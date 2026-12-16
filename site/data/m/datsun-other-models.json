@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":450000}],"id":"6b00940267280cec88eeb1cd","title":"Datsun b211 Sany 1980","slug":"datsun-b211-sany-1980-for-sale-colombo","year":1980,"km":10000,"town":"Colombo","shop":"","photo":"539aa8e0-be2e-4488-ba54-ddc746ad07b6","posted":"2026-11-20T18:40:02.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":450000}],"id":"6b00940267280cec88eeb1cd","title":"Datsun b211 Sany 1980","slug":"datsun-b211-sany-1980-for-sale-colombo","year":1980,"km":10000,"town":"Colombo","shop":"","photo":"539aa8e0-be2e-4488-ba54-ddc746ad07b6","posted":"2026-11-20T18:40:02.000Z","body":"Saloon","condition":"Reconditioned"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":450000,"min":450000}]}

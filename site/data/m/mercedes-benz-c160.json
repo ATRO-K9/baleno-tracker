@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17500000}],"id":"6b1ba5bfa50b0c8f51e80434","title":"Mercedes Benz C160 2018","slug":"mercedes-benz-c160-2018-for-sale-colombo-16","year":2018,"km":64000,"town":"Colombo","shop":"K I A R A TRADING COMPANY (PVT) LTD","photo":"3bcf8256-2598-46e2-a81b-0183bc430416","posted":"2026-12-11T07:26:55.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17500000}],"id":"6b1ba5bfa50b0c8f51e80434","title":"Mercedes Benz C160 2018","slug":"mercedes-benz-c160-2018-for-sale-colombo-16","year":2018,"km":64000,"town":"Colombo","shop":"K I A R A TRADING COMPANY (PVT) LTD","photo":"3bcf8256-2598-46e2-a81b-0183bc430416","posted":"2026-12-11T07:26:55.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":17500000,"min":17500000}]}

@@ -1,4 +1,4 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14900000}],"id":"6b0fa9cebdb364811f48b22e","title":"Toyota Camry 2013","slug":"toyota-camry-2013-for-sale-gampaha-1","year":2013,"km":113000,"town":"Gampaha","shop":"","photo":"53bd9b63-b208-4fc0-a27e-a1f8ad430d04","posted":"2026-12-02T05:17:02.000Z"},
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6ab93487b56b5ef2bfe9aed2","title":"Toyota Camry 2003","slug":"toyota-camry-2003-for-sale-kandy-12","year":2003,"km":173300,"town":"Kandy","shop":"","photo":"b5a59e4c-5818-4eea-8b33-3f5a5e2dae02","posted":"2026-09-27T15:21:43.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14900000}],"id":"6b0fa9cebdb364811f48b22e","title":"Toyota Camry 2013","slug":"toyota-camry-2013-for-sale-gampaha-1","year":2013,"km":113000,"town":"Gampaha","shop":"","photo":"53bd9b63-b208-4fc0-a27e-a1f8ad430d04","posted":"2026-12-02T05:17:02.000Z","body":"Saloon","condition":"Used"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6ab93487b56b5ef2bfe9aed2","title":"Toyota Camry 2003","slug":"toyota-camry-2003-for-sale-kandy-12","year":2003,"km":173300,"town":"Kandy","shop":"","photo":"b5a59e4c-5818-4eea-8b33-3f5a5e2dae02","posted":"2026-09-27T15:21:43.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":10200000,"min":5500000}]}

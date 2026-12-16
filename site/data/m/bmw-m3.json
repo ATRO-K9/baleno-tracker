@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":150000000}],"id":"6b224b683db38095b0fd78a2","title":"BMW M3 CS 2023","slug":"bmw-m3-cs-2023-for-sale-colombo","year":2023,"km":12000,"town":"Colombo","shop":"Landmark Automobile","photo":"ba50bd7a-f559-45ef-8312-2034e546786b","posted":"2026-12-16T08:27:20.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":150000000}],"id":"6b224b683db38095b0fd78a2","title":"BMW M3 CS 2023","slug":"bmw-m3-cs-2023-for-sale-colombo","year":2023,"km":12000,"town":"Colombo","shop":"Landmark Automobile","photo":"ba50bd7a-f559-45ef-8312-2034e546786b","posted":"2026-12-16T08:27:20.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":150000000,"min":150000000}]}

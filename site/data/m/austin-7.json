@@ -1,4 +1,4 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6b1104880d17c17a6c90c613","title":"Austin 7 1929","slug":"austin-7-1929-for-sale-colombo-16","year":1929,"km":0,"town":"Colombo","shop":"Siva's Car Sales","photo":"ff71c0af-03d8-434c-a150-e9e9f4155063","posted":"2026-12-03T05:56:24.000Z"},
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5000000}],"id":"6b1100996961b1335147e2b7","title":"Austin 7 1939","slug":"austin-7-1939-for-sale-colombo-16","year":1939,"km":0,"town":"Colombo","shop":"Siva's Car Sales","photo":"2f08da06-6314-4d35-b525-d4411f5801f3","posted":"2026-12-03T05:39:37.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6b1104880d17c17a6c90c613","title":"Austin 7 1929","slug":"austin-7-1929-for-sale-colombo-16","year":1929,"km":0,"town":"Colombo","shop":"Siva's Car Sales","photo":"ff71c0af-03d8-434c-a150-e9e9f4155063","posted":"2026-12-03T05:56:24.000Z","body":"Saloon","condition":"Used"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5000000}],"id":"6b1100996961b1335147e2b7","title":"Austin 7 1939","slug":"austin-7-1939-for-sale-colombo-16","year":1939,"km":0,"town":"Colombo","shop":"Siva's Car Sales","photo":"2f08da06-6314-4d35-b525-d4411f5801f3","posted":"2026-12-03T05:39:37.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":5250000,"min":5000000}]}

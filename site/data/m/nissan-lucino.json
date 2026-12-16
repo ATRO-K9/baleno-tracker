@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2900000}],"id":"6af91ae706f689001274fc0d","title":"Nissan Lucino 1995","slug":"nissan-lucino-sunny-1995-for-sale-kurunegala","year":1995,"km":278000,"town":"Kurunegala","shop":"","photo":"9615a69d-c1ac-48bb-ba42-95abef5a59ec","posted":"2026-11-15T02:37:27.000Z"}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2900000}],"id":"6af91ae706f689001274fc0d","title":"Nissan Lucino 1995","slug":"nissan-lucino-sunny-1995-for-sale-kurunegala","year":1995,"km":278000,"town":"Kurunegala","shop":"","photo":"9615a69d-c1ac-48bb-ba42-95abef5a59ec","posted":"2026-11-15T02:37:27.000Z","body":"Saloon","condition":"Used"}
 ],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":2900000,"min":2900000}]}
