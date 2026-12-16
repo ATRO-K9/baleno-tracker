@@ -1,8 +1,6 @@
 name: Check ikman
 on:
-  schedule:
-    - cron: '17 * * * *'    # Baleno, every hour
-    - cron: '37 */6 * * *'  # all cars, every 6 hours
+  # cron-job.org starts the checks: Baleno every hour, all cars every 6 hours.
   workflow_dispatch:
     inputs:
       what:
@@ -34,7 +32,7 @@ jobs:
       # A code change only publishes the site. Only the timer and the Run button read ikman.
       - name: Read ikman
         if: github.event_name != 'push'
-        run: node track.mjs ${{ (github.event.schedule == '37 */6 * * *' || inputs.what == 'all') && 'all' || 'hourly' }}
+        run: node track.mjs ${{ inputs.what == 'all' && 'all' || 'hourly' }}
       - name: Save the new data
         if: github.event_name != 'push'
         run: |
