@@ -24,9 +24,21 @@
   <h1>Find a good car for your money</h1>
   <p class="sub" id="homelast"></p>
   <div class="ask">
-   <label class="big" for="budget">How much can you spend?</label>
-   <div class="money"><b>Rs</b><input id="budget" inputmode="numeric" autocomplete="off"><span id="lakhs"></span></div>
-   <div class="chips" id="quick" role="group" aria-label="Common budgets"></div>
+   <div class="seg" id="mode" role="group" aria-label="How will you pay?"><button data-mode="cash">Pay in full</button><button data-mode="lease">Lease</button></div>
+   <div id="cashbox">
+    <label class="big" for="budget">How much can you spend?</label>
+    <div class="money"><b>Rs</b><input id="budget" inputmode="numeric" autocomplete="off"><span id="lakhs"></span></div>
+    <div class="chips" id="quick" role="group" aria-label="Common budgets"></div>
+   </div>
+   <div id="leasebox" hidden>
+    <div class="fields">
+     <div><label class="big" for="ldown">Your down payment</label><div class="money"><b>Rs</b><input id="ldown" inputmode="numeric" autocomplete="off"></div></div>
+     <div><label class="big" for="lmonth">You can pay each month</label><div class="money"><b>Rs</b><input id="lmonth" inputmode="numeric" autocomplete="off"></div></div>
+     <div><label for="lyears">Lease time</label><select id="lyears"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="7">7 years</option></select></div>
+     <div><label for="lrate">Interest, % a year</label><input id="lrate" inputmode="decimal" autocomplete="off"></div>
+    </div>
+    <div class="reach" id="reach" aria-live="polite"></div>
+   </div>
    <div class="types" id="bodies" role="group" aria-label="Type of car"></div>
    <details id="filters"><summary>More choices</summary><div class="bar"><select id="fkm" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="ftown" aria-label="Town"></select><select id="fcond" aria-label="Condition"><option value="">Any condition</option><option>Used</option><option>Reconditioned</option><option>Brand New</option><option value="Import">Import or pre-order</option></select></div></details>
   </div></div></section>
@@ -57,7 +69,7 @@
 <div id="compare" hidden></div>
 </div>
 </main>
-<footer><div class="wrap foot"><details><summary>How we work out the numbers</summary><p>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale compares what older model years ask today, and the market can change. Prices that look wrong are left out. My cars and Compare are saved only in this browser. This site is not connected to ikman.lk.</p></details><button class="quiet" id="theme"></button></div></footer>
+<footer><div class="wrap foot"><details><summary>How we work out the numbers</summary><p>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale compares what older model years ask today, and the market can change. Prices that look wrong are left out. Lease instalments use a normal reducing-balance loan. They do not include insurance, fees or valuation. The 60% and 40% lease limits are from the Central Bank of Sri Lanka (Directions No. 1 and No. 3 of 2026) and use the professional valuation, not the asking price. My cars and Compare are saved only in this browser. This site is not connected to ikman.lk.</p></details><button class="quiet" id="theme"></button></div></footer>
 <div id="tray" hidden></div>
 <script type="module" src="app.js"></script>
 </body></html>

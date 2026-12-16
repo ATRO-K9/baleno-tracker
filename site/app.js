@@ -1,4 +1,4 @@
-import { unpack, deal, verdict, worthIn, costOf3Years, firstOffer, readBudget, pick, moneyBuys, daysOnSale } from './advice.js';
+import { unpack, deal, verdict, worthIn, costOf3Years, firstOffer, readBudget, pick, moneyBuys, daysOnSale, leaseShare, leaseLimit, leaseOf, readMonthly } from './advice.js';
 const $=id=>document.getElementById(id), DAY=864e5;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>n?'Rs '+Math.round(n).toLocaleString('en'):'No price';
@@ -6,7 +6,7 @@ const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short
 const time=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Colombo'});
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),f=(n,w)=>`${n} ${w}${n===1?'':'s'} ago`;return m<1?'just now':m<60?f(m,'minute'):m<1440?f(Math.floor(m/60),'hour'):f(Math.floor(m/1440),'day')};
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const about=n=>n?rs(Math.round(n/1e4)*1e4):'No price';
+const about=(n,step=1e4)=>n?rs(Math.round(n/step)*step):n===0?'Rs 0':'No price';
 const getJson=async f=>{const r=await fetch('data/'+f+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()};
 const num=n=>n.toLocaleString('en'), kms=n=>n==null?'km not given':num(n)+' km', pct=x=>(x*100).toFixed(1).replace('.0','')+'%';
 const store=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}}, keep=(k,v)=>localStorage[k]=JSON.stringify(v);
@@ -54,13 +54,24 @@ function reasons(c){
   if(c.dropped)out.push([`Seller dropped ${rs(c.dropped)}`]);
   if(c.kmTypical&&c.km>c.kmTypical*1.25)out.push(['Higher km than usual',1]);
   if(days>=45)out.push([`On sale for ${days} days, ask why`,1]);
+  if(leasing()&&today-c.year>10)out.push(['Over 10 years old. Some lenders say no',1]);
+  if(leasing()&&newUsed(c))out.push(['Ask when it was first registered',1]);
   return `<ul class="why">${out.map(([t,q])=>`<li class="${q?'ask-why':''}">${t}</li>`).join('')}</ul>`;
 }
 
 // ---- Home
 const SHAPES={'':'M4 20h5m12 0h22m12 0h5v-6l-9-3-9-7H22l-9 7-9 3v6','Hatchback':'M5 20h4m12 0h22m12 0h3v-7l-5-9H27l-11 8-11 3v5','Saloon':'M3 20h6m12 0h22m12 0h6v-6l-11-2-9-7H25l-9 7-13 2v6','SUV / 4x4':'M4 20h5m12 0h22m12 0h5V11l-4-8H22l-7 8-11 2v7','MPV':'M4 20h5m12 0h22m12 0h5V5l-3-3H20l-9 10-7 2v6','Station wagon':'M3 20h6m12 0h22m12 0h6V9l-4-5H25l-9 7-13 2v7'};
 const shape=b=>`<svg viewBox="0 0 64 28" aria-hidden="true"><path d="${SHAPES[b]}"/><circle cx="15" cy="21" r="5"/><circle cx="49" cy="21" r="5"/></svg>`;
-const want={budget:75e5,body:'',km:0,town:'',condition:'',...store('want',{})};
+const want={mode:'cash',budget:75e5,body:'',km:0,town:'',condition:'',...store('want',{})};
+want.lease={down:3e6,monthly:1e5,years:5,rate:15,...want.lease};
+// A nearly new used car may be registered for under a year, and then only 40% can be leased.
+const newUsed=c=>c.condition==='Used'&&c.year>=today-2;
+const leasing=()=>want.mode==='lease', today=new Date().getFullYear();
+const perMonth=c=>leasing()?`<p class="permonth">About ${about(leaseOf(c,want.lease).month,100)} a month for ${want.lease.years} years</p>`:'';
+function reach(){
+  const l=want.lease,used=leaseLimit(l,.6),other=leaseLimit(l,.4);
+  $('reach').innerHTML=l.down&&l.monthly?`<p>You can look at used cars up to</p><strong>${about(used.price)}</strong><p>Reconditioned and brand new cars: up to ${about(other.price)}.</p><p class="soft">${used.by==='down'?'Your down payment sets this limit. By Central Bank rules, a lease covers up to 60% of a used car and 40% of an unregistered one.':'Your monthly amount sets this limit. A longer lease or a bigger down payment lets you go higher.'}</p>`:'<p>Type your down payment and what you can pay each month.</p>';
+}
 let pickTurn=0;
 async function advise(){
   keep('want',want);
@@ -68,10 +79,13 @@ async function advise(){
   $('quick').innerHTML=[30,50,75,100,150,250].map(l=>`<button data-l="${l}" aria-pressed="${want.budget===l*1e5}">${l} lakhs</button>`).join('');
   const bodies=['Hatchback','Saloon','SUV / 4x4','MPV','Station wagon'].filter(b=>cars.some(c=>c.body===b));
   $('bodies').innerHTML=bodies.length?[['','Any'],...bodies.map(b=>[b,b])].map(([v,l])=>`<button data-body="${esc(v)}" aria-pressed="${v===want.body}">${shape(v)}${esc(l)}</button>`).join(''):'';
-  const my=++pickTurn,best=want.budget?pick(cars,want):[],buys=want.budget?moneyBuys(cars,want).slice(0,8):[];
+  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.mode===want.mode);
+  $('cashbox').hidden=leasing();$('leasebox').hidden=!leasing();if(leasing())reach();
+  const f={...want,lease:leasing()?want.lease:null},ready=leasing()?want.lease.down&&want.lease.monthly:want.budget;
+  const my=++pickTurn,best=ready?pick(cars,f):[],buys=ready?moneyBuys(cars,f).slice(0,8):[];
   $('buys').innerHTML=buys.length?`<table><tr><th>Car</th><th>Usual year</th><th class="wide">Usual km</th><th>Resale</th><th class="wide">For sale</th></tr>${buys.map(b=>`<tr><td><a href="#${esc(b.key)}">${esc(b.name)}</a></td><td>${b.year||'-'}</td><td class="wide">${b.km==null?'-':num(Math.round(b.km/1e3)*1e3)}</td><td>${keepTag(b.loss)}</td><td class="wide">${b.n}</td></tr>`).join('')}</table>`:'<p class="empty">Not many cars near this price. Try another amount or fewer choices.</p>';
   if(!best.length){$('picks').innerHTML='<p class="empty" style="grid-column:1/-1">No good match yet. Try a little more money or fewer choices.</p>';return}
-  const draw=full=>$('picks').innerHTML=best.map((c,i)=>{const url=carUrl(c.key,c.id);return `<article class="car"><a class="pic" href="${url}" tabindex="-1">${photo(full?.[i],c.title)}${priceTag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(c.price)}</div><p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition.toLowerCase()):''}</p>${reasons(c)}<div class="acts"><a class="btn" href="${url}">See this car</a>${cmpBtn(c.key,c.id)}</div></div></article>`}).join('');
+  const draw=full=>$('picks').innerHTML=best.map((c,i)=>{const url=carUrl(c.key,c.id);return `<article class="car"><a class="pic" href="${url}" tabindex="-1">${photo(full?.[i],c.title)}${priceTag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(c.price)}</div>${perMonth(c)}<p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition.toLowerCase()):''}</p>${reasons(c)}<div class="acts"><a class="btn" href="${url}">See this car</a>${cmpBtn(c.key,c.id)}</div></div></article>`}).join('');
   draw();
   const full=await Promise.all(best.map(c=>modelFile(info.get(c.key)).then(d=>d.cars.find(x=>x.id===c.id)).catch(()=>null)));
   if(my===pickTurn)draw(full);
@@ -192,11 +206,27 @@ function one(id){
   const y3=f?costOf3Years(f,f.loss):null;
   $('one').innerHTML=`<div class="two"><div class="shot">${photo(c,c.title)}</div><div class="buy"><div class="bigprice">${rs(now(c))}</div>${c.removed||c.odd?tag(c):`<p class="verdict">${verdictLine(f)}</p>`}${f?.fair?meter(f):'<p class="soft" style="margin:10px 0">Not enough similar cars to work out a fair price.</p>'}<dl class="facts" style="margin:18px 0">${facts.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="acts"><a class="btn primary" href="${adUrl(c)}" target="_blank" rel="noopener">Open on ikman</a>${sale&&!c.odd?cmpBtn(meta.key,id):''}</div></div></div>
   <div class="panel" style="margin-bottom:20px"><h2>Price history</h2><p class="lead">${c.prices.length>1?`${move(total(c))} since we first saw this car on ${date(c.prices[0].t)}`:`No price change since we first saw this car on ${date(c.prices[0]?.t||meta.since)}`}</p><div class="chart" id="carchart"></div>${c.prices.length>1?history(c):''}</div>
-  <div class="two"><div class="panel"><h2>If you sell it later</h2>${y3!=null?`<dl class="facts"><dt>You pay</dt><dd>${rs(f.price)}</dd>${[1,2,3].map(n=>`<dt>May sell for after ${n} year${n>1?'s':''}</dt><dd>${rs(Math.min(f.price,worthIn(f,f.loss,n)))}</dd>`).join('')}<dt>Likely loss in 3 years</dt><dd>${y3>0?rs(y3):'Very little'}</dd></dl><p class="soft" style="margin-top:12px;font-size:13px">An estimate from what older ${esc(meta.name)} cars ask today. It does not include repairs, and the market can change.</p>`:'<p class="soft">There is no clear resale pattern for this car, so we do not want to guess.</p>'}</div>
+  ${sale&&!c.odd&&now(c)?'<div class="panel" id="lease" style="margin-bottom:20px"></div>':''}
+  <div class="two"><div class="panel"><h2>If you sell it later</h2>${y3!=null?`<dl class="facts"><dt>You pay</dt><dd>${rs(f.price)}</dd>${[1,2,3].map(n=>`<dt>May sell for after ${n} year${n>1?'s':''}</dt><dd>${rs(Math.min(f.price,worthIn(f,f.loss,n)))}</dd>`).join('')}<dt>Likely loss in 3 years</dt><dd>${y3>0?rs(y3):'Very little'}</dd></dl><p class="soft" style="margin-top:12px;font-size:13px">An estimate from what older ${esc(meta.name)} cars ask today. It does not include repairs or lease interest, and the market can change.</p>`:'<p class="soft">There is no clear resale pattern for this car, so we do not want to guess.</p>'}</div>
   <div class="panel"><h2>Talking about the price</h2>${f?.fair&&sale?`<p>A first offer you can try: <strong>${rs(firstOffer(f))}</strong></p><p class="soft" style="margin-top:8px">This is 5% under the ${f.price<f.fair?'asking':'fair'} price, a simple starting point. Lower it if the inspection finds problems.</p>`:'<p class="soft">We need a fair price before we can suggest an offer.</p>'}</div></div>
   <div class="panel" style="margin-bottom:32px"><h2 style="margin-bottom:16px">Before you buy</h2><ul class="checks">${ask.map(t=>`<li><label><input type="checkbox">${t}</label></li>`).join('')}</ul></div>
   ${near.length?`<div class="blockhead" style="margin-top:56px"><h2>Similar cars at a good or fair price</h2></div><div class="models"><table><tr><th>Car</th><th class="wide">Km</th><th>Price</th><th class="wide">Fair price</th><th></th></tr>${near.map(x=>`<tr><td><a href="${carUrl(x.key,x.id)}">${esc(x.title)}</a></td><td class="wide">${kms(x.km)}</td><td>${rs(x.price)}</td><td class="wide">${rs(x.fair)}</td><td>${cmpBtn(x.key,x.id)}</td></tr>`).join('')}</table></div>`:''}`;
 }
+
+// Lease sums for one car. Works for any car, also when the visitor chose to pay in full.
+function leaseBox(c,price){
+  const x={price,condition:c.condition},l={...want.lease,down:Math.min(price,Math.ceil(Math.max(want.lease.down,price*(1-leaseShare(x)))/1e4)*1e4)};
+  $('lease').innerHTML=`<h2>Lease this car</h2><div class="leasegrid"><div class="fields"><div><label for="cdown">Down payment (Rs)</label><input id="cdown" inputmode="numeric" autocomplete="off" value="${num(l.down)}"></div><div><label for="cyears">Lease time</label><select id="cyears">${[1,2,3,4,5,6,7].map(y=>`<option value="${y}" ${y===l.years?'selected':''}>${y} year${y>1?'s':''}</option>`).join('')}</select></div><div><label for="crate">Interest, % a year</label><input id="crate" inputmode="decimal" autocomplete="off" value="${l.rate}"></div></div><div id="leaseout" aria-live="polite"></div></div><p class="soft" style="margin-top:16px;font-size:14px">In December 2026 we saw bank rates of about 13.5% to 16%, and up to 20% at a finance company. Ask for your own rate. Insurance, fees and valuation are extra.</p>`;
+  const show=()=>{
+    const o=leaseOf(x,l);
+    $('leaseout').innerHTML=`<p class="soft">Each month</p><div class="bigmonth">${about(o.month,100)}</div><dl class="facts"><dt>Lease amount</dt><dd>${rs(o.loan)||'Rs 0'}</dd><dt>Total interest</dt><dd>${about(o.interest,1e3)}</dd><dt>You pay in total</dt><dd>${about(price+o.interest,1e3)}</dd></dl>${o.allowed?'':`<p class="notice">The down payment is too low. By Central Bank rules you need about ${about(o.minDown)} or more for this car.</p>`}${newUsed(c)?`<p class="notice">Ask when this car was first registered. If it is less than a year ago, only 40% can be leased, so you need about ${about(price*.6)} down.</p>`:''}${today-c.year>10?'<p class="notice">This car is over 10 years old. Some lenders do not lease cars this old, so ask first.</p>':''}`;
+  };
+  $('cdown').oninput=()=>{l.down=readBudget($('cdown').value)||0;show()};$('cdown').onchange=()=>{$('cdown').value=num(l.down)};
+  $('cyears').onchange=()=>{l.years=+$('cyears').value;show()};
+  $('crate').oninput=()=>{l.rate=readRate($('crate').value);show()};
+  show();
+}
+const readRate=t=>Math.min(60,Math.max(0,parseFloat(t)||0));
 
 // ---- Compare
 async function compare(){
@@ -204,7 +234,7 @@ async function compare(){
   if(!got.length)return '<p class="empty">No cars chosen yet. Press Compare on two or three cars you like.</p>';
   const row=(name,val,show,best)=>{const v=got.map(val),ok=v.filter(x=>x!=null),b=best&&ok.length>1&&new Set(ok).size>1?best(...ok):null;return `<tr><th scope="row">${name}</th>${v.map(x=>`<td><span class="${x!=null&&x===b?'best':''}">${x==null?'Not known':show(x)}</span></td>`).join('')}</tr>`},lo=Math.min,hi=Math.max;
   return `<div class="cmpwrap"><table class="cmp"><tr><td></td>${got.map(({c,m,id})=>`<td>${photo(c,c.title)}<p style="margin:8px 0"><a class="name" href="${carUrl(m.key,id)}">${esc(c.title)}</a></p><button data-remove="${esc(id)}">Remove</button></td>`).join('')}</tr>
-  ${row('Asking price',g=>g.f.price,rs,lo)}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>g.f.loss==null||!g.f.fair?null:Math.min(g.f.price,worthIn(g.f,g.f.loss,3)),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
+  ${row('Asking price',g=>g.f.price,rs,lo)}${leasing()?row(`Lease a month, ${want.lease.years} years`,g=>{const o=leaseOf({...g.f,condition:g.c.condition},want.lease);return o.allowed?Math.round(o.month/100)*100:null},rs,lo).replaceAll('Not known','Down payment too low'):''}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>g.f.loss==null||!g.f.fair?null:Math.min(g.f.price,worthIn(g.f,g.f.loss,3)),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
 }
 
 // ---- Pages
@@ -244,13 +274,13 @@ async function load(move){
       const d=await modelFile(m);if(my!==turn)return;
       const other=meta?.key!==m.key;meta=m;data=d;
       if(other){tab='sale';shown=60;for(const i of['year','max','km','town'])$(i).value=''}
-      if(id){const c=d.cars.find(x=>x.id===id);one(id);head('one',c?.title||m.name);if(c)carChart(c)}else{head('car',m.name);model()}
+      if(id){const c=d.cars.find(x=>x.id===id);one(id);head('one',c?.title||m.name);if(c)carChart(c);if($('lease'))leaseBox(c,now(c))}else{head('car',m.name);model()}
     }else{
       const v=VIEWS[key]||['home',''];meta=data=null;head(...v);
       fill('brand','All brands',[...new Set(models.map(m=>m.brand))].sort().map(x=>[x,x]));
       fill('ftown','Any town',[...new Set(cars.map(c=>c.town))].filter(Boolean).sort().map(x=>[x,x]));
       if(document.activeElement!==$('budget'))$('budget').value=want.budget?num(want.budget):'';
-      $('fkm').value=want.km||'';$('ftown').value=want.town;$('fcond').value=want.condition;if(want.km||want.town||want.condition)$('filters').open=true;
+      $('ldown').value=want.lease.down?num(want.lease.down):'';$('lmonth').value=want.lease.monthly?num(want.lease.monthly):'';$('lyears').value=want.lease.years;$('lrate').value=want.lease.rate;$('fkm').value=want.km||'';$('ftown').value=want.town;$('fcond').value=want.condition;if(want.km||want.town||want.condition)$('filters').open=true;
       if(v[0]==='home')advise();keeps();home();
     }
     if(move)scrollTo(0,0);
@@ -261,6 +291,11 @@ async function load(move){
 let typing;
 $('budget').oninput=()=>{want.budget=readBudget($('budget').value);clearTimeout(typing);typing=setTimeout(advise,250)};
 $('budget').onchange=()=>{if(want.budget)$('budget').value=num(want.budget)};
+const soon=()=>{clearTimeout(typing);typing=setTimeout(advise,250)};
+$('mode').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){want.mode=b.dataset.mode;advise()}};
+$('ldown').oninput=()=>{want.lease.down=readBudget($('ldown').value);soon()};$('ldown').onchange=()=>{if(want.lease.down)$('ldown').value=num(want.lease.down)};
+$('lmonth').oninput=()=>{want.lease.monthly=readMonthly($('lmonth').value);soon()};$('lmonth').onchange=()=>{if(want.lease.monthly)$('lmonth').value=num(want.lease.monthly)};
+$('lyears').onchange=()=>{want.lease.years=+$('lyears').value;advise()};$('lrate').oninput=()=>{want.lease.rate=readRate($('lrate').value);soon()};
 $('quick').onclick=e=>{const b=e.target.closest('[data-l]');if(b){want.budget=b.dataset.l*1e5;$('budget').value=num(want.budget);advise();$('quick').querySelector(`[data-l="${b.dataset.l}"]`).focus()}};
 $('bodies').onclick=e=>{const b=e.target.closest('[data-body]');if(b){want.body=b.dataset.body;advise();[...$('bodies').children].find(x=>x.dataset.body===want.body)?.focus()}};
 $('fkm').onchange=()=>{want.km=+$('fkm').value;advise()};$('ftown').onchange=()=>{want.town=$('ftown').value;advise()};$('fcond').onchange=()=>{want.condition=$('fcond').value;advise()};

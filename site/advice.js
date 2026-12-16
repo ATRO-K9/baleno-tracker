@@ -40,8 +40,38 @@ export function readBudget(text) {
   return n < 10000 ? n * 1e5 : n;
 }
 
+// ---- Leasing
+// Central Bank of Sri Lanka, Directions No. 1 and No. 3 of 2026: a lease can be up to 60% of
+// the value of a car registered for more than a year, and up to 40% for other private cars.
+export const leaseShare = c => c.condition === 'Used' ? 0.6 : 0.4;
+export const monthlyFor = (loan, rate, years) => {
+  const r = rate / 1200, n = years * 12;
+  return loan <= 0 ? 0 : r ? loan * r / (1 - (1 + r) ** -n) : loan / n;
+};
+export const loanFor = (monthly, rate, years) => {
+  const r = rate / 1200, n = years * 12;
+  return r ? monthly * (1 - (1 + r) ** -n) / r : monthly * n;
+};
+// The highest price someone can reach, and whether the down payment or the instalment stops them.
+export function leaseLimit(l, share) {
+  const byDown = l.down / (1 - share), byMonthly = l.down + loanFor(l.monthly, l.rate, l.years);
+  return { price: Math.min(byDown, byMonthly), by: byDown < byMonthly ? 'down' : 'monthly' };
+}
+export function leaseOf(c, l) {
+  const down = Math.min(l.down, c.price), loan = c.price - down, month = monthlyFor(loan, l.rate, l.years);
+  const minDown = c.price * (1 - leaseShare(c));
+  return { loan, month, minDown, allowed: down >= minDown - 1, interest: month * l.years * 12 - loan };
+}
+// "85" means Rs 85,000 a month; "1.2 lakhs" means Rs 120,000.
+export function readMonthly(text) {
+  const n = Number(String(text).replace(/[^\d.]/g, ''));
+  if (!n) return null;
+  return /la[kc]/i.test(text) ? n * 1e5 : n < 1000 ? n * 1000 : n;
+}
+const limit = (c, f) => f.lease ? leaseLimit(f.lease, leaseShare(c)).price : f.budget;
+
 export function filterCars(cars, f) {
-  return cars.filter(c => c.price <= f.budget
+  return cars.filter(c => c.price <= limit(c, f)
     && (!f.body || c.body === f.body)
     && (!f.km || (c.km != null && c.km <= f.km))
     && (!f.town || c.town === f.town)
@@ -52,7 +82,7 @@ export function filterCars(cars, f) {
 // bonus for low km. Only cars with a fair price and a clear resale number can win.
 export function pick(cars, f, count = 6) {
   const scored = filterCars(cars, f)
-    .filter(c => c.price >= f.budget * 0.7 && c.loss != null && ['below', 'fair'].includes(verdict(c)))
+    .filter(c => c.price >= limit(c, f) * 0.7 && c.loss != null && ['below', 'fair'].includes(verdict(c)))
     .map(c => {
       const km = c.kmTypical ? Math.max(-1, Math.min(1, (c.kmTypical - c.km) / c.kmTypical)) : 0;
       return { ...c, score: costOf3Years(c, c.loss) / c.price - 0.03 * km };
@@ -71,7 +101,7 @@ export function pick(cars, f, count = 6) {
 // Which models this money usually buys: cars from 85% to 100% of the budget.
 export function moneyBuys(cars, f) {
   const groups = {};
-  for (const c of filterCars(cars, f)) if (c.price >= f.budget * 0.85) (groups[c.key] ??= []).push(c);
+  for (const c of filterCars(cars, f)) if (c.price >= limit(c, f) * 0.85) (groups[c.key] ??= []).push(c);
   return Object.values(groups).filter(g => g.length >= 3).map(g => ({
     key: g[0].key, name: g[0].name, loss: g[0].loss, n: g.length,
     year: median(g.map(c => c.year).filter(Boolean)), km: median(g.map(c => c.km).filter(x => x != null)),

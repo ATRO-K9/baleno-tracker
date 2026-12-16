@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { merge, toCar, parsePage, findModel, stats, priceDrops, markOdd } from './lib.mjs';
 import { fairPrices, resale } from './build.mjs';
-import { pick, verdict, readBudget, firstOffer, costOf3Years, moneyBuys } from './site/advice.js';
+import { pick, verdict, readBudget, firstOffer, costOf3Years, moneyBuys, monthlyFor, loanFor, leaseLimit, leaseOf, readMonthly } from './site/advice.js';
 
 const empty = { cars: [], checks: [] };
 const T = h => new Date(Date.UTC(2026, 11, 16, h)).toISOString();
@@ -85,4 +85,22 @@ test('first offer and the 3 year cost', () => {
   assert.equal(firstOffer({ price: 8e6, fair: 7e6 }), 6650000);
   assert.equal(costOf3Years({ price: 1e7, fair: 1e7 }, 0.1), 271e4);
   assert.equal(costOf3Years({ price: 9e6, fair: 1e7 }, 0), -5e5); // only half of the discount counts
+});
+test('monthly instalment matches the standard loan formula', () => {
+  assert.equal(Math.round(monthlyFor(4e6, 15, 5)), 95160);
+  assert.equal(Math.round(loanFor(monthlyFor(4e6, 15, 5), 15, 5)), 4e6);
+  assert.equal(monthlyFor(6e5, 0, 5), 1e4);
+});
+test('lease limits: 60% for a used car, 40% for others', () => {
+  const l = { down: 3e6, monthly: 1e6, years: 5, rate: 15 };
+  assert.deepEqual(leaseLimit(l, 0.6), { price: 75e5, by: 'down' });
+  assert.equal(Math.round(leaseLimit(l, 0.4).price), 5e6);
+  assert.equal(leaseLimit({ ...l, monthly: 5e4 }, 0.6).by, 'monthly');
+  assert.equal(leaseOf({ price: 75e5, condition: 'Used' }, l).allowed, true);
+  assert.equal(leaseOf({ price: 75e5, condition: 'Reconditioned' }, l).allowed, false);
+  const c = (key, condition) => ({ key, name: key, price: 7e6, fair: 7e6, loss: 0.03, km: 1, condition });
+  assert.deepEqual(pick([c('a', 'Used'), c('b', 'Brand New')], { lease: l }).map(x => x.key), ['a']);
+});
+test('monthly amount can be typed short', () => {
+  assert.equal(readMonthly('85'), 85000); assert.equal(readMonthly('100,000'), 1e5); assert.equal(readMonthly('1.2 lakhs'), 12e4);
 });
