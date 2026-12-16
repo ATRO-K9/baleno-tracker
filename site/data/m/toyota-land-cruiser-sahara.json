@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":46,"avg":71761957,"min":15800000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":59750000}],"id":"6b224a68602814497b07d285","title":"Toyota Land Cruiser Sahara VX V8 2016","slug":"toyota-land-cruiser-sahara-vx-v8-2016-for-sale-colombo-14","year":2016,"km":282000,"town":"Colombo","shop":"Elegant Autos (Pvt) Ltd","photo":"29b84a54-6dec-48d1-ad43-63b951cea581","posted":"2026-12-16T08:23:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":95500000}],"id":"6b22351e5185a25d8c07d17f","title":"Toyota Land Cruiser Sahara DIESEL ZX V6 2024","slug":"toyota-land-cruiser-sahara-diesel-zx-v6-2024-for-sale-colombo","year":2024,"km":25000,"town":"Colombo","shop":"Benson Motors","photo":"d5e61220-673b-4f30-9285-2b1468566f1d","posted":"2026-12-16T06:52:14.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":49500000}],"id":"6b1a3a5222060f37e1f67a56","title":"Toyota Land Cruiser Sahara ZX V8 2015","slug":"toyota-land-cruiser-sahara-zx-v8-2015-for-sale-colombo-63","year":2015,"km":61000,"town":"Colombo","shop":"Carconnect ","photo":"67008f1a-a62d-43f9-a39e-a141fd7a3f49","posted":"2026-12-10T05:36:18.000Z"},
@@ -45,4 +45,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":46500000}],"id":"6ae9de40b6874dd0d3d4e121","title":"Toyota Land Cruiser Sahara V8 diesal d/spairwhe 2013","slug":"toyota-land-cruiser-sahara-v8-diesal-d-spairwhe-2013-for-sale-colombo","year":2013,"km":154000,"town":"Colombo","shop":"Sithuja Enterprises","photo":"ac404d49-9018-4d48-8b34-22bd87c759ae","posted":"2026-11-03T13:14:40.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":94000000}],"id":"6ae97e64e0f8d76f8b4ba1e9","title":"Toyota Land Cruiser Sahara LC300 2026","slug":"toyota-land-cruiser-sahara-lc300-2026-for-sale-colombo-5","year":2026,"km":0,"town":"Colombo","shop":"Dream Car","photo":"6139b8ad-d716-4496-a58b-7ba68bcf2e83","posted":"2026-11-03T06:25:40.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":44000000}],"id":"6ad3192dba120ab36114c87b","title":"Toyota Land Cruiser Sahara VX V8 2013","slug":"toyota-land-cruiser-sahara-vx-v8-2013-for-sale-colombo-6","year":2013,"km":282773,"town":"Colombo","shop":"","photo":"012c94b0-a5e6-4ee2-a665-b13b2111f876","posted":"2026-10-17T06:43:57.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":46,"avg":71761957,"min":15800000}]}

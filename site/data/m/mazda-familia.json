@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":35,"avg":2280882,"min":1020000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1100000}],"id":"6b20ffe6b3982c8709d73ee1","title":"Mazda Familia 1994","slug":"mazda-familia-1994-for-sale-puttalam","year":1994,"km":163259,"town":"Puttalam","shop":"","photo":"61094ed1-967c-42ef-9adf-109e4f55ca8b","posted":"2026-12-15T08:52:54.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3340000}],"id":"6b053aa42f26c76cf7a6a609","title":"Mazda Familia 323 4DR 2001","slug":"mazda-familia-323-4dr-2001-for-sale-colombo","year":2001,"km":180000,"town":"Colombo","shop":"Sell Fast | Piliyandala | Senvin ","photo":"fca97123-5ff5-4438-bdab-92f6471fdb02","posted":"2026-11-24T07:20:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3695000}],"id":"6b1ccee87b53fe68b3e60d23","title":"Mazda Familia 1999","slug":"mazda-familia-1999-for-sale-colombo-121","year":1999,"km":155980,"town":"Colombo","shop":"BUSINESS LANKA CAR SALE","photo":"c524c6d7-802f-4dfd-a5e4-0b1a5e8d241f","posted":"2026-12-12T04:34:48.000Z"},
@@ -34,4 +34,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1100000}],"id":"6ae04c56ba07d96ff27f8e8e","title":"Mazda Familia 1983","slug":"mazda-familia-wagon-1983-for-sale-gampaha","year":1983,"km":361200,"town":"Gampaha","shop":"","photo":"ee21df37-f104-4081-b2ce-e5a07ddf84b1","posted":"2026-10-27T07:01:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4250000}],"id":"6ad87b5197fb7a7232a3d76a","title":"Mazda Familia BJ5P 2000","slug":"mazda-familia-bj5p-2000-for-sale-colombo-1","year":2000,"km":182254,"town":"Colombo","shop":"","photo":"c94d2bc4-979a-446e-935b-30efc52e804c","posted":"2026-10-21T08:44:01.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1850000}],"id":"6ad7140452834fea9ecdb770","title":"Mazda Familia BF3V 2001","slug":"mazda-familia-bf3v-2001-for-sale-puttalam","year":2001,"km":180000,"town":"Puttalam","shop":"","photo":"34ed4ced-1b92-42ad-ad1c-67ec46636564","posted":"2026-10-20T07:11:00.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":35,"avg":2280882,"min":1020000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":43,"avg":13073023,"min":11400000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13250000}],"id":"6b2209bc62b92ac12cbdfb41","title":"Toyota CHR NGX10 2018","slug":"toyota-chr-ngx10-2018-for-sale-anuradhapura-1","year":2018,"km":66000,"town":"Anuradhapura","shop":"Danidu Motors","photo":"db81eb6b-7657-4ddb-b658-b550d1477057","posted":"2026-12-16T03:47:08.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16050000}],"id":"6b08fee887a38a0c9a36184f","title":"Toyota CHR 2023","slug":"toyota-chr-2023-for-sale-gampaha-5","year":2023,"km":12000,"town":"Gampaha","shop":"Sell Fast | Mahara | aDZSoon Advertising","photo":"d9846488-97ae-49d6-a256-c50231b552ee","posted":"2026-11-27T03:54:16.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14500000}],"id":"6b1b8d5826297634eae8032c","title":"Toyota CHR 2019","slug":"toyota-chr-2019-for-sale-kalutara-8","year":2019,"km":71607,"town":"Kalutara","shop":"","photo":"060f36f5-f36b-4e48-8a15-4dbe056884d3","posted":"2026-12-11T05:42:48.000Z"},
@@ -42,4 +42,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13500000}],"id":"6ad9802c9551583ac5aebd4d","title":"Toyota CHR NGX 10 2019","slug":"toyota-chr-ngx-10-2019-for-sale-gampaha","year":2019,"km":69635,"town":"Gampaha","shop":"Sell Fast | Gampaha Town","photo":"1c61a933-13cc-491c-89e4-94ac34f64f04","posted":"2026-10-22T03:17:00.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13600000}],"id":"6a88271301cabad3b87a969f","title":"Toyota CHR NGX 10 2018","slug":"toyota-chr-ngx-10-2018-for-sale-mullativu","year":2018,"km":76000,"town":"Mullativu","shop":"","photo":"3c04da0d-ad00-46ba-aa63-317ac71b43c7","posted":"2026-08-21T10:23:15.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13800000}],"id":"6ad718800296e4629dddf994","title":"Toyota CHR NGX10 Turbo 2019","slug":"toyota-chr-ngx10-turbo-2019-for-sale-colombo","year":2019,"km":79950,"town":"Colombo","shop":"Telemarketing","photo":"777e25bf-825e-45a3-9dbc-7dea4fdceb11","posted":"2026-10-20T07:30:08.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":43,"avg":13073023,"min":11400000}]}

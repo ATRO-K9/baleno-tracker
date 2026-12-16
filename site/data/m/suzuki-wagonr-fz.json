@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":38,"avg":6603947,"min":5400000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6690000}],"id":"6b222e7de950bba091d3b017","title":"Suzuki Wagon R FZ 2017","slug":"suzuki-wagon-r-fz-2017-for-sale-colombo-2230","year":2017,"km":87210,"town":"Colombo","shop":"Jaydee Automobiles","photo":"d1b41708-f477-4fb0-8c42-853741e417d4","posted":"2026-12-16T06:23:57.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6775000}],"id":"6b20e1623a8a4acf7d6e5c25","title":"Suzuki Wagon R FZ Safety 55S 2018","slug":"suzuki-wagon-r-fz-safety-55s-2018-for-sale-colombo","year":2018,"km":122000,"town":"Colombo","shop":"","photo":"0dbdf001-0aa9-4173-9e2f-6ce291b521fa","posted":"2026-12-15T06:42:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6250000}],"id":"6b1e8768524ea572f493673d","title":"Suzuki Wagon R FZ Safety Hybrid 2017","slug":"suzuki-wagon-r-fz-safety-hybrid-2017-for-sale-colombo-2","year":2017,"km":196000,"town":"Colombo","shop":"","photo":"d4f3365c-b622-4e62-b9f4-7f678d06c278","posted":"2026-12-13T11:54:16.000Z"},
@@ -37,4 +37,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7090000}],"id":"6adf103e50d06bde27a556da","title":"Suzuki Wagon R FZ 2017","slug":"suzuki-wagon-r-fz-2017-for-sale-colombo-2212","year":2017,"km":69137,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"44fb0778-60f2-419a-b2b5-bb12dd928351","posted":"2026-10-26T08:33:02.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6975000}],"id":"6adc834a50878de61564c439","title":"Suzuki Wagon R FZ 2018","slug":"suzuki-wagon-r-fz-2018-for-sale-colombo-1303","year":2018,"km":76019,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"33f674ad-faa6-4c7a-ab30-7ae30d055f23","posted":"2026-10-24T10:07:06.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6575000}],"id":"6ad77c97c80cde17804da329","title":"Suzuki Wagon R FZ 2018","slug":"suzuki-wagon-r-fz-2018-for-sale-jaffna-1","year":2018,"km":105430,"town":"Jaffna","shop":"","photo":"1acf9ac5-1b73-456e-8a8d-04179bbe1987","posted":"2026-10-20T14:37:11.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":38,"avg":6603947,"min":5400000}]}

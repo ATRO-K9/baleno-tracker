@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":24,"avg":7638125,"min":4095000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6650000}],"id":"6b21951c77dc84eb9ef6eb9e","title":"Hyundai Tucson 2011","slug":"hyundai-tucson-2011-for-sale-colombo-1043","year":2011,"km":135000,"town":"Colombo","shop":"S.S.AUTO TRADING ","photo":"1273f154-747a-4fac-bd6f-92224f320a6f","posted":"2026-12-15T19:29:32.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7600000}],"id":"6b2155ad6df5bae7f4e9cb59","title":"Hyundai Tucson 2013","slug":"hyundai-tucson-2013-for-sale-gampaha-4","year":2013,"km":194000,"town":"Gampaha","shop":"","photo":"6ab9bc2c-ad5a-491f-aa5a-10b6b0723495","posted":"2026-12-15T14:58:53.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7900000}],"id":"6b0801fb985bff78c1499f78","title":"Hyundai Tucson 2014","slug":"hyundai-tucson-suv-2014-for-sale-colombo","year":2014,"km":172000,"town":"Colombo","shop":"","photo":"737f5156-55e7-4519-aae6-656143b1e7ec","posted":"2026-11-26T09:55:07.000Z"},
@@ -23,4 +23,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6000000}],"id":"6ad8ae621979a5dc1ce7ad21","title":"Hyundai Tucson 2011","slug":"hyundai-tucson-2011-for-sale-kalutara","year":2011,"km":189000,"town":"Kalutara","shop":"","photo":"bebd7a8c-45fb-4c3f-b789-2cff0322b57e","posted":"2026-10-21T12:21:54.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5975000}],"id":"6ad59bea099003a6ad996741","title":"Hyundai Tucson 2007","slug":"hyundai-tucson-2007-for-sale-colombo-31","year":2007,"km":100000,"town":"Colombo","shop":" Dammika Motor Traders","photo":"db85b514-0aa3-4b04-96e2-62320aa6dac8","posted":"2026-10-19T04:26:18.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7350000}],"id":"6ad4f343e17a050c0215c37d","title":"Hyundai Tucson 2012","slug":"hyundai-tucson-2012-for-sale-gampaha-24","year":2012,"km":138000,"town":"Gampaha","shop":"","photo":"2c8ebe4a-6ab3-4f77-8cc1-bdc816934e89","posted":"2026-10-18T16:26:43.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":24,"avg":7638125,"min":4095000}]}

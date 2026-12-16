@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":8450000,"min":3075000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8575000}],"id":"6b1bde780fbee58868669d8f","title":"Suzuki Vitara Turbo boost 2019","slug":"suzuki-vitara-turbo-boost-2019-for-sale-colombo-1","year":2019,"km":99000,"town":"Colombo","shop":"HSL Cars","photo":"5a09c2ce-72c0-4a7b-b839-a7aab42fcb74","posted":"2026-12-11T11:28:56.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8600000}],"id":"6b015208fd0669390c133a0b","title":"Suzuki Vitara 2019","slug":"suzuki-vitara-2019-for-sale-colombo-231","year":2019,"km":98000,"town":"Colombo","shop":"","photo":"4dc7ec55-3144-4c9f-89cb-5a04ce3f771e","posted":"2026-11-21T08:10:48.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8900000}],"id":"6b20f44ebea1d5903d955d4b","title":"Suzuki Vitara 2014","slug":"suzuki-vitara-2014-for-sale-colombo-5","year":2014,"km":140000,"town":"Colombo","shop":"Telemarketing","photo":"78077f1a-0507-4c36-8f54-1c49708d1ca8","posted":"2026-12-15T08:03:26.000Z"},
@@ -9,4 +9,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3450000}],"id":"6afac53486a3e3ecf0130b63","title":"Suzuki Vitara 2000","slug":"suzuki-vitara-2000-for-sale-kurunegala","year":2000,"km":130000,"town":"Kurunegala","shop":"","photo":"1dfee944-27d0-4e20-90d8-dcd615170271","posted":"2026-11-16T08:56:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9200000}],"id":"6adc46f4b02798c76cea20be","title":"Suzuki Vitara 1.6L 4x4 Full option 2016","slug":"suzuki-vitara-16l-4x4-full-option-2016-for-sale-colombo","year":2016,"km":54000,"town":"Colombo","shop":"Telemarketing","photo":"20c54fda-a147-4e62-8537-010a53d49761","posted":"2026-10-24T05:49:40.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9500000}],"id":"6adc6a54c09638612f54418a","title":"Suzuki Vitara 2019","slug":"suzuki-vitara-2019-for-sale-colombo-225","year":2019,"km":52000,"town":"Colombo","shop":"Telemarketing","photo":"9d9e522f-c05e-44dd-bd8b-f3389a1c56c0","posted":"2026-10-24T08:20:36.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":8450000,"min":3075000}]}

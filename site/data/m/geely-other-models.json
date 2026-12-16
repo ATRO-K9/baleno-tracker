@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":10650000,"min":2800000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":18500000}],"id":"6ae450d4b7a36da0b26a7581","title":"Geely Riddara RD6 2025","slug":"geely-riddara-rd6-2025-for-sale-colombo","year":2025,"km":616,"town":"Colombo","shop":"","photo":"489713bf-cbd7-4097-aa80-0a2a9332e878","posted":"2026-10-30T08:09:56.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2800000}],"id":"6ad59053a1f1c923c5c3b448","title":"Geely 2012","slug":"geely-2012-for-sale-colombo-1","year":2012,"km":109000,"town":"Colombo","shop":"","photo":"5009189e-cb35-41e7-aa0b-e166d444d0fd","posted":"2026-10-19T03:36:51.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":10650000,"min":2800000}]}

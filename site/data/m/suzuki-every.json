@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":43,"avg":8510930,"min":1750000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9850000}],"id":"6b2234cab7dec1b58507d183","title":"Suzuki Every DA17 ● WAGON 2026","slug":"suzuki-every-da17-wagon-2026-for-sale-colombo-11","year":2026,"km":0,"town":"Colombo","shop":"Classic Car Sale","photo":"90bc4799-06c7-4e70-957d-78fdc24043f5","posted":"2026-12-16T06:50:50.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8350000}],"id":"6b222165adeb3779f5eaa26e","title":"Suzuki Every DA17V join 2026","slug":"suzuki-every-da17v-join-2026-for-sale-colombo-2","year":2026,"km":230,"town":"Colombo","shop":"Empire Motors","photo":"c316c186-b7fa-43b0-906e-01bc78aba377","posted":"2026-12-16T05:28:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8650000}],"id":"6b113adb3c225b90ad965e82","title":"Suzuki Every Join DA18V Facelift 2026","slug":"suzuki-every-join-da18v-facelift-2026-for-sale-colombo-4","year":2026,"km":0,"town":"Colombo","shop":"Rihan Enterprises (Pvt) Ltd","photo":"7a92bbc5-e2d2-4c5a-9659-ca46c01f39d9","posted":"2026-12-03T09:48:11.000Z"},
@@ -42,4 +42,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6925000}],"id":"6af6e6d6371976ce99cb71da","title":"Suzuki Every pa 2024","slug":"suzuki-every-pa-2024-for-sale-colombo-64","year":2024,"km":18000,"town":"Colombo","shop":"","photo":"32b300ab-4976-4701-aa11-5e951299c380","posted":"2026-11-13T10:30:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7800000}],"id":"6aded8b529372be996a97bec","title":"Suzuki Every PA Limited 2026","slug":"suzuki-every-pa-limited-2026-for-sale-matara-5","year":2026,"km":0,"town":"Matara","shop":"Patlo Agencies (Pvt) Ltd","photo":"6d197c5a-67c6-491d-b716-157304ac3c42","posted":"2026-10-26T04:36:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6925000}],"id":"6ad6de59da854adab811c95f","title":"Suzuki Every 2024","slug":"suzuki-every-2024-for-sale-colombo-110","year":2024,"km":92000,"town":"Colombo","shop":"","photo":"ff0bbb0e-f9f0-4540-b866-9d59799b4e57","posted":"2026-10-20T03:22:01.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":43,"avg":8510930,"min":1750000}]}

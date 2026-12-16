@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":33,"avg":13119091,"min":11375000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11850000}],"id":"6af54c21f63313daccd8069a","title":"Nissan Almera 2025","slug":"nissan-almera-2025-for-sale-colombo-64","year":2025,"km":5000,"town":"Colombo","shop":"Target Automart","photo":"9f49301e-3911-4a40-8312-7d719e865360","posted":"2026-11-12T05:18:25.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11375000}],"id":"6b150a89d1aa6583ad157908","title":"Nissan Almera V L 2025","slug":"nissan-almera-v-l-2025-for-sale-colombo","year":2025,"km":5000,"town":"Colombo","shop":"","photo":"befae48b-032d-42a1-b6c5-e2330e10775f","posted":"2026-12-06T07:11:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11750000}],"id":"6b2117ac3ccedbeac4b6e30a","title":"Nissan Almera 2025","slug":"nissan-almera-2025-for-sale-gampaha-2","year":2025,"km":43000,"town":"Gampaha","shop":"","photo":"7787f14e-3f5b-4806-8aad-a6e1166ec369","posted":"2026-12-15T10:34:20.000Z"},
@@ -32,4 +32,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13000000}],"id":"6adc3b7a49052fbee3759d86","title":"Nissan Almera VL Grade 2025","slug":"nissan-almera-vl-grade-2025-for-sale-colombo-58","year":2025,"km":11500,"town":"Colombo","shop":"","photo":"7f7c5a43-9875-48e9-ab4f-6e14d521d69f","posted":"2026-10-24T05:00:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13500000}],"id":"6ad85a60efaf4132aa9c7d4a","title":"Nissan Almera 2026","slug":"nissan-almera-2020-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"","photo":"a17fb84e-c261-4744-b30f-8b1740232486","posted":"2026-10-21T06:23:28.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12000000}],"id":"6ad84f9f522398f4f658f246","title":"Nissan Almera 2025","slug":"nissan-almera-2025-for-sale-gampaha","year":2025,"km":3000,"town":"Gampaha","shop":"Sell Fast | Gampaha Town","photo":"80fa3d8d-d9d5-470a-8b2a-44fc1ef77a23","posted":"2026-10-21T05:37:35.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":33,"avg":13119091,"min":11375000}]}

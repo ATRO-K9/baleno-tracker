@@ -1,8 +1,8 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":6,"avg":2360833,"min":2000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2365000}],"id":"6b1f8f1a91b97fd599cc73b1","title":"Nissan FB13 1991","slug":"nissan-fb13-supersaloon-1991-for-sale-gampaha","year":1991,"km":116000,"town":"Gampaha","shop":"","photo":"e0aff2c7-85c5-4a10-a8af-56d7f7875b2c","posted":"2026-12-14T06:39:22.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2275000}],"id":"6b103ade7cc79052b4b17fa9","title":"Nissan FB13 1990","slug":"nissan-fb13-car-1990-for-sale-kandy","year":1990,"km":302400,"town":"Kandy","shop":"","photo":"31e3c58d-3a5a-4c55-ac49-787a7b74dd7a","posted":"2026-12-02T15:35:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2575000}],"id":"6b0989d2b3b1afd37864ebb0","title":"Nissan FB13 1992","slug":"nissan-fb13-1992-for-sale-gampaha-12","year":1992,"km":200200,"town":"Gampaha","shop":"","photo":"d2f2a301-0f2b-4021-b79e-2ff9df145186","posted":"2026-11-27T13:46:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2275000}],"id":"6b016b99947055628085e10b","title":"Nissan FB13 1990","slug":"nissan-fb13-super-saloon-1990-for-sale-ratnapura","year":1990,"km":100000,"town":"Ratnapura","shop":"","photo":"3ad3ac11-194b-4185-925b-ed6f0d5066e7","posted":"2026-11-21T09:59:53.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2000000}],"id":"6aeaf03e4643c376ae87d149","title":"Nissan FB13 1995","slug":"nissan-fb13-1995-for-sale-kalutara","year":1995,"km":250000,"town":"Kalutara","shop":"Sell Fast | Horana | Star Ad Creation","photo":"a4fee86f-b2a0-44e4-afa6-d6deee752689","posted":"2026-11-04T08:43:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2675000}],"id":"6ad88fd3a27a19892c8e491c","title":"Nissan FB13 FB14 1995","slug":"nissan-fb13-fb-14-1995-for-sale-kalutara","year":1995,"km":259973,"town":"Kalutara","shop":"","photo":"0f6952e6-ecca-4e11-86fe-ca7e4a055d7a","posted":"2026-10-21T10:11:31.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":6,"avg":2360833,"min":2000000}]}

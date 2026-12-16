@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":2768750,"min":2550000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2550000}],"id":"6b12060cc04c675a954e2a3c","title":"Micro Geely 2007","slug":"micro-geely-15-2007-for-sale-gampaha","year":2007,"km":165000,"town":"Gampaha","shop":"","photo":"9a3aedbd-8d64-4d44-af83-31932f95248b","posted":"2026-12-04T00:15:08.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2900000}],"id":"6affc71896ed40bec86b5200","title":"Micro Geely MX7 2012","slug":"micro-geely-mx7-2012-for-sale-colombo-39","year":2012,"km":194000,"town":"Colombo","shop":"","photo":"bb2f1e09-931e-4d48-ba01-7d2202558f17","posted":"2026-11-20T04:05:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2750000}],"id":"6af910d30e2c38d2f045921f","title":"Micro Geely 2012","slug":"micro-geely-2012-for-sale-gampaha-2","year":2012,"km":150000,"town":"Gampaha","shop":"","photo":"fe69fe63-d971-4f3d-a063-74dde7245209","posted":"2026-11-15T01:54:27.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2875000}],"id":"6aefc115701ca4a94236141e","title":"Micro Geely 2012","slug":"micro-geely-full-option-2012-for-sale-ampara","year":2012,"km":145000,"town":"Ampara","shop":"","photo":"e9db6e32-e4ba-42c3-8281-2d84055deb00","posted":"2026-11-08T00:23:49.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":2768750,"min":2550000}]}

@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":3000000,"min":3000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3000000}],"id":"6b08421c3045c8c2f53767db","title":"Nissan Cube 2000","slug":"nissan-cube-2000-for-sale-anuradhapura-1","year":2000,"km":180000,"town":"Anuradhapura","shop":"","photo":"dbade544-9bc2-4fe0-a646-619f5e11d3e5","posted":"2026-11-26T14:28:44.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":3000000,"min":3000000}]}

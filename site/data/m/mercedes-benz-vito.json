@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":20850000,"min":15800000}],"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":25900000}],"id":"69f073a311b87942bad60421","title":"Mercedes Benz Vito 2017","slug":"mercedes-benz-vito-2017-for-sale-colombo-8","year":2017,"km":82000,"town":"Colombo","shop":"DIMO Certified Pre-owned Vehicles","photo":"eb19c4b5-d71e-48b2-b233-70de10155849","posted":"2026-04-28T08:45:23.000Z"},
+{"cars":[
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":25900000}],"id":"69f073a311b87942bad60421","title":"Mercedes Benz Vito 2017","slug":"mercedes-benz-vito-2017-for-sale-colombo-8","year":2017,"km":82000,"town":"Colombo","shop":"DIMO Certified Pre-owned Vehicles","photo":"eb19c4b5-d71e-48b2-b233-70de10155849","posted":"2026-04-28T08:45:23.000Z","misses":1,"lastSeen":"2026-12-16T09:59:10.975Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15800000}],"id":"6aeac1e937d422a76c9c732d","title":"Mercedes Benz Vito diesel 2016","slug":"mercedes-benz-vito-diesel-2016-for-sale-colombo","year":2016,"km":198000,"town":"Colombo","shop":"","photo":"53952597-2ffc-4466-a82c-def0ef2e5a5d","posted":"2026-11-04T05:26:01.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":20850000,"min":15800000}]}

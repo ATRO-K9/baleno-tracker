@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":8,"avg":160812500,"min":68500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":175000000}],"id":"6b1ba8170fbee58868669b9d","title":"Mercedes Benz S580e AMG Line Premium + 2027","slug":"mercedes-benz-s580e-amg-line-premium-2027-for-sale-colombo-61","year":2027,"km":0,"town":"Colombo","shop":"ETM MOTORS","photo":"15c47daf-1b0e-4463-bc18-f002cb233da4","posted":"2026-12-11T07:36:55.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":175000000}],"id":"6b1ba775cc9e6e62d357dd3b","title":"Mercedes Benz S580e AMG Line Premium + 2027","slug":"mercedes-benz-s580e-amg-line-premium-2027-for-sale-colombo-60","year":2027,"km":0,"town":"Colombo","shop":"ETM MOTORS","photo":"e1361a37-9950-4521-9963-e03240c255a3","posted":"2026-12-11T07:34:13.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":229000000}],"id":"6b1b9aff37387b56b1d1bc7e","title":"Mercedes Benz S580e Maybach 2027","slug":"mercedes-benz-s580e-maybach-2027-for-sale-colombo-28","year":2027,"km":0,"town":"Colombo","shop":"ETM MOTORS","photo":"3da37e1b-f30d-47ea-8794-a140720b718d","posted":"2026-12-11T06:41:03.000Z"},
@@ -7,4 +7,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":148000000}],"id":"6a7c406f419c83b3a3f0ba34","title":"Mercedes Benz S580e AMG Line Premium 2025","slug":"mercedes-benz-s580e-amg-line-premium-2025-for-sale-gampaha","year":2025,"km":120,"town":"Gampaha","shop":"","photo":"b3a88fa8-d71d-46a6-8f3b-6718865c416d","posted":"2026-08-12T09:44:15.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":159500000}],"id":"6a1d57d52892f805ebd7e82f","title":"Mercedes Benz S580e AMG Premium Plus 3.0 2025","slug":"mercedes-benz-s580e-amg-premium-plus-30-2025-for-sale-colombo-1","year":2025,"km":0,"town":"Colombo","shop":"Finest Motor Trading Pvt Ltd","photo":"f983ee2a-ddd0-4429-a90c-1dcae26bfc27","posted":"2026-06-01T09:58:45.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":159500000}],"id":"6a1d54de4c2e8b0dae104295","title":"Mercedes Benz S580e AMG Premium Plus 3.0 2025","slug":"mercedes-benz-s580e-amg-premium-plus-30-2025-for-sale-colombo","year":2025,"km":0,"town":"Colombo","shop":"Finest Motor Trading Pvt Ltd","photo":"4bf86ccf-9b39-4043-b133-d564730a9609","posted":"2026-06-01T09:46:06.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":8,"avg":160812500,"min":68500000}]}

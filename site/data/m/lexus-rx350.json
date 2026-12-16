@@ -1,5 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":41633333,"min":8400000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":58500000}],"id":"6aca6d0b60ad6344955e2db9","title":"Lexus RX350 h Version L 2026","slug":"lexus-rx350-h-version-l-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"","photo":"837d7ca1-6645-4ed3-aada-a9ae5d4c8220","posted":"2026-10-10T16:51:23.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":58000000}],"id":"6ab89bc23c4514590efb1b90","title":"Lexus RX350 F Sport 2026","slug":"lexus-rx350-f-sport-2026-for-sale-colombo-2","year":2026,"km":0,"town":"Colombo","shop":"","photo":"93dbaf33-5e17-4360-9655-d519a4a4e752","posted":"2026-09-27T04:29:54.000Z"},
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8400000}],"id":"6aeab6007667218563896350","title":"Lexus RX350 2007","slug":"lexus-rx350-2007-for-sale-colombo","year":2007,"km":135000,"town":"Colombo","shop":"K I A R A TRADING COMPANY (PVT) LTD","photo":"e49bf4c7-207d-4f2a-b47a-b8779af89c18","posted":"2026-11-04T04:35:12.000Z"}
-]}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8400000}],"id":"6aeab6007667218563896350","title":"Lexus RX350 2007","slug":"lexus-rx350-2007-for-sale-colombo","year":2007,"km":135000,"town":"Colombo","shop":"K I A R A TRADING COMPANY (PVT) LTD","photo":"e49bf4c7-207d-4f2a-b47a-b8779af89c18","posted":"2026-11-04T04:35:12.000Z"},
+{"prices":[{"t":"2026-12-16T10:22:15.767Z","p":61500000}],"id":"6b2214c11434857351a9d472","title":"Lexus RX350 350h version L 2025","slug":"lexus-rx350-350h-version-l-2025-for-sale-colombo","year":2025,"km":4000,"town":"Colombo","shop":"Ceylon Prestige Motorsport Pvt Ltd","photo":"af196b99-e45b-4604-83dc-3685546501b8","posted":"2026-12-16T04:34:09.000Z"}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":41633333,"min":8400000},{"t":"2026-12-16T10:22:15.767Z","n":4,"avg":46600000,"min":8400000}]}

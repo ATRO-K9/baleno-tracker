@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":5643750,"min":4975000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5300000}],"id":"6af2abec833ae82efb9d114a","title":"Micro Emgrand 2015","slug":"micro-emgrand-2015-for-sale-gampaha","year":2015,"km":72000,"town":"Gampaha","shop":"","photo":"7a05a1ed-9e99-4c72-8ee6-b70561aa5481","posted":"2026-11-10T05:30:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6700000}],"id":"6ae862c219bbff2bd6f5ded3","title":"Micro Emgrand 2016","slug":"micro-emgrand-2016-for-sale-colombo-1","year":2016,"km":145000,"town":"Colombo","shop":"","photo":"4cfab14b-a3f1-4a7a-b1a3-c1a3a4257550","posted":"2026-11-02T10:15:30.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4975000}],"id":"6ae58ea6bbebdb6e27e7a173","title":"Micro Emgrand EC7 2015","slug":"micro-emgrand-ec7-2015-for-sale-badulla","year":2015,"km":159190,"town":"Badulla","shop":"Telemarketing","photo":"6f79bc2f-74c6-45f0-aab7-3e0f13fdd184","posted":"2026-10-31T06:45:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5600000}],"id":"6ad8a34eefaf4132aa9c7ff1","title":"Micro Emgrand 2014","slug":"micro-emgrand-2014-for-sale-gampaha","year":2014,"km":19693,"town":"Gampaha","shop":"","photo":"da5d962a-b783-4931-ab1f-497add404118","posted":"2026-10-21T11:34:38.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":5643750,"min":4975000}]}

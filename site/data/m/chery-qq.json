@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":27,"avg":1567407,"min":800000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1450000}],"id":"6b1e4afa77cd25398b4dca3c","title":"Chery QQ 2006","slug":"chery-qq-na-2006-for-sale-nuwara-eliya","year":2006,"km":140000,"town":"Nuwara Eliya","shop":"","photo":"10ef609b-cef4-4acd-ac90-d3cba5c1af31","posted":"2026-12-13T07:36:26.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1950000}],"id":"6b1bd2b437387b56b1d1bed4","title":"Chery QQ 2011","slug":"chery-qq-2011-for-sale-colombo-256","year":2011,"km":51000,"town":"Colombo","shop":"","photo":"7d936cfa-0c6e-4bce-9a07-8568cb203365","posted":"2026-12-11T10:38:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1650000}],"id":"6b193cf5ba51fbc388470a62","title":"Chery QQ 2008","slug":"chery-qq-2008-for-sale-ratnapura-12","year":2008,"km":170000,"town":"Ratnapura","shop":"","photo":"6b18498b-8243-4f5e-bab7-9719c0a26d49","posted":"2026-12-09T11:35:17.000Z"},
@@ -26,4 +26,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1495000}],"id":"6ad714c252834fea9ecdb776","title":"Chery QQ 2007","slug":"chery-qq-orangered-2007-for-sale-badulla","year":2007,"km":84000,"town":"Badulla","shop":"","photo":"1dc5198d-84a4-4ac5-a4dd-138472f1f429","posted":"2026-10-20T07:14:10.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":950000}],"id":"6ad61708c86622e632d06649","title":"Chery QQ 2007","slug":"chery-qq-2007-for-sale-colombo-606","year":2007,"km":90000,"town":"Colombo","shop":"","photo":"60b71f84-38c5-4c7b-8e7e-45d16e6abefe","posted":"2026-10-19T13:11:36.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1000000}],"id":"6ad5f09efec39bed54efe279","title":"Chery QQ 2007","slug":"chery-qq-808-2007-for-sale-badulla","year":2007,"km":98000,"town":"Badulla","shop":"","photo":"730211ed-8d99-4cbf-8d41-2bf922caf699","posted":"2026-10-19T10:27:42.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":27,"avg":1567407,"min":800000}]}

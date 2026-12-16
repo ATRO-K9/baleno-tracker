@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":77642857,"min":6500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":138000000}],"id":"6ad05aa1f516e5160329d5aa","title":"Lexus LX 700h Hybrid 2026","slug":"lexus-lx-700h-hybrid-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"","photo":"de263bf8-1dd9-4c54-b9fc-a67cd7555de1","posted":"2026-10-15T04:46:25.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":43500000}],"id":"6ac479182229e30db5131d66","title":"Lexus IS 300 F Sport 2025","slug":"lexus-is-300-f-sport-2025-for-sale-colombo","year":2025,"km":5000,"town":"Colombo","shop":"","photo":"aa02d661-ee01-4b68-9133-0c0c8c7b1f38","posted":"2026-10-06T04:29:12.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6500000}],"id":"6b1112be0d7cadd94290c053","title":"Lexus RX300 2004","slug":"lexus-rx300-2004-for-sale-colombo","year":2004,"km":171000,"town":"Colombo","shop":"RB Motors","photo":"ae83d00c-687a-423f-bed0-f435cfad4685","posted":"2026-12-03T06:57:02.000Z"},
@@ -6,4 +6,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":42000000}],"id":"6af31cc329ca3362b7dc71f8","title":"Lexus IS 300 F Sport 2024","slug":"lexus-is-300-f-sport-2024-for-sale-colombo","year":2024,"km":20000,"town":"Colombo","shop":"","photo":"16db9335-69d5-412e-a2d2-f326060c5483","posted":"2026-11-10T13:31:47.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8500000}],"id":"6aeafe877753fc923756419b","title":"Lexus Rx 300 2003","slug":"lexus-rx-300-2003-for-sale-anuradhapura","year":2003,"km":186000,"town":"Anuradhapura","shop":"Sell Fast | Anuradhapura | Sathsara","photo":"94efac11-58ac-42da-88d5-c7e6cba47d4c","posted":"2026-11-04T09:44:39.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":150000000}],"id":"6ad8e67af30f8b172f015feb","title":"Lexus LX700h 2026","slug":"lexus-lx700h-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"Dream Car","photo":"344ed4e7-86e0-4c84-a6b5-a6b2a29e2097","posted":"2026-10-21T16:21:14.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":77642857,"min":6500000}]}

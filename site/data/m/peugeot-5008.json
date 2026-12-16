@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":46,"avg":29183804,"min":12775000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":36500000}],"id":"6b1fb657c7032b2c77178c5e","title":"Peugeot 5008 GT 2026","slug":"peugeot-5008-gt-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"OVERLAND AUTOMOBILE PVT LTD","photo":"39a11173-dc5d-49a8-b2f1-9586cb486efa","posted":"2026-12-14T09:26:47.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":36790000}],"id":"6b1f9f32c7032b2c77178b3f","title":"Peugeot 5008 Premium GTLine 2025","slug":"peugeot-5008-premium-gtline-2025-for-sale-colombo-39","year":2025,"km":20,"town":"Colombo","shop":"Apple Car International Pvt Ltd.","photo":"a49dbf8c-4186-4ae9-aeee-ed014ed07279","posted":"2026-12-14T07:48:02.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":33900000}],"id":"6b1d3c3b07ff86d10cfdaa33","title":"Peugeot 5008 GT Line \\ 2025","slug":"peugeot-5008-gt-line-2025-for-sale-colombo-93","year":2025,"km":600,"town":"Colombo","shop":"Orange Car Sale","photo":"8f1f2b73-5ab8-42cf-bcb2-f97e8162566f","posted":"2026-12-12T12:21:15.000Z"},
@@ -45,4 +45,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15500000}],"id":"6ad87d8f2fe0c181f5cb18a1","title":"Peugeot 5008 GT Line 2019","slug":"peugeot-5008-gt-line-2019-for-sale-colombo-314","year":2019,"km":40984,"town":"Colombo","shop":"","photo":"0143b340-8af7-4629-88c6-a5997774e102","posted":"2026-10-21T08:53:35.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":37500000}],"id":"6ad701fc5dfae8fcdb79b952","title":"Peugeot 5008 Fully Loaded Spec 2025","slug":"peugeot-5008-fully-loaded-spec-2025-for-sale-colombo-5","year":2025,"km":0,"town":"Colombo","shop":"EMAAR MOTOR PVT LTD","photo":"522f1f13-ec96-4cf6-b22c-ed8207d743c4","posted":"2026-10-20T05:54:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13000000}],"id":"6ad6e478da854adab811c9a9","title":"Peugeot 5008 GT Line 2019","slug":"peugeot-5008-gt-line-2019-for-sale-colombo-313","year":2019,"km":78400,"town":"Colombo","shop":"Autodirect (Pvt) Limited","photo":"7011a6d3-68c4-44a2-8024-4f51064acd1f","posted":"2026-10-20T03:48:08.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":46,"avg":29183804,"min":12775000}]}

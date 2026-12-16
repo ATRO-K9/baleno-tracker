@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":25,"avg":5230600,"min":4625000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5190000}],"id":"6b2196e03904c0b7f9aa50d6","title":"Toyota Vios VVT-I 2003","slug":"toyota-vios-vvt-i-2003-for-sale-colombo-1","year":2003,"km":165000,"town":"Colombo","shop":"S.S.AUTO TRADING ","photo":"a06b7fbd-649f-4f86-9c33-1b635cfdca99","posted":"2026-12-15T19:37:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5380000}],"id":"6b1b9d83a0d8ff028957dc4e","title":"Toyota Vios 2005","slug":"toyota-vios-2005-for-sale-colombo-717","year":2005,"km":127000,"town":"Colombo","shop":"HSL Cars","photo":"7f3882b7-5efc-4298-89c7-635feba75794","posted":"2026-12-11T06:51:47.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4975000}],"id":"6b2203963db38095b0fd7527","title":"Toyota Vios 1.5 EA 2004","slug":"toyota-vios-15-ea-2004-for-sale-colombo-3","year":2004,"km":160000,"town":"Colombo","shop":"Gamini Car Sale","photo":"3396c998-20d7-4f28-8ba6-7c98ce76b698","posted":"2026-12-16T03:20:54.000Z"},
@@ -24,4 +24,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4675000}],"id":"69ee028575912f042b5301eb","title":"Toyota Vios 1.5E VVT-I MANUAL KD 2004","slug":"toyota-vios-15e-vvt-i-manual-kd-2004-for-sale-colombo","year":2004,"km":163000,"town":"Colombo","shop":"Harindra","photo":"e27c2206-6fb9-4118-a6c7-994a1291b5b2","posted":"2026-04-26T12:18:13.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5200000}],"id":"6ad9920fc48845b9b6932cea","title":"Toyota Vios 2005","slug":"toyota-vios-2005-for-sale-ampara","year":2005,"km":176400,"town":"Ampara","shop":"","photo":"4e0eb5c4-e55e-4ea5-81d8-d5393922a120","posted":"2026-10-22T04:33:19.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5275000}],"id":"6ad7925726f3f8abb8ddfd77","title":"Toyota Vios 2003","slug":"toyota-vios-2003-for-sale-gampaha-790","year":2003,"km":150952,"town":"Gampaha","shop":"","photo":"0e081c71-807b-433a-ba94-8a1a88059fd8","posted":"2026-10-20T16:09:59.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":25,"avg":5230600,"min":4625000}]}

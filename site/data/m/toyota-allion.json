@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":55,"avg":9622963,"min":5900000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9500000}],"id":"6b12cabf65d4efd11584343f","title":"Toyota Allion 2010","slug":"toyota-allion-2010-for-sale-gampaha-284","year":2010,"km":188300,"town":"Gampaha","shop":"Telemarketing","photo":"190e7816-c9cf-4781-87a1-828a5121feff","posted":"2026-12-04T14:14:23.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13950000}],"id":"6b13a3580a7e6abf20e749d2","title":"Toyota Allion 260 A15 2019","slug":"toyota-allion-260-a15-2019-for-sale-colombo-1","year":2019,"km":74000,"town":"Colombo","shop":"","photo":"20a81f9c-c59a-4074-850d-d5dc13f2d9fe","posted":"2026-12-05T05:38:32.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13475000}],"id":"6b21687aeb84b458c7f834c0","title":"Toyota Allion G Plus 2016","slug":"toyota-allion-g-plus-2016-for-sale-colombo-407","year":2016,"km":140000,"town":"Colombo","shop":"","photo":"81ca27f4-277a-412d-9969-75001d224e11","posted":"2026-12-15T16:19:06.000Z"},
@@ -54,4 +54,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10200000}],"id":"6ad84fdedd78d23246a3d57b","title":"Toyota Allion 2011","slug":"toyota-allion-2011-for-sale-colombo-528","year":2011,"km":177000,"town":"Colombo","shop":"EMAAR MOTOR PVT LTD","photo":"4768dc4c-ce3e-4d8f-b661-4c6d5149c62c","posted":"2026-10-21T05:38:38.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6800000}],"id":"6ad73425f840ba84c351d4c2","title":"Toyota Allion 240 2006","slug":"toyota-allion-240-2006-for-sale-colombo-127","year":2006,"km":198600,"town":"Colombo","shop":"","photo":"08b96001-3049-40f0-9cdf-6785bf86269b","posted":"2026-10-20T09:28:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8200000}],"id":"6ad48ee5ad248318ddb30ed0","title":"Toyota Allion 2007","slug":"toyota-allion-2007-for-sale-gampaha-640","year":2007,"km":192542,"town":"Gampaha","shop":"","photo":"5064dfbc-26c9-4dcf-a3d8-7f5d17d26270","posted":"2026-10-18T09:18:29.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":55,"avg":9622963,"min":5900000}]}

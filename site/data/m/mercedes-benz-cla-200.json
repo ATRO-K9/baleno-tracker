@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":16,"avg":27170000,"min":14500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":22500000}],"id":"6b20e25925b52c031e9c0553","title":"Mercedes Benz CLA 200 AMG Premium Plus 2020","slug":"mercedes-benz-cla-200-amg-premium-plus-2020-for-sale-colombo-155","year":2020,"km":51500,"town":"Colombo","shop":"Telemarketing","photo":"8ec046e9-df04-48d5-b793-6b47e4e4bfb8","posted":"2026-12-15T06:46:49.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":22900000}],"id":"6ae741d17069f9091e354585","title":"Mercedes Benz CLA 200 AMG Line 2020","slug":"mercedes-benz-cla-200-amg-line-2020-for-sale-matara","year":2020,"km":65000,"town":"Matara","shop":"","photo":"0ff0d39a-1d64-4bf4-a259-f5d0373733fc","posted":"2026-11-01T13:42:41.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":44750000}],"id":"6b1b72c0ed2fb7347fd1ba7e","title":"Mercedes Benz CLA 200 2026","slug":"mercedes-benz-cla-200-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"Lanka Auto Motive Trading Company ( Pvt) Ltd","photo":"4ce078e8-f262-4f62-9f7b-f1260346507e","posted":"2026-12-11T03:49:20.000Z"},
@@ -15,4 +15,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16500000}],"id":"6aead9f846c0ed735577f58d","title":"Mercedes Benz CLA 200 2014","slug":"mercedes-benz-cla-200-2014-for-sale-gampaha","year":2014,"km":82900,"town":"Gampaha","shop":"","photo":"e864a220-e9e2-4721-aef9-b227d66915b5","posted":"2026-11-04T07:08:40.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":23770000}],"id":"6ad9db0ed70308131a6fbeef","title":"Mercedes Benz CLA 200 AMG Plus 2019","slug":"mercedes-benz-cla-200-amg-plus-2019-for-sale-colombo-3","year":2019,"km":50000,"town":"Colombo","shop":"","photo":"f4bdb65a-25fc-4110-bed6-af766d28c7e1","posted":"2026-10-22T09:44:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":49000000}],"id":"6ad96c6df1d0537ac90b2a68","title":"Mercedes Benz CLA 200 AMG Premium Plus 2026","slug":"mercedes-benz-cla-200-amg-premium-plus-2026-for-sale-colombo-1","year":2026,"km":4000,"town":"Colombo","shop":"ATI Trades","photo":"8ef7a56a-0a8e-4b38-9cc4-1ea1bc08e973","posted":"2026-10-22T01:52:45.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":16,"avg":27170000,"min":14500000}]}

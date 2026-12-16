@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":2189286,"min":1950000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1950000}],"id":"6b221e57683e2ad734fd76a0","title":"Proton Wira 2000","slug":"proton-wira-2000-for-sale-puttalam","year":2000,"km":150000,"town":"Puttalam","shop":"","photo":"d7471543-4e10-40f6-be8a-fefa1175f764","posted":"2026-12-16T05:15:03.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2500000}],"id":"6b1a4a6e70634f29cd42a920","title":"Proton Wira 2000","slug":"proton-wira-2000-for-sale-kalutara-51","year":2000,"km":180000,"town":"Kalutara","shop":"","photo":"d26129b6-94c6-4142-aa53-5654acc706e5","posted":"2026-12-10T06:45:02.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2075000}],"id":"6b111a45845b7eec1828261b","title":"Proton Wira 2000","slug":"proton-wira-auto-2000-for-sale-colombo-1","year":2000,"km":101161,"town":"Colombo","shop":"","photo":"07361ce2-0060-4633-943e-49fe7c0e7348","posted":"2026-12-03T07:29:09.000Z"},
@@ -6,4 +6,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2000000}],"id":"6b00246f41ca499c7d8cbed5","title":"Proton Wira 2001","slug":"proton-wira-2001-for-sale-colombo-340","year":2001,"km":161400,"town":"Colombo","shop":"","photo":"7e7e2514-830c-40cd-8153-3cbdda5b3af9","posted":"2026-11-20T10:43:59.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2250000}],"id":"6afb2671a4c0d2f6da96f414","title":"Proton Wira 2000","slug":"proton-wira-2000-for-sale-colombo-178","year":2000,"km":100000,"town":"Colombo","shop":"","photo":"dfde1749-a41a-4b04-affe-1c43c13d13fc","posted":"2026-11-16T15:51:13.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2050000}],"id":"6ae6bea57ee21189457dde20","title":"Proton Wira 2000","slug":"proton-wira-2000-for-sale-hambantota-1","year":2000,"km":157340,"town":"Hambantota","shop":"","photo":"5ad353b3-4f95-49b6-b9df-7ac719abd834","posted":"2026-11-01T04:23:01.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":2189286,"min":1950000}]}

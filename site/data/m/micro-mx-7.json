@@ -1,7 +1,7 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":5,"avg":3155000,"min":2850000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3250000}],"id":"6b1e25b9c6541b68194dc8dc","title":"Micro MX 7 2012","slug":"micro-mx-7-mark-2-2012-for-sale-kurunegala","year":2012,"km":221719,"town":"Kurunegala","shop":"","photo":"0b0cd2d3-7a10-4a52-ae5b-2be6691404c7","posted":"2026-12-13T04:57:29.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2900000}],"id":"6b17b87212467febd6457417","title":"Micro MX 7 MAC2 2013","slug":"micro-mx-7-mac2-2013-for-sale-trincomalee","year":2013,"km":144000,"town":"Trincomalee","shop":"","photo":"978bcd45-e599-431d-ae54-e1db3b5fb381","posted":"2026-12-08T07:57:38.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2850000}],"id":"6b080a54e42af114383edbb9","title":"Micro MX 7 2009","slug":"micro-mx-7-2009-for-sale-kandy","year":2009,"km":134000,"town":"Kandy","shop":"","photo":"8f261af6-4be8-4984-88d0-781f031abf12","posted":"2026-11-26T10:30:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3900000}],"id":"6b0689baacf15d82f27658cb","title":"Micro MX 7 2015","slug":"micro-mx-7-2015-for-sale-gampaha-1","year":2015,"km":88532,"town":"Gampaha","shop":"","photo":"15f664e0-1c6f-4fd0-84c2-9acb540cded0","posted":"2026-11-25T07:09:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2875000}],"id":"6aebe1be284e0c66c28c107d","title":"Micro MX 7 2012","slug":"micro-mx-7-mx7-2012-for-sale-kurunegala","year":2012,"km":76234,"town":"Kurunegala","shop":"","photo":"171b60e5-6b4f-45c2-a957-69ae46bedeb8","posted":"2026-11-05T01:54:06.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":5,"avg":3155000,"min":2850000}]}

@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":9987500,"min":9000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9650000}],"id":"6b1be3b0e81e6dffb8669da7","title":"Peugeot 508 2013","slug":"peugeot-508-2013-for-sale-colombo-1","year":2013,"km":175693,"town":"Colombo","shop":"BUSINESS LANKA CAR SALE","photo":"97085a6e-cf25-42e0-9176-c1706c16ff07","posted":"2026-12-11T11:51:12.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9000000}],"id":"6b1bb4e632fb8731fc7938eb","title":"Peugeot 508 2012","slug":"peugeot-508-2012-for-sale-colombo-9","year":2012,"km":152429,"town":"Colombo","shop":"Autodirect (Pvt) Limited","photo":"e6e99745-58e5-42bc-a74b-ff220ca11633","posted":"2026-12-11T08:31:34.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9800000}],"id":"6b0eb5efae840489e49696f3","title":"Peugeot 508 Highest 2013","slug":"peugeot-508-highest-2013-for-sale-gampaha-3","year":2013,"km":113000,"town":"Gampaha","shop":"Gayuki Holdings (Pvt) Ltd","photo":"b808222d-4065-4de9-ab40-9fca7842e744","posted":"2026-12-01T11:56:31.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11500000}],"id":"6aeec5fcff6c754b10b9bfea","title":"Peugeot 508 2015","slug":"peugeot-508-allure-2015-for-sale-kandy","year":2015,"km":164500,"town":"Kandy","shop":"","photo":"15fd189b-842f-477b-b9c2-d6e216e09f49","posted":"2026-11-07T06:32:28.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":9987500,"min":9000000}]}

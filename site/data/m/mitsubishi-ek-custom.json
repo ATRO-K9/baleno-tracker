@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":8871250,"min":8250000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8895000}],"id":"6b2127607d45c6ecf24ac93c","title":"Mitsubishi EK Custom X EV Japan 2024","slug":"mitsubishi-ek-custom-x-ev-japan-2024-for-sale-colombo-6","year":2024,"km":10900,"town":"Colombo","shop":"BCL Global Holdings Pvt Ltd","photo":"95425385-44ae-4bd4-a065-d21ba9a6ec62","posted":"2026-12-15T11:41:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8250000}],"id":"6b1b728ae81e6dffb866991c","title":"Mitsubishi EK Custom G PREMIUM 2025","slug":"mitsubishi-ek-custom-g-premium-2025-for-sale-colombo-2","year":2025,"km":8570,"town":"Colombo","shop":"BUSINESS LANKA CAR SALE","photo":"c4afcedb-1646-4607-b242-d6fe265a89e3","posted":"2026-12-11T03:48:26.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8490000}],"id":"6b124819fa203502aaae35b7","title":"Mitsubishi EK Custom T PREMIUM 2024","slug":"mitsubishi-ek-custom-t-premium-2024-for-sale-kalutara","year":2024,"km":12700,"town":"Kalutara","shop":"LION CAR SALE-HORANA","photo":"0b37521c-ee6f-4325-ab71-36e099fed6ac","posted":"2026-12-04T04:56:57.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9850000}],"id":"6addaf6e801a20487a63e6ca","title":"Mitsubishi EK Custom 2024","slug":"mitsubishi-ek-custom-2024-for-sale-colombo-6","year":2024,"km":17000,"town":"Colombo","shop":"Sayu Auto Mart","photo":"226b989a-51f1-4865-a96e-639e42d71b99","posted":"2026-10-25T07:27:42.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":8871250,"min":8250000}]}

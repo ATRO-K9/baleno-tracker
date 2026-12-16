@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":10872500,"min":6000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6000000}],"id":"6aa3b14e734baa10a286a9e5","title":"Toyota Rush G Grade 2007","slug":"toyota-rush-g-grade-2007-for-sale-colombo-1","year":2007,"km":188428,"town":"Colombo","shop":"","photo":"a2ce48ed-24e5-4386-b424-4d604487af43","posted":"2026-09-11T07:44:14.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12000000}],"id":"6b1461c2778361c0631241ca","title":"Toyota Rush S 2018","slug":"toyota-rush-s-2018-for-sale-colombo","year":2018,"km":75000,"town":"Colombo","shop":"","photo":"e60614e5-a042-45f9-b749-56abe3d966bf","posted":"2026-12-05T19:10:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14500000}],"id":"6b1be0eece41f9376000744e","title":"Toyota Rush 2018","slug":"toyota-rush-7-seater-2018-for-sale-colombo","year":2018,"km":130000,"town":"Colombo","shop":"","photo":"45bd3cf8-07e9-48f2-8ecf-cc51c301a498","posted":"2026-12-11T11:39:26.000Z"},
@@ -9,4 +9,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6525000}],"id":"6b0798f847e8f6fe99401247","title":"Toyota Rush 2007","slug":"toyota-rush-2007-for-sale-colombo-415","year":2007,"km":191000,"town":"Colombo","shop":"","photo":"1e66f627-d58c-4c57-9fb0-ff8338fa9c6f","posted":"2026-11-26T02:27:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13000000}],"id":"6b04348df93c5698acab7bdc","title":"Toyota Rush 2019","slug":"toyota-rush-2019-for-sale-colombo-19","year":2019,"km":67000,"town":"Colombo","shop":"","photo":"934ca5d8-b564-4f72-9800-79c65b4f378d","posted":"2026-11-23T12:41:49.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16500000}],"id":"6ae88a13d03c5ce6fc6ed9a2","title":"Toyota Rush 2025","slug":"toyota-rush-2025-for-sale-colombo-11","year":2025,"km":5000,"town":"Colombo","shop":"","photo":"5b49cef7-75f4-4bb5-bb79-73932187f601","posted":"2026-11-02T13:03:15.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":10872500,"min":6000000}]}

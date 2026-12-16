@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":109,"avg":8939491,"min":3800000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8650000}],"id":"6b2193e0ee388eec036f4585","title":"Toyota Aqua S GRADE 2015","slug":"toyota-aqua-s-grade-2015-for-sale-colombo-579","year":2015,"km":152000,"town":"Colombo","shop":"S.S.AUTO TRADING ","photo":"410ffb6b-6c42-441d-8fdc-665670fc9518","posted":"2026-12-15T19:24:16.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15400000}],"id":"6ad10a92419004dfe8185cb8","title":"Toyota Aqua U Grade Hybrid 2026","slug":"toyota-aqua-u-grade-hybrid-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"","photo":"1bd1949a-6fdd-48c3-8adb-0a430f8c3203","posted":"2026-10-15T17:17:06.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13300000}],"id":"6b17a042cea3cb7b27f982bc","title":"Toyota Aqua X Grade Hybrid 2024","slug":"toyota-aqua-x-grade-hybrid-2024-for-sale-colombo-1","year":2024,"km":20000,"town":"Colombo","shop":"","photo":"00cdf5a2-2106-4bae-878e-a284599e7021","posted":"2026-12-08T06:14:26.000Z"},
@@ -108,4 +108,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8475000}],"id":"6ad4632a8fd698a8de8ee3a6","title":"Toyota Aqua 2015","slug":"toyota-aqua-2015-for-sale-ratnapura-6","year":2015,"km":127100,"town":"Ratnapura","shop":"","photo":"c23e7865-6bb6-4370-8563-0e61e62392e7","posted":"2026-10-18T06:11:54.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7500000}],"id":"6ad456ee49c37cbaaf15bf4f","title":"Toyota Aqua S Grade 2013","slug":"toyota-aqua-s-grade-2013-for-sale-gampaha-646","year":2013,"km":190800,"town":"Gampaha","shop":"Sell fast | Weliweriya | CS Ads","photo":"f4d8c03c-3ea0-4d77-87a2-c1a83f352037","posted":"2026-10-18T05:19:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9125000}],"id":"6ad3589d638b5dac66ba4e58","title":"Toyota Aqua Premium 2015","slug":"toyota-aqua-premium-2015-for-sale-gampaha","year":2015,"km":103000,"town":"Gampaha","shop":"Universal Auto Marketing","photo":"726d9220-cbef-44ce-a111-e4eacc40b90c","posted":"2026-10-17T11:14:37.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":109,"avg":8939491,"min":3800000}]}

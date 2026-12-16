@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":9,"avg":235055556,"min":125000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":125000000}],"id":"6b1cea9d9263b85a31f4dbd1","title":"Bentley Flying Spur V8 S 2018","slug":"bentley-flying-spur-v8-s-2018-for-sale-colombo-37","year":2018,"km":10000,"town":"Colombo","shop":"Suren Auto Mart","photo":"105a02ad-18f4-42a1-bc38-1376fa228158","posted":"2026-12-12T06:33:01.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":190000000}],"id":"6b1b50b4d545b46e1e60ec8b","title":"Bentley Flying Spur 2024","slug":"bentley-flying-spur-2024-for-sale-colombo","year":2024,"km":12000,"town":"Colombo","shop":"ATI Trades","photo":"746ac9eb-c27f-4fbf-9b42-3decc460d327","posted":"2026-12-11T01:24:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":215500000}],"id":"6b1a8bb9edf5cfd0e4a2ae25","title":"Bentley Flying Spur AZURE 2024","slug":"bentley-flying-spur-azure-2024-for-sale-colombo-39","year":2024,"km":0,"town":"Colombo","shop":"Benson Motors","photo":"013341f4-54e2-41e4-a85d-68fec30add94","posted":"2026-12-10T11:23:37.000Z"},
@@ -8,4 +8,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":350000000}],"id":"6a98762e6bb6503457da1d5a","title":"Bentley Flying Spur V8 HYBRID Brand New 2026","slug":"bentley-flying-spur-v8-hybrid-brand-new-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"ATI Trades","photo":"bf1aa15c-86e1-46dc-b5c0-ededcbddffa3","posted":"2026-09-02T19:17:02.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":270000000}],"id":"6a83ad722ff1282e5ab825c5","title":"Bentley Flying Spur Azure v8 2026","slug":"bentley-flying-spur-azure-v8-2026-for-sale-colombo","year":2026,"km":10,"town":"Colombo","shop":"ATI Trades","photo":"817701ec-67c2-4e66-907c-552f6ab0bec4","posted":"2026-08-18T00:55:14.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":275000000}],"id":"6a83b22f71703b5d22b825ff","title":"Bentley Flying Spur Muliner 2026","slug":"bentley-flying-spur-muliner-2026-for-sale-colombo-1","year":2026,"km":10,"town":"Colombo","shop":"ATI Trades","photo":"8c9cc365-f7b4-4cfc-bd07-003921a9bb0c","posted":"2026-08-18T01:15:27.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":9,"avg":235055556,"min":125000000}]}

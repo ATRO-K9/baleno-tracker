@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":22,"avg":13001136,"min":8500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16000000}],"id":"6b10d807abc350d07c5975c7","title":"Peugeot 3008 2019","slug":"peugeot-3008-gt-line-2019-for-sale-puttalam","year":2019,"km":76000,"town":"Puttalam","shop":"","photo":"3e217530-16d7-481d-b60e-e4f9221176de","posted":"2026-12-03T02:46:31.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13500000}],"id":"6b1ec7619d10b50622dd3390","title":"Peugeot 3008 2019","slug":"peugeot-3008-2019-for-sale-colombo-123","year":2019,"km":118000,"town":"Colombo","shop":"","photo":"18c52aa6-2b16-4d2f-a5cf-415b99156163","posted":"2026-12-13T16:27:13.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14900000}],"id":"6b1e5e17bb6d192cb081a9da","title":"Peugeot 3008 Allure 2020","slug":"peugeot-3008-allure-2020-for-sale-colombo-4","year":2020,"km":72000,"town":"Colombo","shop":"Ceylon Prestige Motorsport Pvt Ltd","photo":"7c642547-29c1-45b7-9168-1994ff0a1aa5","posted":"2026-12-13T08:57:59.000Z"},
@@ -21,4 +21,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11475000}],"id":"6af7ee3e0be1c56d270596c1","title":"Peugeot 3008 Premium 2019","slug":"peugeot-3008-premium-2019-for-sale-colombo-7","year":2019,"km":82000,"town":"Colombo","shop":"Universal Auto Marketing","photo":"ffc00df1-1f0d-47f5-b933-97481f4c6b5b","posted":"2026-11-14T05:14:38.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11475000}],"id":"6af31e6b83de595afc816da8","title":"Peugeot 3008 Premium 2019","slug":"peugeot-3008-premium-2019-for-sale-colombo-6","year":2019,"km":82000,"town":"Colombo","shop":"Universal Auto Marketing","photo":"22c66f1c-dc6c-4485-acd4-d3d442c329de","posted":"2026-11-10T13:38:51.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15500000}],"id":"6ad4020b15772ea53ce7ad95","title":"Peugeot 3008 2019","slug":"peugeot-3008-2019-for-sale-gampaha-18","year":2019,"km":108111,"town":"Gampaha","shop":"","photo":"fe36bfb3-fa96-42a8-a071-7ff610c15a22","posted":"2026-10-17T23:17:31.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":22,"avg":13001136,"min":8500000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":9881818,"min":5900000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5900000}],"id":"6b19929735d71deb65625ade","title":"Ssang Yong Rexton 2008","slug":"ssang-yong-rexton-27-xdi-2008-for-sale-kandy","year":2008,"km":275000,"town":"Kandy","shop":"","photo":"e0846385-7956-43a5-98d7-f0bbcce2b2a5","posted":"2026-12-09T17:40:39.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6900000}],"id":"6b1d4ef89f10d068df6d78b5","title":"Ssang Yong Rexton 2008","slug":"ssang-yong-rexton-2008-for-sale-gampaha-40","year":2008,"km":326000,"town":"Gampaha","shop":"","photo":"452b03f9-e51f-4aa0-8dcc-83c70b32ccb9","posted":"2026-12-12T13:41:12.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6500000}],"id":"6b1a2b7e16d8aae45242a77c","title":"Ssang Yong Rexton 2009","slug":"ssang-yong-rexton-2009-for-sale-colombo-12","year":2009,"km":141000,"town":"Colombo","shop":"","photo":"1fc78d89-d532-4c0e-9663-5118465124ca","posted":"2026-12-10T04:33:02.000Z"},
@@ -10,4 +10,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9800000}],"id":"6b02781da21364961287cc1e","title":"Ssang Yong Rexton W 2015","slug":"ssang-yong-rexton-w-2015-for-sale-galle","year":2015,"km":175000,"town":"Galle","shop":"","photo":"0e8a9746-7feb-4480-bc84-37f41ecacf50","posted":"2026-11-22T05:05:33.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7200000}],"id":"6af6f67f1704214a03b4f05e","title":"Ssang Yong Rexton 2009","slug":"ssang-yong-rexton-2009-for-sale-colombo-9","year":2009,"km":196000,"town":"Colombo","shop":"","photo":"70394d33-d64a-47d8-9eda-6d8beb10eb10","posted":"2026-11-13T11:37:35.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":19500000}],"id":"6adf863025e46cda65df539f","title":"Ssang Yong Rexton G4 2018","slug":"ssang-yong-rexton-g4-2018-for-sale-colombo-1","year":2018,"km":145000,"town":"Colombo","shop":"AD Auto Enterprises ","photo":"223aaba2-0142-4689-ba63-8ed6eb4c402b","posted":"2026-10-26T16:56:16.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":9881818,"min":5900000}]}

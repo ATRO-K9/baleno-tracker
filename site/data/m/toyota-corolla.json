@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":188,"avg":7031283,"min":575000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3365000}],"id":"6b21e152683e2ad734fd744d","title":"Toyota Corolla 110 1996","slug":"toyota-corolla-110-1996-for-sale-colombo-186","year":1996,"km":167980,"town":"Colombo","shop":"S.S.AUTO TRADING ","photo":"9649fb1e-ba17-43de-b531-bf8ab89b2c94","posted":"2026-12-16T00:54:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17000000}],"id":"6aceeef70d7d674a7607eb58","title":"Toyota Corolla Touring WxB 2025","slug":"toyota-corolla-touring-wxb-2025-for-sale-colombo-1","year":2025,"km":10000,"town":"Colombo","shop":"","photo":"8e925c82-339f-4edc-b86c-7db9bd86d84d","posted":"2026-10-14T02:54:47.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":36500000}],"id":"6acddc860b1d63edccd03618","title":"Toyota Corolla GR RZ 2026","slug":"toyota-corolla-gr-rz-2026-for-sale-colombo","year":2026,"km":1000,"town":"Colombo","shop":"","photo":"b3224f3a-bd03-48cc-b56f-55a21620a984","posted":"2026-10-13T07:23:50.000Z"},
@@ -187,4 +187,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1600000}],"id":"6ad4ce44ab8a2b7b89f48b38","title":"Toyota Corolla L-EE96V 1987","slug":"toyota-corolla-l-ee96v-1987-for-sale-gampaha","year":1987,"km":300000,"town":"Gampaha","shop":"","photo":"bbdcb326-2381-4057-8635-66475723a13f","posted":"2026-10-18T13:48:52.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1100000}],"id":"6ad45b5f866852e171b30cf9","title":"Toyota Corolla GL Model 1987","slug":"toyota-corolla-gl-model-1987-for-sale-galle","year":1987,"km":316216,"town":"Galle","shop":"","photo":"2d52c93b-276e-4bd4-8859-3055cb7a7195","posted":"2026-10-18T05:38:39.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6650000}],"id":"6ad3ad5ffbc181800682db90","title":"Toyota Corolla 121, G Grade 2003","slug":"toyota-corolla-121-g-grade-2003-for-sale-gampaha-4","year":2003,"km":165600,"town":"Gampaha","shop":"","photo":"ac6ddf95-577c-4ee1-9b0d-3c4418615dc2","posted":"2026-10-17T17:16:15.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":188,"avg":7031283,"min":575000}]}

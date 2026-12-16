@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":63,"avg":6704683,"min":5350000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9900000}],"id":"6b223bdb5812153d65ce9e02","title":"Suzuki Wagon R Stingray Turbo Brand New 2025","slug":"suzuki-wagon-r-stingray-turbo-brand-new-2025-for-sale-colombo-32","year":2025,"km":0,"town":"Colombo","shop":"Dushan Enterprise","photo":"43c0c15a-3114-4a00-a7e6-735d45957b11","posted":"2026-12-16T07:20:59.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5450000}],"id":"6b1cdafd631c6e2636e69646","title":"Suzuki Wagon R Stingray STRINGRAY 2015","slug":"suzuki-wagon-r-stingray-stringray-2015-for-sale-gampaha","year":2015,"km":136584,"town":"Gampaha","shop":"SEEDEVI MOTORS","photo":"c103f910-ba88-4189-9a41-607cd892150c","posted":"2026-12-12T05:26:21.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5800000}],"id":"6b0b8b3a19805bc8568063bd","title":"Suzuki Wagon R Stingray 2015","slug":"suzuki-wagon-r-stingray-2015-for-sale-gampaha-1272","year":2015,"km":182000,"town":"Gampaha","shop":"","photo":"b2fd38b4-a84d-45ac-bd34-f5bdc56f1ea2","posted":"2026-11-29T02:17:30.000Z"},
@@ -62,4 +62,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8000000}],"id":"6ad6303afec39bed54efe40f","title":"Suzuki Wagon R Stingray 2018","slug":"suzuki-wagon-r-stingray-2018-for-sale-gampaha-2209","year":2018,"km":35000,"town":"Gampaha","shop":"","photo":"2378ebcc-15a4-48a8-a355-a4203f9ce8e8","posted":"2026-10-19T14:59:06.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6500000}],"id":"6ad72048f03481c0614da044","title":"Suzuki Wagon R Stingray VX 10 2016","slug":"suzuki-wagon-r-stingray-vx-10-2016-for-sale-colombo","year":2016,"km":35000,"town":"Colombo","shop":"Telemarketing","photo":"111a8c34-52e1-4668-8c45-601cc6f7459b","posted":"2026-10-20T08:03:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5850000}],"id":"6ad03bc92eabd0f39b65a3d1","title":"Suzuki Wagon R Stingray 2014","slug":"suzuki-wagon-r-stingray-2014-for-sale-anuradhapura","year":2014,"km":144000,"town":"Anuradhapura","shop":"","photo":"d23b2685-2008-4334-90c0-e491f750a399","posted":"2026-10-15T02:34:49.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":63,"avg":6704683,"min":5350000}]}

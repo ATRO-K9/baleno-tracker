@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":20900000,"min":20900000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":20900000}],"id":"6af02e99d5b348b18235f3e4","title":"Kia Seltos GTX X Line 2026","slug":"kia-seltos-gtx-x-line-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"Platinum Car Sale","photo":"ab9b85a3-2581-44f1-bda6-904e32e49d50","posted":"2026-11-08T08:11:05.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":20900000,"min":20900000}]}

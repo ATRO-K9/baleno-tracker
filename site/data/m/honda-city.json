@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":6789000,"min":2975000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13350000}],"id":"6b1e4d8a567e7240af3473d8","title":"Honda City S 1.0 2026","slug":"honda-city-s-10-2026-for-sale-colombo-4","year":2026,"km":0,"town":"Colombo","shop":"Permit Lanka Pvt Ltd","photo":"c51faf0a-8991-47bc-a710-d1a099404fc7","posted":"2026-12-13T07:47:22.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4500000}],"id":"6b1b9c443d16092e447a609e","title":"Honda City 2005","slug":"honda-city-2005-for-sale-gampaha-2","year":2005,"km":221000,"town":"Gampaha","shop":"","photo":"5c1cb1a3-245c-4e86-b3f9-bc34e3a37a8f","posted":"2026-12-11T06:46:28.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5675000}],"id":"6b1b70eef0261a9098d1ba31","title":"Honda City 2006","slug":"honda-city-2006-for-sale-colombo-4","year":2006,"km":123225,"town":"Colombo","shop":"BUSINESS LANKA CAR SALE","photo":"320dd972-27c1-4d89-ae27-98f8feb919c0","posted":"2026-12-11T03:41:34.000Z"},
@@ -9,4 +9,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3600000}],"id":"6b0d204947f6e8b7b4a6d409","title":"Honda City 2000","slug":"honda-city-2000-for-sale-kandy-1","year":2000,"km":220000,"town":"Kandy","shop":"","photo":"bf808cf8-a3af-4cb7-9403-a355c89242da","posted":"2026-11-30T07:05:45.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3850000}],"id":"6b094a124f9468440d05f9fb","title":"Honda City 2007","slug":"honda-city-saloon-2007-for-sale-colombo","year":2007,"km":201000,"town":"Colombo","shop":"","photo":"5b81ccbe-f6af-4b77-a5b6-56f7a580b412","posted":"2026-11-27T09:14:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4600000}],"id":"6afe9a4092a559bf16088e19","title":"Honda City fit aria gd8 2004","slug":"honda-city-fit-aria-gd8-2004-for-sale-colombo-2","year":2004,"km":198000,"town":"Colombo","shop":"Bhathiya","photo":"e13e4f80-3e47-4568-b0d1-081395cd3c99","posted":"2026-11-19T06:42:08.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":10,"avg":6789000,"min":2975000}]}

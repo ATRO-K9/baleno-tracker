@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":15,"avg":24106000,"min":5375000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16500000}],"id":"6b1287b20f085638cd221c46","title":"Mercedes Benz E300 2015","slug":"mercedes-benz-e300-2015-for-sale-colombo-123","year":2015,"km":59940,"town":"Colombo","shop":"","photo":"7ae28cc7-a157-465e-b0c9-4e02400bb0a1","posted":"2026-12-04T09:28:18.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14500000}],"id":"6ae9a2731fcd5c3dda6e7cff","title":"Mercedes Benz E300 AMG 2014","slug":"mercedes-benz-e300-amg-2014-for-sale-colombo","year":2014,"km":70000,"town":"Colombo","shop":"","photo":"8df37d4a-57a0-4ce0-b54d-285538f761f1","posted":"2026-11-03T08:59:31.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14990000}],"id":"6b20c7b5a0fbaf405345c4f0","title":"Mercedes Benz E300 AMG BlueTEC Hybrid 2015","slug":"mercedes-benz-e300-amg-bluetec-hybrid-2015-for-sale-colombo-1","year":2015,"km":175000,"town":"Colombo","shop":"Suren Auto Mart","photo":"706902bf-9fd0-46a9-a8f8-6c1c0f4b37da","posted":"2026-12-15T04:53:09.000Z"},
@@ -14,4 +14,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13800000}],"id":"6aec04561d281e9525dc2744","title":"Mercedes Benz E300 2014","slug":"mercedes-benz-e300-2014-for-sale-colombo-106","year":2014,"km":116000,"town":"Colombo","shop":"Sell Fast l Padukka l N S D Ads","photo":"add59b7e-2cdd-4ac9-81cd-b260fc16d9a4","posted":"2026-11-05T04:21:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":65000000}],"id":"69e6ce88e5502e1e01a2b7ab","title":"Mercedes Benz E300 E300e Amg Prem plus 2026","slug":"mercedes-benz-e300-e300e-amg-prem-plus-2026-for-sale-colombo","year":2026,"km":10,"town":"Colombo","shop":"ATI Trades","photo":"91657dd6-2466-4ec3-b9cb-71e3a0470b1a","posted":"2026-04-21T01:10:32.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":67500000}],"id":"6a3cc8886c0b17bfbb06b152","title":"Mercedes Benz E300 Exclusive AMG Line 2025","slug":"mercedes-benz-e300-exclusive-amg-line-2025-for-sale-colombo-1","year":2025,"km":5000,"town":"Colombo","shop":"","photo":"272a8fda-72ab-406e-a8b6-59c34af2b3d0","posted":"2026-06-25T06:19:52.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":15,"avg":24106000,"min":5375000}]}

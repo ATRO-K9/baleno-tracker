@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":2787500,"min":2150000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3750000}],"id":"6b1e980d4d7c0acf8ff3c9d6","title":"Tata Indigo 2015","slug":"tata-indigo-ecs-2015-for-sale-batticaloa","year":2015,"km":86000,"town":"Batticaloa","shop":"","photo":"700ec7be-ec00-43db-84d8-09212357359c","posted":"2026-12-13T13:05:17.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2150000}],"id":"6b0f89505da214bfbcb69453","title":"Tata Indigo 2007","slug":"tata-indigo-new-2007-for-sale-galle","year":2007,"km":183000,"town":"Galle","shop":"","photo":"add1340b-dec5-4acc-be94-586850aec124","posted":"2026-12-02T02:58:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2900000}],"id":"6af6cf7a21b077aebd65dd2e","title":"Tata Indigo 2005","slug":"tata-indigo-2005-for-sale-jaffna","year":2005,"km":133000,"town":"Jaffna","shop":"","photo":"a5eb4923-eb0f-4917-9db2-5b95244fb066","posted":"2026-11-13T08:51:06.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2350000}],"id":"6ae9f7460839cfc2983c7c1e","title":"Tata Indigo 2007","slug":"tata-indigo-saloon-2007-for-sale-hambantota-1","year":2007,"km":150000,"town":"Hambantota","shop":"","photo":"09af1582-0246-4b03-a5e0-05ce2be8f0b0","posted":"2026-11-03T15:01:26.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":2787500,"min":2150000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":13,"avg":2575000,"min":980000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":980000}],"id":"6b2162837f700e65ffe9cb94","title":"Mazda 3 1987","slug":"mazda-3-1987-for-sale-kalutara","year":1987,"km":204000,"town":"Kalutara","shop":"","photo":"120ea452-e0dc-4fd9-a279-b99bd532452a","posted":"2026-12-15T15:53:39.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1600000}],"id":"6b1fb3e58d9fb98864355649","title":"Mazda 3 1988","slug":"mazda-3-1988-for-sale-colombo","year":1988,"km":200000,"town":"Colombo","shop":"","photo":"76b1541d-17b1-4a77-8e1d-9dd47e0e6c98","posted":"2026-12-14T09:16:21.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1200000}],"id":"6b1eb70e5238e5c4450ed595","title":"Mazda 3 1986","slug":"mazda-3-family-1986-for-sale-kurunegala","year":1986,"km":66986,"town":"Kurunegala","shop":"","photo":"d85226b3-7148-40a6-a75e-f5090f3e06bd","posted":"2026-12-13T15:17:34.000Z"},
@@ -11,5 +11,6 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":280000}],"id":"6afc450629ba8286d2aa16ad","title":"Mazda 3 1995","slug":"mazda-3-1995-for-sale-kalutara","year":1995,"km":218368,"town":"Kalutara","shop":"","photo":"e90f8394-883a-4d7c-bbf7-ca724d412ed6","posted":"2026-11-17T12:13:58.000Z","odd":true},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1550000}],"id":"6af8513a5fd3a47ed76cdd5f","title":"Mazda 3 1987","slug":"mazda-3-1987-for-sale-nuwara-eliya","year":1987,"km":110000,"town":"Nuwara Eliya","shop":"","photo":"5c56cbe3-bdb6-42ae-a840-c3142340864d","posted":"2026-11-14T12:16:58.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2180000}],"id":"6ae17cfb47a745ab2704813c","title":"Mazda 3 1993","slug":"mazda-3-1993-for-sale-kandy","year":1993,"km":19818,"town":"Kandy","shop":"","photo":"db7c465d-8fbb-4a6c-8256-78fc51c7ce14","posted":"2026-10-28T04:41:31.000Z"},
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1800000}],"id":"6ad5be2143eb544d25220838","title":"Mazda 3 1989","slug":"mazda-3-1989-for-sale-kegalle","year":1989,"km":500757,"town":"Kegalle","shop":"","photo":"495d5270-8c8b-4cef-9b52-2b8d4d085385","posted":"2026-10-19T06:52:17.000Z"}
-]}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1800000}],"id":"6ad5be2143eb544d25220838","title":"Mazda 3 1989","slug":"mazda-3-1989-for-sale-kegalle","year":1989,"km":500757,"town":"Kegalle","shop":"","photo":"495d5270-8c8b-4cef-9b52-2b8d4d085385","posted":"2026-10-19T06:52:17.000Z"},
+{"prices":[{"t":"2026-12-16T10:22:15.767Z","p":10690000}],"id":"6b223d713db38095b0fd7803","title":"Mazda 3 2016","slug":"mazda-3-2016-for-sale-colombo-45","year":2016,"km":25103,"town":"Colombo","shop":"Jaydee Automobiles","photo":"be0e79bb-1567-4875-9bc9-d99251cfba8d","posted":"2026-12-16T07:27:45.000Z"}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":13,"avg":2575000,"min":980000},{"t":"2026-12-16T10:22:15.767Z","n":14,"avg":3199231,"min":980000}]}

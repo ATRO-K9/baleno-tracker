@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":44,"avg":1571091,"min":1090000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1400000}],"id":"6b222176d2cc0de887a9d52e","title":"Tata Nano 2011","slug":"tata-nano-2011-for-sale-kandy-61","year":2011,"km":259000,"town":"Kandy","shop":"","photo":"e59519ff-c96c-4296-a9dd-657b0585d200","posted":"2026-12-16T05:28:22.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2400000}],"id":"6b213b73a629a80bea7b86d1","title":"Tata Nano 2017","slug":"tata-nano-twist-2017-for-sale-gampaha-1","year":2017,"km":92000,"town":"Gampaha","shop":"","photo":"3f095249-57c8-441f-88d3-99b5098aca70","posted":"2026-12-15T13:06:59.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1090000}],"id":"6b201f1c0739a07f2489ade5","title":"Tata Nano 2011","slug":"tata-nano-orginal-2011-for-sale-galle","year":2011,"km":50000,"town":"Galle","shop":"","photo":"b9e373cb-2ec1-4da3-bbcb-adfb9ba14c60","posted":"2026-12-14T16:53:48.000Z"},
@@ -43,4 +43,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2000000}],"id":"6adaf05b428c7d7dfe735c3e","title":"Tata Nano XM 2016","slug":"tata-nano-xm-2016-for-sale-matara","year":2016,"km":195000,"town":"Matara","shop":"","photo":"fd0f5f78-21f9-420f-a9de-446f834f4402","posted":"2026-10-23T05:27:55.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1385000}],"id":"6ad65b3d3c2db8bd6b442f89","title":"Tata Nano LX 2011","slug":"tata-nano-lx-2011-for-sale-colombo-387","year":2011,"km":168000,"town":"Colombo","shop":"","photo":"58b535e6-a127-4971-b839-4019ca3e9a7c","posted":"2026-10-19T18:02:37.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1375000}],"id":"6ad3641ca0e779dda3480179","title":"Tata Nano 2011","slug":"tata-nano-2011-for-sale-colombo-1475","year":2011,"km":1,"town":"Colombo","shop":"","photo":"5ec7a722-762c-4baa-b74d-fb9161ed1e14","posted":"2026-10-17T12:03:40.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":44,"avg":1571091,"min":1090000}]}

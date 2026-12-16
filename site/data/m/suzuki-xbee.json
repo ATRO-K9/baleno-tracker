@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":9264091,"min":7475000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10500000}],"id":"6b212252254d94c30ff83363","title":"Suzuki XBee Hybrid MZ 2025","slug":"suzuki-xbee-hybrid-mz-2025-for-sale-colombo-7","year":2025,"km":100,"town":"Colombo","shop":"Trust Lanka Corporation Colombo Pvt Ltd","photo":"8d9171ab-afc7-40fd-acd5-6272722ea41c","posted":"2026-12-15T11:19:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7990000}],"id":"6b20f0db6908872b72942c45","title":"Suzuki XBee Hybrid 2018","slug":"suzuki-xbee-hybrid-2018-for-sale-colombo-9","year":2018,"km":99000,"town":"Colombo","shop":"Motor Point","photo":"ef0720d9-08ba-4877-a767-5bbd1816bd57","posted":"2026-12-15T07:48:43.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7990000}],"id":"6b1ceea4631c6e2636e69741","title":"Suzuki XBee Hybrid 2018","slug":"suzuki-xbee-hybrid-2018-for-sale-colombo-8","year":2018,"km":62000,"town":"Colombo","shop":"Motor Point","photo":"28f2b40c-746b-4933-8ba3-31b8e1613de4","posted":"2026-12-12T06:50:12.000Z"},
@@ -10,4 +10,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7475000}],"id":"6b0086a75a30aa59b49b2dcc","title":"Suzuki XBee X MZ Hybrid 2018","slug":"suzuki-xbee-x-bee-mz-hybrid-2018-for-sale-kurunegala","year":2018,"km":72000,"town":"Kurunegala","shop":"","photo":"10b7d9d3-b759-4037-8492-de643ba7f2ec","posted":"2026-11-20T17:43:03.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9625000}],"id":"6af849de11ae9c9497649210","title":"Suzuki XBee 2025","slug":"suzuki-xbee-2025-for-sale-colombo-2","year":2025,"km":19000,"town":"Colombo","shop":"Universal Auto Marketing","photo":"b4623837-30b0-46de-a0f1-99cd01c93d71","posted":"2026-11-14T11:45:34.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9975000}],"id":"6ad35f3db7e9e6c2771114fa","title":"Suzuki XBee Turbo 2023","slug":"suzuki-xbee-turbo-2023-for-sale-colombo","year":2023,"km":19800,"town":"Colombo","shop":"Universal Auto Marketing","photo":"9abecfae-cae2-43b0-afd2-2c477f872549","posted":"2026-10-17T11:42:53.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":9264091,"min":7475000}]}

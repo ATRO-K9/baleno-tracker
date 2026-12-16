@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":83,"avg":16545241,"min":9000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12200000}],"id":"6b224771607369a920d3b138","title":"Audi A3 Sedan 1.4L TFSI 2020","slug":"audi-a3-sedan-14l-tfsi-2020-for-sale-gampaha-2","year":2020,"km":80000,"town":"Gampaha","shop":"PEARL  AUTO MART","photo":"e2bdc8e8-f5f1-401d-a95a-a0d1cb27a1f5","posted":"2026-12-16T08:10:25.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16350000}],"id":"6b222fa35812153d65ce9d6d","title":"Audi A3 Advance 2022","slug":"audi-a3-advance-2022-for-sale-colombo-18","year":2022,"km":24000,"town":"Colombo","shop":"Empire Motors","photo":"63a504e9-3d51-4e93-9c66-ed0a55e9f783","posted":"2026-12-16T06:28:51.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10250000}],"id":"6b19140045fb21343914dea5","title":"Audi A3 2018","slug":"audi-a3-2018-for-sale-colombo-470","year":2018,"km":58000,"town":"Colombo","shop":"Prasan","photo":"f26ad594-05cc-44bc-b456-02d737c07832","posted":"2026-12-09T08:40:32.000Z"},
@@ -82,4 +82,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11760000}],"id":"6ad6f01dda854adab811ca31","title":"Audi A3 S Line 2017","slug":"audi-a3-s-line-2017-for-sale-gampaha-2","year":2017,"km":80000,"town":"Gampaha","shop":"","photo":"22917bba-3aa3-41d1-8e30-056af5ed6267","posted":"2026-10-20T04:37:49.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15500000}],"id":"6a85963d02e9e159b4c7792e","title":"Audi A3 Sportback Advanced 2024","slug":"audi-a3-sportback-advanced-2024-for-sale-colombo-31","year":2024,"km":8000,"town":"Colombo","shop":"","photo":"73dbdaf7-e21b-498e-ade1-101959a818e9","posted":"2026-08-19T11:40:45.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":19500000}],"id":"6ad4716700617408901788cc","title":"Audi A3 2023","slug":"audi-a3-2023-for-sale-colombo-85","year":2023,"km":6600,"town":"Colombo","shop":"Car Collection Pvt Ltd","photo":"7a460298-bbed-454f-b1dd-623be5a191b6","posted":"2026-10-18T07:12:39.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":83,"avg":16545241,"min":9000000}]}

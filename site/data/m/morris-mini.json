@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1645000,"min":1590000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1590000}],"id":"6b10cff1823f9dfd0198be36","title":"Morris Mini 1965","slug":"morris-mini-cooper-1965-for-sale-colombo-1","year":1965,"km":150000,"town":"Colombo","shop":"","photo":"09358c6e-1a9a-4687-8ed1-fea7c6d813b2","posted":"2026-12-03T02:12:01.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1700000}],"id":"6aec92fa1d0b6126cb301680","title":"Morris Mini 1970","slug":"morris-mini-1970-for-sale-gampaha","year":1970,"km":89700,"town":"Gampaha","shop":"","photo":"541ac7dc-a6c3-4918-bbe5-1b25a3aebf71","posted":"2026-11-05T14:30:18.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1645000,"min":1590000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":13,"avg":38276154,"min":18000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":23500000}],"id":"6b03d4b46ff33a2c2ba98995","title":"BMW X5 Individual 2017","slug":"bmw-x5-individual-2017-for-sale-colombo","year":2017,"km":90000,"town":"Colombo","shop":"Thiloka Ihalagamage","photo":"f1e1a4b2-7a08-4b0d-a43d-c214094d8569","posted":"2026-11-23T05:52:52.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":20000000}],"id":"6b1e59a1c9bc7c390652b00d","title":"BMW X5 Sdrive 2016","slug":"bmw-x5-sdrive-2016-for-sale-colombo-1","year":2016,"km":101000,"town":"Colombo","shop":"Ceylon Prestige Motorsport Pvt Ltd","photo":"c38b5086-4fab-4f66-8cc5-2b2757156001","posted":"2026-12-13T08:38:57.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":115000000}],"id":"6b1e103006c4761ebc3c904a","title":"BMW X5 40D M sport 2026","slug":"bmw-x5-40d-m-sport-2026-for-sale-colombo","year":2026,"km":2000,"town":"Colombo","shop":"Dream Car","photo":"679efc99-763c-45c4-8c2f-f31ec9e3bbbe","posted":"2026-12-13T03:25:36.000Z"},
@@ -12,4 +12,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":18000000}],"id":"6af2b9316f650814e6c5df66","title":"BMW X5 2017","slug":"bmw-x5-2017-for-sale-gampaha","year":2017,"km":105000,"town":"Gampaha","shop":"","photo":"f92f9220-306d-4a52-8313-2f8611fbd9a3","posted":"2026-11-10T06:26:57.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":21000000}],"id":"6ae5ae3057a42f5809454316","title":"BMW X5 2016","slug":"bmw-x5-2016-for-sale-colombo-181","year":2016,"km":112000,"town":"Colombo","shop":"","photo":"cae22e29-93cb-44aa-83e3-db61b8f9b723","posted":"2026-10-31T09:00:32.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":22100000}],"id":"6adee14f3e7aae2fe613daad","title":"BMW X5 2017","slug":"bmw-x5-2017-for-sale-colombo-16","year":2017,"km":135000,"town":"Colombo","shop":"","photo":"52937118-970f-46d2-8f7e-4bf3bd758508","posted":"2026-10-26T05:12:47.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":13,"avg":38276154,"min":18000000}]}

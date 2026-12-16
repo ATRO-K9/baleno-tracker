@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":9,"avg":16075000,"min":14500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14500000}],"id":"6b1bd693a50b0c8f51e80611","title":"BYD ATTO 3 Advanced 2025","slug":"byd-atto-3-advanced-2025-for-sale-gampaha-3","year":2025,"km":34000,"town":"Gampaha","shop":"Kusum Car Sale & Tyres","photo":"1db90ad1-81cc-4c99-861b-daaf05228f7d","posted":"2026-12-11T10:55:15.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15375000}],"id":"6b085f00a257113dde134101","title":"BYD ATTO 3 2025","slug":"byd-atto-3-2025-for-sale-colombo-49","year":2025,"km":30000,"town":"Colombo","shop":"","photo":"f65db2cd-aa43-48cb-86d7-7650bc1c72f9","posted":"2026-11-26T16:32:00.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14600000}],"id":"6b0c14fc762df1c4b8b2b66a","title":"BYD ATTO 3 2025","slug":"byd-atto-3-2025-for-sale-colombo-50","year":2025,"km":30000,"town":"Colombo","shop":"","photo":"3613a292-4eb5-4217-b8f0-6041747ac337","posted":"2026-11-29T12:05:16.000Z"},
@@ -8,4 +8,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17550000}],"id":"6af4010ae6aa7326c29a5a67","title":"BYD ATTO 3 2025","slug":"byd-atto-3-2025-for-sale-colombo-48","year":2025,"km":20000,"town":"Colombo","shop":"","photo":"e706a5b0-78c2-4581-9844-ab8b711507a9","posted":"2026-11-11T05:45:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15800000}],"id":"6ae442dcfa61e4ad5abc8771","title":"BYD ATTO 3 2025","slug":"byd-atto-3-2025-for-sale-kurunegala-2","year":2025,"km":62000,"town":"Kurunegala","shop":"","photo":"68e2967d-40b5-44af-9175-f0a849593c99","posted":"2026-10-30T07:10:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15500000}],"id":"6a85ce3c26b5b373f940c973","title":"BYD ATTO 3 2025","slug":"byd-atto-3-2025-for-sale-colombo-28","year":2025,"km":13500,"town":"Colombo","shop":"","photo":"41f3da17-b9c6-4d7f-804a-92d7878abe5a","posted":"2026-08-19T15:39:40.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":9,"avg":16075000,"min":14500000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T10:19:30.041Z","n":36,"avg":26645429,"min":8200000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":25800000}],"id":"6aafb927eb63959d8b57c72b","title":"Land Rover Discovery 4 HSE SDV6 Diesel 2014","slug":"land-rover-discovery-4-hse-sdv6-diesel-2014-for-sale-colombo-3","year":2014,"km":183000,"town":"Colombo","shop":"LUXCARS","photo":"94828484-8b8d-4d5d-bdc7-06341f0e7270","posted":"2026-09-20T10:44:55.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":24000000}],"id":"6b20ff5c38c1963b13509721","title":"Land Rover Discovery 4 4S 2015","slug":"land-rover-discovery-4-4s-2015-for-sale-gampaha-2","year":2015,"km":162000,"town":"Gampaha","shop":"MR Amjath","photo":"9b13aec9-20b8-4f22-bbad-3fb920b2f415","posted":"2026-12-15T08:50:36.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":29000000}],"id":"6b1e6ec1d500ce94c181aa28","title":"Land Rover Discovery 4 SDV6 7 Seater 2015","slug":"land-rover-discovery-4-sdv6-7-seater-2015-for-sale-colombo","year":2015,"km":92000,"town":"Colombo","shop":"LX Automotive","photo":"bc16f9cb-5712-40a6-a517-d392b2ffd1a6","posted":"2026-12-13T10:09:05.000Z"},
@@ -35,4 +35,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":22000000}],"id":"6ad6e54b1e73714d3e5585ac","title":"Land Rover Discovery SDV6 2012","slug":"land-rover-discovery-defender-sdv6-2026-for-sale-colombo","year":2012,"km":151152,"town":"Colombo","shop":"","photo":"9e1e4246-4ff2-475f-b10b-4ed060fea29a","posted":"2026-10-20T03:51:39.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":16000000}],"id":"6ad6dfb0da854adab811c96a","title":"Land Rover Discovery HSE 2006","slug":"land-rover-discovery-hse-2006-for-sale-colombo-4","year":2006,"km":220000,"town":"Colombo","shop":"","photo":"79507d85-4fdf-4083-a87e-0c6b5f1bb525","posted":"2026-10-20T03:27:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":23000000}],"id":"6ad453ce78da70c9c0b30c90","title":"Land Rover Discovery 2014","slug":"land-rover-discovery-2014-for-sale-colombo-4","year":2014,"km":212000,"town":"Colombo","shop":"","photo":"2c3c1359-0688-4f99-8de7-d6389facf80e","posted":"2026-10-18T05:06:22.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T10:19:30.041Z","n":36,"avg":26645429,"min":8200000}]}

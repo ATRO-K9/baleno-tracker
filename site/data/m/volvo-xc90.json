@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":28875000,"min":23000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":23000000}],"id":"6b1a4aeb8cb611faa1c422bc","title":"Volvo XC90 T6 Inscription 2016","slug":"volvo-xc90-t6-inscription-2016-for-sale-colombo-1","year":2016,"km":120000,"town":"Colombo","shop":"","photo":"062cf999-9e38-4482-b97d-8cc5b43f5e62","posted":"2026-12-10T06:47:07.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":35000000}],"id":"6b092477e35ae03eccf8a02c","title":"Volvo XC90 D5 R Design 2019","slug":"volvo-xc90-d5-r-design-2019-for-sale-colombo","year":2019,"km":135000,"town":"Colombo","shop":"","photo":"21ac5dc6-717f-4d42-9cc5-59516ff509fa","posted":"2026-11-27T06:34:31.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":29500000}],"id":"6af579b8e7572d48e560bf08","title":"Volvo XC90 T8 Twin Engine AWD 2019","slug":"volvo-xc90-t8-twin-engine-awd-2019-for-sale-colombo","year":2019,"km":83000,"town":"Colombo","shop":"LUXCARS","photo":"db87e94a-ba51-42e8-a95c-9af17c0415c8","posted":"2026-11-12T08:32:56.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":28000000}],"id":"6ad89430e909acc21fef096c","title":"Volvo XC90 2017","slug":"volvo-xc90-2017-for-sale-colombo-1","year":2017,"km":150000,"town":"Colombo","shop":"","photo":"8a3465ec-b6f4-4d3c-b68a-f9743b17ab65","posted":"2026-10-21T10:30:08.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":28875000,"min":23000000}]}

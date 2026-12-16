@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":31500000,"min":25500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":25500000}],"id":"6b1d1cdf75d4732146e610df","title":"BMW 740e Luxury Premium Plus 2018","slug":"bmw-740e-luxury-premium-plus-2018-for-sale-colombo-1","year":2018,"km":30000,"town":"Colombo","shop":"Alba Holdings (PVT) LTD ","photo":"496020be-019f-4820-aac5-f329aad1496e","posted":"2026-12-12T10:07:27.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":31500000}],"id":"6b1a28c2c0b39d2f1fc2ddd1","title":"BMW 740e iPerformance M-Sport 2018","slug":"bmw-740e-iperformance-m-sport-2018-for-sale-colombo-16","year":2018,"km":94500,"town":"Colombo","shop":"Carconnect ","photo":"2a904b52-405e-4bb4-a57e-cb4eaffa481d","posted":"2026-12-10T04:21:22.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":31000000}],"id":"6b0d01f88d410143546a9f8c","title":"BMW 740e M Sport 2016","slug":"bmw-740e-m-sport-2016-for-sale-colombo-3","year":2016,"km":68000,"town":"Colombo","shop":"Fawmy Traders","photo":"ec2a55ac-45dd-4bba-b044-8e28b36599d6","posted":"2026-11-30T04:56:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":38000000}],"id":"6afd92f5b7906aed263e315b","title":"BMW 740e 2018","slug":"bmw-740e-2018-for-sale-gampaha-1","year":2018,"km":37000,"town":"Gampaha","shop":"","photo":"82f9c145-a90b-4235-8fe7-df0a658ab9c0","posted":"2026-11-18T11:58:45.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":31500000,"min":25500000}]}

@@ -1,5 +1,5 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":24950000,"min":13850000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13850000}],"id":"6b19336b774f894306589466","title":"Toyota Noah Voxy 2014","slug":"toyota-noah-voxy-2014-for-sale-colombo-3","year":2014,"km":241000,"town":"Colombo","shop":"Elegant Autos (Pvt) Ltd","photo":"a7f7bcec-5942-41ef-a4fc-49016c0e4707","posted":"2026-12-09T10:54:35.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":28500000}],"id":"6a1d3b702caca9f3d554e5bb","title":"Toyota Noah 2025","slug":"toyota-noah-2025-for-sale-colombo-1","year":2025,"km":17000,"town":"Colombo","shop":"R.A Lanka Motors","photo":"773561ba-a305-432f-aebc-b6a879dd5559","posted":"2026-06-01T07:57:36.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":32500000}],"id":"6ad5eefcb6342c3e3e02f84e","title":"Toyota Noah SZ Hybrid 2026","slug":"toyota-noah-sz-hybrid-2026-for-sale-colombo-5","year":2026,"km":0,"town":"Colombo","shop":"","photo":"39ce75b1-e936-466b-8e50-2c03bb29fc96","posted":"2026-10-19T10:20:44.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":24950000,"min":13850000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":23,"avg":13143478,"min":3475000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6325000}],"id":"6b21d8818fa4a7908a647f08","title":"Hyundai Santa Fe DIESEL AUTO 2008","slug":"hyundai-santa-fe-diesel-auto-2008-for-sale-colombo-4","year":2008,"km":186999,"town":"Colombo","shop":"S.S.AUTO TRADING ","photo":"26c43490-ec0c-47d8-92eb-0b2791e8a49e","posted":"2026-12-16T00:17:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10950000}],"id":"6b156df3fdfa04f795e4f5cd","title":"Hyundai Santa Fe 7-Seater 2013","slug":"hyundai-santa-fe-7-seater-2013-for-sale-colombo","year":2013,"km":121500,"town":"Colombo","shop":"","photo":"61cd9f66-3e79-43ef-90b6-139cd7c36171","posted":"2026-12-06T14:15:15.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3475000}],"id":"6b1bb092cc9e6e62d357dd8a","title":"Hyundai Santa Fe SM 2003","slug":"hyundai-santa-fe-sm-2003-for-sale-colombo","year":2003,"km":200000,"town":"Colombo","shop":"Harindra","photo":"5a1b1cc2-9d0b-49aa-934d-976fb5efd00f","posted":"2026-12-11T08:13:06.000Z"},
@@ -22,4 +22,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9100000}],"id":"6adb84c5a83dd75dfa28c951","title":"Hyundai Santa Fe 2011","slug":"hyundai-santa-fe-2011-for-sale-colombo-28","year":2011,"km":119400,"town":"Colombo","shop":"","photo":"5622dadb-c7d3-45d9-8994-2ee6c86a4b94","posted":"2026-10-23T16:01:09.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8850000}],"id":"6adb18b72427287c7e04fc71","title":"Hyundai Santa Fe 2011","slug":"hyundai-santa-fe-2011-for-sale-kalutara-1","year":2011,"km":200000,"town":"Kalutara","shop":"Prius Mahagedara Pvt Ltd","photo":"75666f1b-98f7-4be3-a114-9c63633eb262","posted":"2026-10-23T08:20:07.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11000000}],"id":"6ad47afe75939369b0f488c0","title":"Hyundai Santa Fe Fully Loaded 2015","slug":"hyundai-santa-fe-fully-loaded-2015-for-sale-colombo","year":2015,"km":122000,"town":"Colombo","shop":"","photo":"978f63ab-91f8-4101-a024-0e9bdeaf1fee","posted":"2026-10-18T07:53:34.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":23,"avg":13143478,"min":3475000}]}

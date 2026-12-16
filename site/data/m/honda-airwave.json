@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":5500000,"min":5500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6b14fbd13a97e6c984955436","title":"Honda Airwave 2007","slug":"honda-airwave-base-2007-for-sale-gampaha","year":2007,"km":280000,"town":"Gampaha","shop":"","photo":"1300275c-b6b6-47de-a816-e8ee1b9c3013","posted":"2026-12-06T06:08:17.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":5500000,"min":5500000}]}

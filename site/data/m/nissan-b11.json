@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":778571,"min":550000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1230000}],"id":"6b0e63fe2fa24f92d7eada30","title":"Nissan B11 1985","slug":"nissan-b11-1985-for-sale-gampaha-336","year":1985,"km":344400,"town":"Gampaha","shop":"","photo":"f76d5ee6-3cd6-494d-8747-a6daa106ce71","posted":"2026-12-01T06:06:54.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":800000}],"id":"6b03ea8c7ddfeb443013145d","title":"Nissan B11 1978","slug":"nissan-b11-good-runing-1978-for-sale-matale","year":1978,"km":178000,"town":"Matale","shop":"","photo":"c29d8fc5-1098-4f7b-81bc-84d5a450a411","posted":"2026-11-23T07:26:04.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":550000}],"id":"6aedbd8fa73b922056383a4b","title":"Nissan B11 1985","slug":"nissan-b11-1985-for-sale-kurunegala-155","year":1985,"km":150000,"town":"Kurunegala","shop":"Sell Fast | කුලියාපිටිය දැන්වීම් ආයතනය ","photo":"6704b4fc-9434-4781-8e22-ac3fa0e59c29","posted":"2026-11-06T11:44:15.000Z"},
@@ -6,4 +6,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":850000}],"id":"6adf644325e46cda65df5309","title":"Nissan B11 1980","slug":"nissan-b11-1980-for-sale-galle","year":1980,"km":226000,"town":"Galle","shop":"","photo":"76d0690b-b818-4f0f-af01-1baa2db1b859","posted":"2026-10-26T14:31:31.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":690000}],"id":"6adc62643e4bd0da65477758","title":"Nissan B11 1986","slug":"nissan-b11-1986-for-sale-galle","year":1986,"km":110000,"town":"Galle","shop":"","photo":"994a546b-d72e-4fa3-9129-1b71e958bb4f","posted":"2026-10-24T07:46:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":650000}],"id":"6ad8e418f30f8b172f015fe3","title":"Nissan B11 1985","slug":"nissan-b11-1985-for-sale-kurunegala-154","year":1985,"km":213498,"town":"Kurunegala","shop":"","photo":"1887ac34-f455-433d-aa75-05b01216d816","posted":"2026-10-21T16:11:04.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":7,"avg":778571,"min":550000}]}

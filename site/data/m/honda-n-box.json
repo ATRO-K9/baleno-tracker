@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":18,"avg":7688000,"min":6475000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8350000}],"id":"6b2125dbdb99148369152d8c","title":"Honda N-Box L Turbo 2023","slug":"honda-n-box-l-turbo-2023-for-sale-colombo","year":2023,"km":18300,"town":"Colombo","shop":"Trust Lanka Corporation Colombo Pvt Ltd","photo":"f54bab5c-c4d1-4f95-8d27-816036e4ecea","posted":"2026-12-15T11:34:51.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9290000}],"id":"6b1bbe00a50b0c8f51e80516","title":"Honda N-Box Custom GT Turbo PRM 2024","slug":"honda-n-box-custom-gt-turbo-prm-2024-for-sale-colombo-29","year":2024,"km":13500,"town":"Colombo","shop":"Apple Car International Pvt Ltd.","photo":"279e8dd1-ab9d-4fb0-9b26-dd2a305aeff4","posted":"2026-12-11T09:10:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6475000}],"id":"6ae432e02946a7c3d7f869f2","title":"Honda N-Box GL 2017","slug":"honda-n-box-g-l-2017-for-sale-galle","year":2017,"km":112500,"town":"Galle","shop":"","photo":"454fe737-9179-4d59-b808-9d3bb1b8f071","posted":"2026-10-30T06:02:08.000Z"},
@@ -17,4 +17,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7550000}],"id":"6ae8044804b5d37c122970db","title":"Honda N-Box G 2024","slug":"honda-n-box-g-2024-for-sale-colombo-24","year":2024,"km":63000,"town":"Colombo","shop":"","photo":"68cde511-1550-46ff-8bd7-614ab5b1d301","posted":"2026-11-02T03:32:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8250000}],"id":"6ae44aa5f0ac92d2e3fd70f4","title":"Honda N-Box 2024","slug":"honda-n-box-2024-for-sale-kurunegala-3","year":2024,"km":4904,"town":"Kurunegala","shop":"Sanchith Sri Motors","photo":"1ac19c6f-7219-47a3-b662-5f8f96e65ce7","posted":"2026-10-30T07:43:33.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7600000}],"id":"6ad83f03145968d946d71adf","title":"Honda N-Box J5 2024","slug":"honda-n-box-j5-2024-for-sale-colombo-5","year":2024,"km":63000,"town":"Colombo","shop":"","photo":"d9547f21-0efe-4b32-a924-44dbd0960a60","posted":"2026-10-21T04:26:43.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":18,"avg":7688000,"min":6475000}]}

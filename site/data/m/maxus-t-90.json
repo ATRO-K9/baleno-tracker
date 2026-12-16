@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":18000000,"min":18000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":18000000}],"id":"6b1d0bc3571ef2ebd411c819","title":"Maxus T90 2025","slug":"maxus-t90-2025-for-sale-colombo-31","year":2025,"km":0,"town":"Colombo","shop":"Premium Cars (Pvt) Ltd","photo":"705cd38b-fad8-4c25-a994-5c3bce8ea3b0","posted":"2026-12-12T08:54:27.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":18000000,"min":18000000}]}

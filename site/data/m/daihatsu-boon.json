@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":47,"avg":8095532,"min":6900000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8200000}],"id":"6b20b8a8dd65b538621eaeab","title":"Daihatsu Boon 2023","slug":"daihatsu-boon-2023-for-sale-colombo-47","year":2023,"km":7500,"town":"Colombo","shop":"","photo":"b49e87be-1539-47a5-ad3a-751f4e4b2024","posted":"2026-12-15T03:48:56.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8100000}],"id":"6b1f7c8194b8eb12f6d11c98","title":"Daihatsu Boon 2023","slug":"daihatsu-boon-2023-for-sale-colombo-46","year":2023,"km":7200,"town":"Colombo","shop":"VRR Enterprises Pvt Ltd","photo":"408506b8-b328-42de-96a2-01f1c8e6f2e6","posted":"2026-12-14T05:20:01.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7890000}],"id":"6b1bde61f0261a9098d1beba","title":"Daihatsu Boon x 2023","slug":"daihatsu-boon-x-2023-for-sale-colombo-31","year":2023,"km":20000,"town":"Colombo","shop":"","photo":"4c463dce-3fa1-4f89-b4d1-e7f0f7c52cb7","posted":"2026-12-11T11:28:33.000Z"},
@@ -46,4 +46,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8350000}],"id":"6ad6e5500eb6a43fb511c9a2","title":"Daihatsu Boon moda 2023","slug":"daihatsu-boon-moda-2023-for-sale-colombo-3","year":2023,"km":8500,"town":"Colombo","shop":"","photo":"2bd99c30-0736-41d1-8d36-16122a2a53c5","posted":"2026-10-20T03:51:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8175000}],"id":"6ad6dfb25dfae8fcdb79b7bf","title":"Daihatsu Boon X 2023","slug":"daihatsu-boon-x-2023-for-sale-colombo-16","year":2023,"km":24000,"town":"Colombo","shop":"","photo":"399d926e-ce6d-4c88-aad1-db58da26049a","posted":"2026-10-20T03:27:46.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8300000}],"id":"6ad4424e7454aa5090670d74","title":"Daihatsu Boon 2023","slug":"daihatsu-boon-2023-for-sale-colombo-27","year":2023,"km":63000,"town":"Colombo","shop":"VRR Enterprises Pvt Ltd","photo":"182166e1-6c13-48a9-90fb-7277692d4d03","posted":"2026-10-18T03:51:42.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":47,"avg":8095532,"min":6900000}]}

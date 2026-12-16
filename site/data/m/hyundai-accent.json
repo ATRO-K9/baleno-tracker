@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":14,"avg":2944286,"min":1380000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2200000}],"id":"6b0ba1de762df1c4b8b2b28b","title":"Hyundai Accent 2000","slug":"hyundai-accent-2000-for-sale-gampaha-259","year":2000,"km":280000,"town":"Gampaha","shop":"","photo":"cefd6a5b-0c0f-4760-9efe-47caa074482c","posted":"2026-11-29T03:54:06.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2650000}],"id":"6b17f7e9a80c8860e25b027e","title":"Hyundai Accent 2002","slug":"hyundai-accent-2002-for-sale-gampaha-150","year":2002,"km":154688,"town":"Gampaha","shop":"","photo":"487f82ac-5035-41fc-b388-49d01c802151","posted":"2026-12-08T12:28:25.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2450000}],"id":"6b12804c9f0aa40647401feb","title":"Hyundai Accent 2000","slug":"hyundai-accent-2000-for-sale-batticaloa-6","year":2000,"km":110000,"town":"Batticaloa","shop":"","photo":"16977ff6-640d-4cce-8c82-eec760370829","posted":"2026-12-04T08:56:44.000Z"},
@@ -13,4 +13,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2650000}],"id":"6ae56592049ce4efb7c4051d","title":"Hyundai Accent 2003","slug":"hyundai-accent-2003-for-sale-gampaha-62","year":2003,"km":26500,"town":"Gampaha","shop":"","photo":"a022037c-575b-4cb2-a035-8571787387fb","posted":"2026-10-31T03:50:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1380000}],"id":"6ad51c6369044910a88ee7da","title":"Hyundai Accent 1994","slug":"hyundai-accent-1994-for-sale-colombo-1","year":1994,"km":127560,"town":"Colombo","shop":"","photo":"6e86c764-71f7-4748-8308-d2ec6411b84e","posted":"2026-10-18T19:22:11.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2700000}],"id":"6ad48a8d69044910a88ee4d9","title":"Hyundai Accent 2000","slug":"hyundai-accent-2000-for-sale-galle-96","year":2000,"km":246000,"town":"Galle","shop":"","photo":"ae2bc2b8-8208-4a90-9bae-70fe3ac091f7","posted":"2026-10-18T08:59:57.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":14,"avg":2944286,"min":1380000}]}

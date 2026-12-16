@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":130,"avg":10214070,"min":6600000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14750000}],"id":"6b0a844cd60dd51e8b38ec9b","title":"Toyota Axio Hybrid- Rear Wiper 2024","slug":"toyota-axio-hybrid-rear-wiper-2024-for-sale-colombo","year":2024,"km":15413,"town":"Colombo","shop":"Ali Global Lanka","photo":"c849a34b-37bc-46ed-89a3-bba5ba687990","posted":"2026-11-28T07:35:40.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9000000}],"id":"6b0322db3b574657e494ebda","title":"Toyota Axio G Grade 2014","slug":"toyota-axio-g-grade-2014-for-sale-gampaha-63","year":2014,"km":154000,"town":"Gampaha","shop":"","photo":"5561b65a-dc27-400f-ab57-f34f30bb417b","posted":"2026-11-22T17:14:03.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":11800000}],"id":"6af3dc79250abecb0e2882cc","title":"Toyota Axio WxB 2017","slug":"toyota-axio-wxb-2017-for-sale-colombo-1909","year":2017,"km":175000,"town":"Colombo","shop":"","photo":"13c25f66-e743-425f-82b1-e563d6614275","posted":"2026-11-11T03:09:45.000Z"},
@@ -129,4 +129,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12900000}],"id":"6ad48869c8193ea871a8683f","title":"Toyota Axio 2018","slug":"toyota-axio-2018-for-sale-jaffna","year":2018,"km":90000,"town":"Jaffna","shop":"","photo":"3065630b-2ee6-4046-b0fc-4ae31c31d301","posted":"2026-10-18T08:50:49.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12500000}],"id":"6ad468f13b6595528a178871","title":"Toyota Axio 2017","slug":"toyota-axio-cat-2017-for-sale-monaragala","year":2017,"km":125000,"town":"Monaragala","shop":"","photo":"8069a8dd-d114-4b53-9cc3-1df1d405b6f8","posted":"2026-10-18T06:36:33.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12300000}],"id":"6ad4229d056c7830f844bc5a","title":"Toyota Axio 2018","slug":"toyota-axio-2018-for-sale-galle-3","year":2018,"km":125000,"town":"Galle","shop":"","photo":"95a7d8fd-68a5-4c1e-8b43-89f166a4d0d8","posted":"2026-10-18T01:36:29.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":130,"avg":10214070,"min":6600000}]}

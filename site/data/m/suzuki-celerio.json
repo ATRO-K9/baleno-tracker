@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":55,"avg":5334891,"min":4475000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5175000}],"id":"6b1d49cbc1ede151a4a8e415","title":"Suzuki Celerio 2015","slug":"suzuki-celerio-2015-for-sale-gampaha-478","year":2015,"km":93000,"town":"Gampaha","shop":"VS Auto Mart","photo":"06cbcf65-29d5-4eb3-9679-59048347211c","posted":"2026-12-12T13:19:07.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5075000}],"id":"6b21259e254d94c30ff8338c","title":"Suzuki Celerio Vxi Limited 2015","slug":"suzuki-celerio-vxi-limited-2015-for-sale-gampaha-8","year":2015,"km":124000,"town":"Gampaha","shop":"VS Auto Mart","photo":"139f9e9c-961c-4303-a820-1d5ce78b9cf6","posted":"2026-12-15T11:33:50.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5350000}],"id":"6ad88826e909acc21fef08fe","title":"Suzuki Celerio 2016","slug":"suzuki-celerio-2016-for-sale-jaffna-1","year":2016,"km":121800,"town":"Jaffna","shop":"","photo":"32d4c924-4e55-43b4-b98b-ed4cc0336d8d","posted":"2026-10-21T09:38:46.000Z"},
@@ -54,4 +54,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5250000}],"id":"6ad702352bd40fdc7f51d27a","title":"Suzuki Celerio 2015","slug":"suzuki-celerio-2015-for-sale-colombo-1422","year":2015,"km":174367,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"fddc77ac-5b4a-4923-9dc8-08a33e4f69db","posted":"2026-10-20T05:55:01.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5990000}],"id":"6ad5fc1bc1049b401916806a","title":"Suzuki Celerio 2017","slug":"suzuki-celerio-2017-for-sale-colombo-38","year":2017,"km":61121,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"886ec334-294b-401d-90b9-ab5cd0bc6257","posted":"2026-10-19T11:16:43.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5375000}],"id":"6ad37723f2d01c75fd480176","title":"Suzuki Celerio Vxi Auto 2015","slug":"suzuki-celerio-vxi-auto-2015-for-sale-gampaha-278","year":2015,"km":75000,"town":"Gampaha","shop":"VS Auto Mart","photo":"00da2da7-5564-477d-ba23-66e07744f484","posted":"2026-10-17T13:24:51.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":55,"avg":5334891,"min":4475000}]}

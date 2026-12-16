@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":40750000,"min":39000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":40000000}],"id":"67ef8a8b1763510048c416c1","title":"Mercedes Benz CLA 250 AMG PremPlus 2026","slug":"mercedes-benz-cla-250-amg-premplus-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"ATI Trades","photo":"66ad4863-2f26-47af-b74a-0c012d35768b","posted":"2025-04-04T07:30:19.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":40000000}],"id":"67ef86e30cb5920021bc7e2a","title":"Mercedes Benz CLA 250 AMG Prem Plus 2025","slug":"mercedes-benz-cla-250-amg-prem-plus-2025-for-sale-colombo","year":2025,"km":0,"town":"Colombo","shop":"ATI Trades","photo":"7686a267-5bb6-45b4-8507-d6dd55e85afc","posted":"2025-04-04T07:14:43.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":39000000}],"id":"6999d9ac1081a9cea6273e1b","title":"Mercedes Benz CLA 250 2025","slug":"mercedes-benz-cla-250-2025-for-sale-colombo","year":2025,"km":3000,"town":"Colombo","shop":"ATI Trades","photo":"d2a562ce-7273-45d8-9cba-9fce369ca502","posted":"2026-02-21T16:13:32.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":44000000}],"id":"690da9f1fa6a4cfd937f2a72","title":"Mercedes Benz CLA 250 250+ full electric 2026","slug":"mercedes-benz-cla-250-250-full-electric-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"ATI Trades","photo":"5090f383-c703-4b05-aed4-c65b17bf57b5","posted":"2025-11-07T08:12:33.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":40750000,"min":39000000}]}

@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":116000000,"min":116000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":116000000}],"id":"67e37d29dca6ef0050799341","title":"BMW 750iL 2025","slug":"bmw-750il-2025-for-sale-colombo","year":2025,"km":0,"town":"Colombo","shop":"ATI Trades","photo":"bfdd7b0b-85c8-4ef3-86e0-6b5d0a7e1e9f","posted":"2025-03-26T04:06:01.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":116000000,"min":116000000}]}

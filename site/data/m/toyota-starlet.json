@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":18,"avg":3124722,"min":500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4150000}],"id":"6b21faa2d2cc0de887a9d348","title":"Toyota Starlet 1998","slug":"toyota-starlet-1998-for-sale-ratnapura","year":1998,"km":273500,"town":"Ratnapura","shop":"","photo":"b95cc349-4fe2-4206-9a0c-29da7b0ce25e","posted":"2026-12-16T02:42:42.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3175000}],"id":"6b1f9071668a6fb7d26ee1f9","title":"Toyota Starlet EP82 1993","slug":"toyota-starlet-ep82-1993-for-sale-kurunegala-2","year":1993,"km":95000,"town":"Kurunegala","shop":"Sell Fast | Sampath Advertising","photo":"b1de5688-2b9f-4d03-83b5-c43b682b65c4","posted":"2026-12-14T06:45:05.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1150000}],"id":"6b1a171e0e1ad322e784f236","title":"Toyota Starlet KP61 1984","slug":"toyota-starlet-kp61-1984-for-sale-kandy","year":1984,"km":180000,"town":"Kandy","shop":"","photo":"540c8395-3253-4b3e-a71d-5be91999ecaa","posted":"2026-12-10T03:06:06.000Z"},
@@ -17,4 +17,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1980000}],"id":"6ae881e914464a10ea312a09","title":"Toyota Starlet 1997","slug":"toyota-starlet-glanza-1997-for-sale-ratnapura","year":1997,"km":215000,"town":"Ratnapura","shop":"","photo":"888d8971-39f7-46f2-be05-cbe57847f353","posted":"2026-11-02T12:28:25.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3675000}],"id":"6ad9b3bb02fcd7f0249f97b0","title":"Toyota Starlet 1998","slug":"toyota-starlet-1998-for-sale-colombo-208","year":1998,"km":234500,"town":"Colombo","shop":"","photo":"107710da-7954-43ae-bb58-371e181852e7","posted":"2026-10-22T06:56:59.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1850000}],"id":"6ad89b5aa63ef0388a66e14b","title":"Toyota Starlet 1987","slug":"toyota-starlet-1987-for-sale-kurunegala-3","year":1987,"km":248316,"town":"Kurunegala","shop":"","photo":"55a0ffd1-6caf-4832-9be2-7a13b94a910f","posted":"2026-10-21T11:00:42.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":18,"avg":3124722,"min":500000}]}

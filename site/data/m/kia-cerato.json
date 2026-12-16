@@ -1,6 +1,6 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":6050000,"min":4650000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5750000}],"id":"6b13025085a077de147295a6","title":"Kia Cerato 2011","slug":"kia-cerato-2011-for-sale-colombo-59","year":2011,"km":126670,"town":"Colombo","shop":"","photo":"9df17ea4-1ad9-41de-a1aa-69e90d77334c","posted":"2026-12-04T18:11:28.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4650000}],"id":"6af04b19c87e12245fe826ce","title":"Kia Cerato 2010","slug":"kia-cerato-2010-for-sale-gampaha-1","year":2010,"km":243000,"town":"Gampaha","shop":"","photo":"1d697101-5ba3-40a8-a493-d4a283f310de","posted":"2026-11-08T10:12:41.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8300000}],"id":"6ae97163cf0fdf43c9816c1e","title":"Kia Cerato 2014","slug":"kia-cerato-2014-for-sale-nuwara-eliya","year":2014,"km":167000,"town":"Nuwara Eliya","shop":"","photo":"492d8bf6-363b-4cd8-8b90-df5469b60198","posted":"2026-11-03T05:30:11.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5500000}],"id":"6ad85b2b7289735b90072281","title":"Kia Cerato 2011","slug":"kia-cerato-2011-for-sale-galle-3","year":2011,"km":186000,"town":"Galle","shop":"","photo":"3d72e68c-eb3f-4ad1-9358-815fdbfd7500","posted":"2026-10-21T06:26:51.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":4,"avg":6050000,"min":4650000}]}

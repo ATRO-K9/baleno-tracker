@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":85,"avg":12656373,"min":5975000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15500000}],"id":"6b21cfacd7606da6c63c1e62","title":"Toyota Premio G SUPERIOR 2019","slug":"toyota-premio-g-superior-2019-for-sale-colombo-840","year":2019,"km":115000,"town":"Colombo","shop":"Kangone Motor Traders","photo":"76c88c3f-caba-44e3-a6da-433b6d84c038","posted":"2026-12-15T23:39:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8500000}],"id":"6b210dd724d8524087955e5e","title":"Toyota Premio 2007","slug":"toyota-premio-2007-for-sale-colombo-345","year":2007,"km":230000,"town":"Colombo","shop":"","photo":"e96e979b-e601-4f1a-927d-c7fce4e7d5e3","posted":"2026-12-15T09:52:23.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15350000}],"id":"6b21e5f53db38095b0fd745e","title":"Toyota Premio NZT260 G Superior 2017","slug":"toyota-premio-nzt260-g-superior-2017-for-sale-colombo","year":2017,"km":99990,"town":"Colombo","shop":"","photo":"aed9b797-0917-4096-bd00-974ba708b3c5","posted":"2026-12-16T01:14:29.000Z"},
@@ -84,4 +84,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":19500000}],"id":"6ad6185ec1e377ac61e61b60","title":"Toyota Premio 2019","slug":"toyota-premio-2019-for-sale-colombo-240","year":2019,"km":32000,"town":"Colombo","shop":"","photo":"18cbc481-dc9c-4c67-be97-f1ed7af86e1d","posted":"2026-10-19T13:17:18.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":14250000}],"id":"6ad7049697d6459713cdb6fd","title":"Toyota Premio G Superior 2018","slug":"toyota-premio-g-superior-2018-for-sale-ratnapura-1","year":2018,"km":105000,"town":"Ratnapura","shop":"Sevhas Car Sales","photo":"1781f6b4-83ac-41a6-8c0c-78719b6a831b","posted":"2026-10-20T06:05:10.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":15100000}],"id":"6ad679af0b4c7a69cc13669d","title":"Toyota Premio 2017","slug":"toyota-premio-2017-for-sale-gampaha-286","year":2017,"km":130000,"town":"Gampaha","shop":"","photo":"b8172719-95f2-4ae0-b457-4c53f02bd546","posted":"2026-10-19T20:12:31.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":85,"avg":12656373,"min":5975000}]}

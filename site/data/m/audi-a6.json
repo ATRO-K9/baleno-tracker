@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":12301364,"min":7500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13450000}],"id":"6b221d6e887cdb0051d8388d","title":"Audi A6 S Line 2013","slug":"audi-a6-s-line-2013-for-sale-colombo-2","year":2013,"km":105000,"town":"Colombo","shop":"Carmasters","photo":"df269aec-f429-45e0-aa48-afce23e32094","posted":"2026-12-16T05:11:10.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10300000}],"id":"6af1729dc7a93f0ea0e8aad2","title":"Audi A6 Exclusive 1OF1 spec 2011","slug":"audi-a6-exclusive-1of1-spec-2011-for-sale-colombo","year":2011,"km":80000,"town":"Colombo","shop":"Amarasinghe Enterprises","photo":"7b94c449-cc64-4db1-93c4-16da5cf8032c","posted":"2026-11-09T07:13:33.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7875000}],"id":"6afc15807619837729aa14fd","title":"Audi A6 S Line Sunroof 2007","slug":"audi-a6-s-line-sunroof-2007-for-sale-colombo-2","year":2007,"km":105000,"town":"Colombo","shop":"Amarasinghe Enterprises","photo":"40a7cb10-12b1-4d82-b822-fbc4c31025f3","posted":"2026-11-17T08:51:12.000Z"},
@@ -10,4 +10,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9500000}],"id":"6af4650ce16badc20661ba05","title":"Audi A6 2007","slug":"audi-a6-2007-for-sale-colombo","year":2007,"km":150000,"town":"Colombo","shop":"","photo":"8b97b89a-7cbb-4137-ab71-dec38805f603","posted":"2026-11-11T12:52:28.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13500000}],"id":"6af1a14b61cd17033bb361d5","title":"Audi A6 2015","slug":"audi-a6-2015-for-sale-colombo-4","year":2015,"km":190000,"town":"Colombo","shop":"RB Motors","photo":"a4963132-26e9-4e3b-adf0-bd68ca9afe1a","posted":"2026-11-09T10:32:43.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":13500000}],"id":"6aef0a0603c2ef59c81db015","title":"Audi A6 Matrix LED 2013","slug":"audi-a6-matrix-led-2013-for-sale-colombo-16","year":2013,"km":145000,"town":"Colombo","shop":"RANJAN MOTORS","photo":"977da187-ec56-482b-b91d-165e5d30bccd","posted":"2026-11-07T11:22:46.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":11,"avg":12301364,"min":7500000}]}

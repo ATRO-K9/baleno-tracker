@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":27,"avg":31514630,"min":3725000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12500000}],"id":"6b20d25b6b71b30ce0233ab7","title":"Toyota RAV4 2015","slug":"toyota-rav4-2015-for-sale-colombo-19","year":2015,"km":93000,"town":"Colombo","shop":"Siva's Car Sales","photo":"cc915bea-3652-4982-9e61-aedfc1656d26","posted":"2026-12-15T05:38:35.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5395000}],"id":"6b1cd72b9f10d068df6d748a","title":"Toyota RAV4 1999","slug":"toyota-rav4-1999-for-sale-colombo-22","year":1999,"km":285281,"town":"Colombo","shop":"BUSINESS LANKA CAR SALE","photo":"51bcbf73-9af0-4ea5-b821-b6683568a4ee","posted":"2026-12-12T05:10:03.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":49500000}],"id":"6b1c99ab4a632cc5fe415b78","title":"Toyota RAV4 Z HYBRID 1of1 B/NEW 2026","slug":"toyota-rav4-z-hybrid-1of1-b-new-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"Trans Nitro Global","photo":"dcd1e26f-2173-454f-b110-d23638f0b976","posted":"2026-12-12T00:47:39.000Z"},
@@ -26,4 +26,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4500000}],"id":"6ad70d16fcf2dafa42934916","title":"Toyota RAV4 1996","slug":"toyota-rav4-1996-for-sale-kurunegala","year":1996,"km":138306,"town":"Kurunegala","shop":"Sell Fast | කුලියාපිටිය දැන්වීම් ආයතනය ","photo":"67124423-d1ce-429c-bd4c-72d8f6ecb1a6","posted":"2026-10-20T06:41:26.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":44000000}],"id":"6ad659ab2add0d58d865016e","title":"Toyota RAV4 Z Grade Hybrid 2026","slug":"toyota-rav4-z-grade-hybrid-2026-for-sale-colombo","year":2026,"km":1000,"town":"Colombo","shop":"","photo":"ab54e033-ad45-474b-94a5-4bbb083899cc","posted":"2026-10-19T17:55:55.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":44500000}],"id":"6a84086d0a22469a8213f014","title":"Toyota RAV4 Z Hev / Modellista 2026","slug":"toyota-rav4-z-hev-modellista-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"","photo":"b6ed1836-4673-45a2-a9d7-b59eca1efda7","posted":"2026-08-18T07:23:25.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":27,"avg":31514630,"min":3725000}]}

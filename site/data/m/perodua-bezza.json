@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":17,"avg":7087059,"min":5950000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8150000}],"id":"6b1fcf51dc82fd8118178d4f","title":"Perodua Bezza 2025","slug":"perodua-bezza-2025-for-sale-colombo-49","year":2025,"km":34000,"town":"Colombo","shop":"Telemarketing","photo":"ef929ff7-f677-4336-860b-a100e3d3753e","posted":"2026-12-14T11:13:21.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6190000}],"id":"6b1fcf375fa33e40d5351385","title":"Perodua Bezza 2017","slug":"perodua-bezza-2017-for-sale-gampaha-1","year":2017,"km":76000,"town":"Gampaha","shop":"Abhimaan Traders","photo":"ac7bc390-9dc3-4179-b22f-0d35127fc38e","posted":"2026-12-14T11:12:55.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8675000}],"id":"6b1e1bba21cc43be69239541","title":"Perodua Bezza 2025","slug":"perodua-bezza-2025-for-sale-colombo-48","year":2025,"km":14000,"town":"Colombo","shop":"Wijebandara Holdings","photo":"35ecc924-fae3-4b9a-b1db-d347375bcca1","posted":"2026-12-13T04:14:50.000Z"},
@@ -16,4 +16,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8075000}],"id":"6aec5f54fa9270d93c2288ba","title":"Perodua Bezza Premium 2025","slug":"perodua-bezza-premium-2025-for-sale-gampaha-1","year":2025,"km":4900,"town":"Gampaha","shop":"Universal Auto Marketing","photo":"002fffdc-9916-44e0-a0aa-157494804cfc","posted":"2026-11-05T10:49:56.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6150000}],"id":"6ae1bbd8093f3cd6086ae0e9","title":"Perodua Bezza 2018","slug":"perodua-bezza-2018-for-sale-colombo-193","year":2018,"km":126000,"town":"Colombo","shop":"","photo":"696caf6d-6eb1-425b-96b3-7ef405bfee9f","posted":"2026-10-28T09:09:44.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8690000}],"id":"6ad73d494f94e58ca8934b36","title":"Perodua Bezza 2025","slug":"perodua-bezza-2025-for-sale-colombo-36","year":2025,"km":19806,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"9a46c72e-3a51-4812-8527-5027dacffc74","posted":"2026-10-20T10:07:05.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":17,"avg":7087059,"min":5950000}]}

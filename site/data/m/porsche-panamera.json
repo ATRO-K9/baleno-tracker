@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":35750000,"min":32000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":39500000}],"id":"6b20f8163cefd3276b2feddc","title":"Porsche Panamera S 2011","slug":"porsche-panamera-s-2011-for-sale-colombo-2","year":2011,"km":28000,"town":"Colombo","shop":"Aida Cars Pvt Ltd","photo":"b5f426a4-6c78-420a-ad23-f3a190051a97","posted":"2026-12-15T08:19:34.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":32000000}],"id":"6b1bce5f884a6a790d7939e0","title":"Porsche Panamera S 3L Twin Turbo 2013","slug":"porsche-panamera-s-3l-twin-turbo-2013-for-sale-gampaha-27","year":2013,"km":63000,"town":"Gampaha","shop":"Kusum Car Sale & Tyres","photo":"70717e34-738f-43fe-8d1a-ff0551398e4c","posted":"2026-12-11T10:20:15.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":35750000,"min":32000000}]}

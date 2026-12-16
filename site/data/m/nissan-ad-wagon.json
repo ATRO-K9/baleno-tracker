@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":15,"avg":2520333,"min":990000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2875000}],"id":"6aeed7258390c806f51dae91","title":"Nissan AD Wagon 2001","slug":"nissan-ad-wagon-2001-for-sale-colombo-91","year":2001,"km":235000,"town":"Colombo","shop":"","photo":"c83e5631-cae8-4ecc-8742-b65eac099520","posted":"2026-11-07T07:45:41.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":990000}],"id":"6b1e922cfcac47361fef2aaf","title":"Nissan AD Wagon 1984","slug":"nissan-ad-wagon-1984-for-sale-matara","year":1984,"km":128033,"town":"Matara","shop":"","photo":"8637ec77-dd20-4585-a94c-be8a42132166","posted":"2026-12-13T12:40:12.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1850000}],"id":"6b1e3f49f726743c3d778d34","title":"Nissan AD Wagon 1998","slug":"nissan-ad-wagon-1998-for-sale-anuradhapura","year":1998,"km":235200,"town":"Anuradhapura","shop":"","photo":"94f20929-0e51-495c-9d1e-428929ddfb0d","posted":"2026-12-13T06:46:33.000Z"},
@@ -14,4 +14,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2890000}],"id":"6ae9fd1ee77c91611d3ff33c","title":"Nissan AD Wagon 1999","slug":"nissan-ad-wagon-1999-for-sale-colombo-13","year":1999,"km":171000,"town":"Colombo","shop":"","photo":"bdd94339-38ef-477d-b6cf-383dbeaf3803","posted":"2026-11-03T15:26:22.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2680000}],"id":"6ae771e769af35ed8fc452b3","title":"Nissan AD Wagon 1998","slug":"nissan-ad-wagon-1998-for-sale-colombo-3","year":1998,"km":218000,"town":"Colombo","shop":"","photo":"ecf6abe4-4df0-4d2d-a051-67676d10a576","posted":"2026-11-01T17:07:51.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3200000}],"id":"6adcd64cae7e8baef982e925","title":"Nissan AD Wagon 2003","slug":"nissan-ad-wagon-2003-for-sale-matale","year":2003,"km":202000,"town":"Matale","shop":"","photo":"46e17458-c5f9-446b-8241-6bfbb67bea5f","posted":"2026-10-24T16:01:16.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":15,"avg":2520333,"min":990000}]}

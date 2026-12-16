@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":20,"avg":1484737,"min":590000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":590000}],"id":"6b2068c8992f66771315abf9","title":"Toyota Corona 1985","slug":"toyota-corona-1985-for-sale-kurunegala","year":1985,"km":50000,"town":"Kurunegala","shop":"","photo":"4022e904-d3ed-4b88-b4cc-1ff0422bcf51","posted":"2026-12-14T22:08:08.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2350000}],"id":"6b1ed06debf41ad28d41f2bd","title":"Toyota Corona 1991","slug":"toyota-corona-1991-for-sale-ratnapura-1","year":1991,"km":1000000,"town":"Ratnapura","shop":"","photo":"4a3e1aa8-c21b-4e9d-9ce8-2a3bb5febc67","posted":"2026-12-13T17:05:49.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1600000}],"id":"6b1e8a677e82f5e42dc8a179","title":"Toyota Corona 1991","slug":"toyota-corona-select-saloon-1991-for-sale-gampaha","year":1991,"km":1234,"town":"Gampaha","shop":"","photo":"433c5b1c-5171-4003-9d56-fab83ddad06d","posted":"2026-12-13T12:07:03.000Z"},
@@ -19,4 +19,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2690000}],"id":"6aec3519ff9e24632957933f","title":"Toyota Corona 1990","slug":"toyota-corona-1990-for-sale-gampaha-2","year":1990,"km":150000,"town":"Gampaha","shop":"","photo":"607ac38b-cf0a-4d1e-8971-a93f26bc68a5","posted":"2026-11-05T07:49:45.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":538000}],"id":"6ae9b9d08d253e01fd4ba4de","title":"Toyota Corona At150 1987","slug":"toyota-corona-at150-1987-for-sale-kalutara","year":1987,"km":41286,"town":"Kalutara","shop":"","photo":"fda87a58-813a-4369-ad1f-f142a0c3156f","posted":"2026-11-03T10:39:12.000Z","odd":true},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2750000}],"id":"6adb02749a6efa17b0e67c70","title":"Toyota Corona 1993","slug":"toyota-corona-1993-for-sale-puttalam","year":1993,"km":277200,"town":"Puttalam","shop":"","photo":"d84304b0-082c-425d-bfc5-16d9ba2f1c1e","posted":"2026-10-23T06:45:08.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":20,"avg":1484737,"min":590000}]}

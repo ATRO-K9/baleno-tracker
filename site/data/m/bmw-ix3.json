@@ -1,3 +1,3 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":45500000,"min":45500000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":45500000}],"id":"6b1a256722060f37e1f6790c","title":"BMW iX3 M-Sport 2023","slug":"bmw-ix3-m-sport-2023-for-sale-colombo-3","year":2023,"km":21448,"town":"Colombo","shop":"Carconnect ","photo":"e0f5548e-26c0-4f35-bb1a-f7785419a833","posted":"2026-12-10T04:07:03.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":45500000,"min":45500000}]}

@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":17,"avg":7677941,"min":5000000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8000000}],"id":"6b22449faf74c459e4d83a5a","title":"DFSK Glory 580 2020","slug":"dfsk-glory-580-2020-for-sale-colombo-70","year":2020,"km":118000,"town":"Colombo","shop":"Carz One Motor Trading","photo":"4506c6c1-a3f8-48eb-86ff-745f382e4a9f","posted":"2026-12-16T07:58:23.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5000000}],"id":"6b214d57920753c2bbe9cb34","title":"DFSK Glory 2017","slug":"dfsk-glory-330-2017-for-sale-matara","year":2017,"km":62000,"town":"Matara","shop":"","photo":"01814ebf-f782-4722-852f-52f3cf16d21a","posted":"2026-12-15T14:23:19.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6500000}],"id":"6b1142ea939959653e8a0789","title":"DFSK Glory 580 L Turbo 2021","slug":"dfsk-glory-580-l-turbo-2021-for-sale-gampaha-1","year":2021,"km":54000,"town":"Gampaha","shop":"","photo":"467ddd58-1142-47b7-acdf-2d6dfabb2fa8","posted":"2026-12-03T10:22:34.000Z"},
@@ -16,4 +16,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9200000}],"id":"6addec44e585c5f17255f43f","title":"DFSK Glory 2023","slug":"dfsk-glory-2023-for-sale-colombo-78","year":2023,"km":43000,"town":"Colombo","shop":"","photo":"a489e082-83b6-4e89-84da-e77bc7abae27","posted":"2026-10-25T11:47:16.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":8350000}],"id":"6ad87a6cb947644182e7ab61","title":"DFSK Glory 2023","slug":"dfsk-glory-2023-for-sale-colombo-77","year":2023,"km":31300,"town":"Colombo","shop":"","photo":"49691eaa-be56-4606-9350-2c5f837031e4","posted":"2026-10-21T08:40:12.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7625000}],"id":"6ad5ef2f658a79a4f4a171d8","title":"DFSK Glory 2021","slug":"dfsk-glory-2021-for-sale-colombo-400","year":2021,"km":41060,"town":"Colombo","shop":"Punchi Car Niwasa","photo":"b241dfe0-b91e-4b69-9c14-129881777775","posted":"2026-10-19T10:21:35.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":17,"avg":7677941,"min":5000000}]}

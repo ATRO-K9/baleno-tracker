@@ -1,5 +1,5 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":7766667,"min":5100000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5100000}],"id":"6ab69e1719d0135616e6551a","title":"Nissan Leaf 2013","slug":"nissan-leaf-2013-for-sale-colombo-1498","year":2013,"km":90000,"town":"Colombo","shop":"","photo":"ae25c61b-2c5e-47df-b83e-f2bdb2e09861","posted":"2026-09-25T16:15:19.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5800000}],"id":"6b01047791dcdf5e46c2c50a","title":"Nissan Leaf 2014","slug":"nissan-leaf-2014-for-sale-kandy-3","year":2014,"km":160000,"town":"Kandy","shop":"","photo":"2bbc65f2-db41-4d0c-8c03-0a03a92c9cc7","posted":"2026-11-21T02:39:51.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":12400000}],"id":"6af1ecf6aa033d09be1734ee","title":"Nissan Leaf 2021","slug":"nissan-leaf-2021-for-sale-gampaha","year":2021,"km":63907,"town":"Gampaha","shop":"","photo":"0718bc20-5ff1-45ef-9a58-2a2372c8bce4","posted":"2026-11-09T15:55:34.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":7766667,"min":5100000}]}

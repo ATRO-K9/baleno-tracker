@@ -1,4 +1,4 @@
-{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":29,"avg":40900000,"min":1570000}],"cars":[
+{"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":78500000}],"id":"6adf7d20cd4a009002df53a2","title":"Mitsubishi Pajero SUPER EXCEED 4X4 2026","slug":"mitsubishi-pajero-super-exceed-4x4-2026-for-sale-colombo-1","year":2026,"km":0,"town":"Colombo","shop":"LUXCARS","photo":"14702b64-41d2-42b1-8851-a8a1ef7ee1e9","posted":"2026-10-26T16:17:36.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":25500000}],"id":"6b1965108101277e4b308366","title":"Mitsubishi Pajero GLS 2015","slug":"mitsubishi-pajero-gls-2015-for-sale-gampaha","year":2015,"km":169000,"town":"Gampaha","shop":"","photo":"18f3e886-a970-47fe-9ea8-c164ed62a5c1","posted":"2026-12-09T14:26:24.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":73000000}],"id":"6ad1bd8e6eb1139bd62f200e","title":"Mitsubishi Pajero Montero TOP 2026","slug":"mitsubishi-pajero-montero-top-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":" Dammika Motor Traders","photo":"dd42b605-964e-489f-b119-cb98832e3312","posted":"2026-10-16T06:00:46.000Z"},
@@ -28,4 +28,4 @@
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":75000000}],"id":"6ae0df42249af251cf8407eb","title":"Mitsubishi Pajero Super Exceed 4X4 2026","slug":"mitsubishi-pajero-super-exceed-4x4-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"","photo":"45da534a-6083-4cbb-af14-50297d725dff","posted":"2026-10-27T17:28:34.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":10250000}],"id":"6ada2054817d200eb79331ba","title":"Mitsubishi Pajero V46 1999","slug":"mitsubishi-pajero-v46-1999-for-sale-colombo","year":1999,"km":200000,"town":"Colombo","shop":"","photo":"77892c98-e40c-46e6-a5d4-39680503daf4","posted":"2026-10-22T14:40:20.000Z"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":9000000}],"id":"6ad83a57a9ce1a288c95ad72","title":"Mitsubishi Pajero 1999","slug":"mitsubishi-pajero-1999-for-sale-colombo-1","year":1999,"km":390000,"town":"Colombo","shop":"","photo":"7c78c009-0de2-4754-9f5c-edad49c67818","posted":"2026-10-21T04:06:47.000Z"}
-]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":29,"avg":40900000,"min":1570000}]}
