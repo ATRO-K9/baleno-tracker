@@ -1,0 +1,4 @@
+{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":5745000,"min":4990000}],"cars":[
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4990000}],"id":"6b0ea1a314b71bb675bf21a8","title":"Micro BAIC X25 2017","slug":"micro-baic-x25-2017-for-sale-colombo-15","year":2017,"km":90000,"town":"Colombo","shop":"Wijebandara Holdings","photo":"f8ebc160-baf2-4002-a6f1-7e5aca053520","posted":"2026-12-01T10:29:55.000Z"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":6500000}],"id":"6aeb064a46c0ed735577f718","title":"Micro BAIC 2019","slug":"baic-n-a-2019-for-sale-colombo","year":2019,"km":68810,"town":"Colombo","shop":"","photo":"b546cef0-d3a1-45da-9ce7-501ecef3dc24","posted":"2026-11-04T10:17:46.000Z"}
+]}

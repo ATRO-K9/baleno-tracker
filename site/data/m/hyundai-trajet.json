@@ -1,0 +1,5 @@
+{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":3,"avg":4033333,"min":3500000}],"cars":[
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3500000}],"id":"6a3cf23034e015b1d81b128c","title":"Hyundai Trajet 2000","slug":"hyundai-trajet-2004-2000-for-sale-jaffna","year":2000,"km":10000,"town":"Jaffna","shop":"","photo":"3b12209f-7c66-44cf-8b59-780f0010156b","posted":"2026-06-25T09:17:36.000Z"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":5100000}],"id":"6b02c30b05956661624ec02b","title":"Hyundai Trajet 2000","slug":"hyundai-trajet-2000-for-sale-colombo-54","year":2000,"km":69000,"town":"Colombo","shop":"","photo":"407f599b-7eb2-472a-bea9-b17060ff2213","posted":"2026-11-22T10:25:15.000Z"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3500000}],"id":"6addc7401ac21b7088029276","title":"Hyundai Trajet 2001","slug":"hyundai-trajet-2001-for-sale-kalutara","year":2001,"km":260000,"town":"Kalutara","shop":"","photo":"3e357929-1a50-4e27-a877-6623fc3b7237","posted":"2026-10-25T09:09:20.000Z"}
+]}

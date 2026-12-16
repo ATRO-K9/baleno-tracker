@@ -1,8 +1,13 @@
-name: Check ikman every hour
+name: Check ikman
 on:
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 * * * *'    # Baleno, every hour
+    - cron: '37 */6 * * *'  # all cars, every 6 hours
   workflow_dispatch:
+    inputs:
+      what:
+        type: choice
+        options: [hourly, all]
   push:
     branches: [main]
 concurrency:
@@ -14,7 +19,7 @@ permissions:
 jobs:
   track:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     environment:
       name: github-pages
       url: https://atro-k9.github.io/baleno-tracker/
@@ -26,14 +31,17 @@ jobs:
         with:
           node-version: 22
       - run: node --test test.mjs
+      # A code change only publishes the site. Only the timer and the Run button read ikman.
       - name: Read ikman
-        run: node track.mjs
+        if: github.event_name != 'push'
+        run: node track.mjs ${{ (github.event.schedule == '37 */6 * * *' || inputs.what == 'all') && 'all' || 'hourly' }}
       - name: Save the new data
+        if: github.event_name != 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data.json
-          git commit -m "Hourly check"
+          git add site/data
+          git commit -m "Price check"
           git pull --rebase
           git push
       - uses: actions/configure-pages@v6

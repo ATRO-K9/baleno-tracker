@@ -1,0 +1,4 @@
+{"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":12250000,"min":7500000}],"cars":[
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":7500000}],"id":"6b1d80059f10d068df6d79a1","title":"JAC T6 2015","slug":"jac-t6-2015-for-sale-colombo-2","year":2015,"km":274400,"town":"Colombo","shop":"","photo":"a6c22b7b-07ba-4a2e-b08a-6d943f32e9c6","posted":"2026-12-12T17:10:29.000Z"},
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":17000000}],"id":"6895c49da5f9f1ee7302600f","title":"JAC 2025","slug":"jac-2025-for-sale-gampaha","year":2025,"km":0,"town":"Gampaha","shop":"Ruvisha Motor Traders ","photo":"6414b7c0-c380-4543-a45d-6f0f003290fe","posted":"2025-08-08T09:34:21.000Z"}
+]}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suzuki Baleno Tracker</title>
-<meta name="description" content="Every Suzuki Baleno for sale on ikman.lk, with hourly price history.">
+<title>Car Price Tracker</title>
+<meta name="description" content="Every car for sale on ikman.lk, with price history. Pick a model and follow it.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M6 11l7 6 5-4 8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,27 +53,52 @@ details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
 footer{margin-top:40px;font-size:13px;color:var(--soft);max-width:70ch}
 @media(max-width:800px){.top{grid-template-columns:1fr}.bar select{flex:1 1 44%;min-width:0}}
+h1 a{color:inherit;text-decoration:none}
+h2.sec{font-size:21px;letter-spacing:-.02em;margin:0 0 14px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.primary{background:var(--blue);border-color:var(--blue);color:#fff}[data-theme=dark] .primary{color:#08111b}
+.on{border-color:var(--blue);color:var(--link)}
+input{font:inherit;font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;flex:1 1 220px;min-width:0}
+input::placeholder{color:var(--soft);opacity:1}
+.mine{margin-bottom:40px}
+.follow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:block;color:var(--ink);text-decoration:none}
+.follow:hover{border-color:var(--blue)}.follow b{font-size:17px}.follow .price{margin:8px 0 2px}.follow .tag{display:inline-block;margin-top:10px}
+.models{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.models table{font-size:15px}.models td,.models th{padding:8px 16px}.models tr:last-child td{border-bottom:0}.models th{color:var(--soft);font-size:13px;font-weight:600}
+.models td:first-child a{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.more{display:block;margin:20px auto 0}
+.headbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+[hidden]{display:none!important}
+@media(max-width:800px){.wide{display:none}.models td,.models th{padding:6px 12px}header{flex-wrap:wrap}}
 </style>
 </head>
 <body><div class="wrap">
-<header><div><h1>Suzuki Baleno Tracker</h1><p class="soft" id="last">Loading…</p></div><button id="theme">Dark mode</button></header>
+<header><div><a class="back" id="back" href="#" hidden>All cars</a><h1 id="title">Car Price Tracker</h1><p class="soft" id="last">Loading…</p></div><div class="headbtns"><button id="followbtn" hidden></button><button id="theme">Dark mode</button></div></header>
 <main>
 <p class="late" id="late" hidden></p>
+<div id="home" hidden>
+ <section class="mine"><h2 class="sec">My trackers</h2><div class="grid" id="mine"></div></section>
+ <section><h2 class="sec">Find a car to track</h2>
+  <div class="bar"><select id="brand" aria-label="Brand"></select><input id="q" type="search" placeholder="Search, for example Aqua" aria-label="Search models"></div>
+  <div class="models" id="models"></div><button class="more" id="moremodels">Show more models</button></section>
+</div>
+<div id="car" hidden>
 <section class="top">
  <dl class="panel stats" id="stats"></dl>
- <div class="panel"><h2>Average asking price</h2><div id="chart"></div><details id="tablebox"><summary>Show as a table</summary><div id="table"></div></details></div>
+ <div class="panel"><h2>Average asking price</h2><div id="chart"></div><details><summary>Show as a table</summary><div id="table"></div></details></div>
 </section>
 <div class="bar">
  <div class="tabs" role="tablist" id="tabs"></div>
  <select id="year" aria-label="Year"></select>
- <select id="max" aria-label="Highest price"><option value="">Any price</option></select>
- <select id="km" aria-label="Highest km"><option value="">Any km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select>
+ <select id="max" aria-label="Highest price"></select>
+ <select id="km" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select>
  <select id="town" aria-label="Town"></select>
  <select id="sort" aria-label="Sort"><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="drop">Biggest price drop</option><option value="km">Lowest km</option></select>
 </div>
-<section class="grid" id="list"></section>
+<section class="grid" id="list"></section><button class="more" id="morecars">Show more cars</button>
+</div>
 </main>
-<footer>Prices are what sellers ask on ikman.lk. The year comparison uses the average of the other cars from the same year and does not count km or condition. A removed ad may mean the car was sold, but ikman does not say. This site is not connected to ikman.lk.</footer>
+<footer>Prices are what sellers ask on ikman.lk. The year comparison uses the average of the other cars of the same model and year. It does not count edition, km or condition. Prices that look wrong, such as Rs 1,234, are left out of averages. A removed ad may mean the car was sold, but ikman does not say. My trackers is saved only in this browser. This site is not connected to ikman.lk.</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id), DAY=864e5;
@@ -82,22 +107,42 @@ const rs=n=>n?'Rs '+Math.round(n).toLocaleString('en'):'No price';
 const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Colombo'});
 const time=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Colombo'});
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),f=(n,w)=>`${n} ${w}${n===1?'':'s'} ago`;return m<1?'just now':m<60?f(m,'minute'):m<1440?f(Math.floor(m/60),'hour'):f(Math.floor(m/1440),'day')};
-let data,tab='sale';
-const now=c=>c.prices.at(-1)?.p, change=c=>c.prices.length>1?now(c)-c.prices.at(-2).p:0, total=c=>c.prices.length>1?now(c)-c.prices[0].p:0;
-const live=()=>data.cars.filter(c=>!c.removedAt);
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const getJson=async f=>{const r=await fetch('data/'+f+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()};
+let models=[],meta,data,tab='sale',shown=60,rows=25;
 
+// My trackers
+let mine;try{mine=JSON.parse(localStorage.mine)}catch{}
+if(!Array.isArray(mine))mine=['suzuki-baleno'];
+const follows=k=>mine.includes(k);
+function toggle(k){mine=follows(k)?mine.filter(x=>x!==k):[...mine,k];localStorage.mine=JSON.stringify(mine)}
+const name=m=>m.brand+' '+m.model;
+
+function home(){
+  const my=mine.map(k=>models.find(m=>m.key===k)).filter(Boolean);
+  $('mine').innerHTML=my.length?my.map(m=>`<a class="follow" href="#${esc(m.key)}"><b>${esc(name(m))}</b><div class="price">${rs(m.avg)}</div><div class="soft">average of ${m.n} for sale</div><div class="soft">Cheapest ${rs(m.min)}</div>${m.drops?`<span class="tag">${m.drops} price drop${m.drops>1?'s':''} this week</span>`:''}</a>`).join(''):'<p class="soft" style="grid-column:1/-1">No trackers yet. Find a car below and press Follow.</p>';
+  const q=$('q').value.trim().toLowerCase(),b=$('brand').value;
+  const hit=models.filter(m=>(!b||m.brand===b)&&name(m).toLowerCase().includes(q)).sort((x,y)=>y.n-x.n);
+  $('models').innerHTML=hit.length?`<table><tr><th>Car</th><th>For sale</th><th>Average</th><th class="wide">Cheapest</th><th class="wide">Drops this week</th><th></th></tr>${hit.slice(0,rows).map(m=>`<tr><td><a href="#${esc(m.key)}">${esc(name(m))}</a></td><td>${m.n}</td><td>${m.avg?rs(m.avg):'-'}</td><td class="wide">${m.min?rs(m.min):'-'}</td><td class="wide">${m.drops}</td><td><button data-follow="${esc(m.key)}" class="${follows(m.key)?'on':''}" aria-label="${follows(m.key)?'Stop following':'Follow'} ${esc(name(m))}">${follows(m.key)?'Following':'Follow'}</button></td></tr>`).join('')}</table>`:'<p class="empty">No car matches that search.</p>';
+  $('moremodels').hidden=hit.length<=rows;
+}
+
+// One model
+const now=c=>c.prices.at(-1)?.p, change=c=>c.prices.length>1?now(c)-c.prices.at(-2).p:0, total=c=>c.prices.length>1?now(c)-c.prices[0].p:0;
+const live=()=>data.cars.filter(c=>!c.removed);
+let years;
 function tag(c){
-  if(c.removedAt) return `<span class="tag new">Removed, last seen ${date(c.lastSeen)}</span>`;
+  if(c.removed) return `<span class="tag new">Removed, last seen ${date(c.lastSeen)}</span>`;
   let out='';
+  if(c.odd) return '<span class="tag new">Price looks wrong, not counted</span>';
   if(change(c)) out+=`<span class="tag ${change(c)>0?'up':''}">${change(c)>0?'Price up':'Price down'} ${rs(Math.abs(change(c)))}</span>`;
-  const same=live().filter(o=>o.id!==c.id&&c.year&&o.year===c.year&&now(o)).map(now);
-  if(now(c)&&same.length>=3){const d=avg(same)-now(c);if(d/avg(same)>=.03) out+=`<span class="tag">${rs(d)} below other ${c.year} cars</span>`}
+  const y=years[c.year];
+  if(c.year&&now(c)&&y.n>3&&!meta.key.endsWith('-other-models')){const a=(y.sum-now(c))/(y.n-1),d=a-now(c);if(d/a>.4) out+='<span class="tag new">Very low price. It may be a down payment, check the ad</span>';else if(d/a>=.03) out+=`<span class="tag">${rs(d)} below other ${c.year} cars</span>`}
   return out;
 }
 function history(c){
   if(c.prices.length<2) return '';
-  const p=c.prices,t0=+new Date(p[0].t),t1=+new Date(c.lastSeen),ps=p.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps);
+  const p=c.prices,t0=+new Date(p[0].t),t1=+new Date(c.lastSeen||meta.t),ps=p.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps);
   const x=t=>3+(new Date(t)-t0)/((t1-t0)||1)*194,y=v=>4+(hi-v)/(hi-lo||1)*28;
   let d=`M${x(p[0].t)} ${y(p[0].p)}`;for(const q of p.slice(1))d+=`H${x(q.t)}V${y(q.p)}`;d+='H197';
   return `<div class="hist"><svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><ol>${p.slice(-5).reverse().map(q=>`<li><span class="soft">${time(q.t)}</span><span>${rs(q.p)}</span></li>`).join('')}</ol></div>`;
@@ -105,60 +150,84 @@ function history(c){
 function card(c){
   const url='https://ikman.lk/en/ad/'+encodeURIComponent(c.slug);
   const img=c.photo?`<img loading="lazy" alt="${esc(c.title)}" src="https://i.ikman-st.com/${encodeURIComponent(c.slug)}/${encodeURIComponent(c.photo)}/620/466/fitted.jpg">`:'<div class="noimg"></div>';
-  return `<article class="car ${c.removedAt?'gone':''}">${img}<div class="body"><div class="price">${rs(now(c))}</div><h3 class="name">${esc(c.title)}</h3><p class="soft">${c.km==null?'km not given':c.km.toLocaleString('en')+' km'}, ${esc(c.town)}</p><p class="soft">Posted ${date(c.posted)}${c.shop?' by '+esc(c.shop):''}</p>${tag(c)}${history(c)}<a class="open" href="${url}" target="_blank" rel="noopener">Open on ikman</a></div></article>`;
+  return `<article class="car ${c.removed?'gone':''}">${img}<div class="body"><div class="price">${rs(now(c))}</div><h3 class="name">${esc(c.title)}</h3><p class="soft">${c.km==null?'km not given':c.km.toLocaleString('en')+' km'}, ${esc(c.town)}</p><p class="soft">Posted ${date(c.posted)}${c.shop?' by '+esc(c.shop):''}</p>${tag(c)}${history(c)}<a class="open" href="${url}" target="_blank" rel="noopener">Open on ikman</a></div></article>`;
 }
-const groups={sale:()=>live(),changes:()=>data.cars.filter(c=>c.prices.length>1),removed:()=>data.cars.filter(c=>c.removedAt)};
+const groups={sale:()=>live(),changes:()=>data.cars.filter(c=>c.prices.length>1),removed:()=>data.cars.filter(c=>c.removed)};
 function list(){
   $('tabs').innerHTML=[['sale','For sale'],['changes','Price changes'],['removed','Removed']].map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n} (${groups[k]().length})</button>`).join('');
   const f={y:$('year').value,m:+$('max').value,k:+$('km').value,t:$('town').value};
-  const sorts={cheap:(a,b)=>(now(a)||1/0)-(now(b)||1/0),new:(a,b)=>b.posted.localeCompare(a.posted),drop:(a,b)=>total(a)-total(b),km:(a,b)=>(a.km??1/0)-(b.km??1/0)};
+  const cost=c=>c.odd?1e14:now(c)||1e15;
+  const sorts={cheap:(a,b)=>cost(a)-cost(b),new:(a,b)=>b.posted.localeCompare(a.posted),drop:(a,b)=>total(a)-total(b),km:(a,b)=>(a.km??1e15)-(b.km??1e15)};
   const cars=groups[tab]().filter(c=>(!f.y||c.year==f.y)&&(!f.m||now(c)<=f.m)&&(!f.k||(c.km!=null&&c.km<=f.k))&&(!f.t||c.town===f.t)).sort(sorts[$('sort').value]);
-  const none=groups[tab]().length?'No cars match these filters.':tab==='changes'?`No price changes seen since tracking started on ${date(data.checks[0].t)}.`:'No ads have been removed since tracking started.';
-  $('list').innerHTML=cars.length?cars.map(card).join(''):`<p class="empty" style="grid-column:1/-1">${none}</p>`;
+  const none=groups[tab]().length?'No cars match these filters.':tab==='sale'?'None for sale right now.':tab==='changes'?`No price changes seen since tracking started on ${date(meta.since)}.`:'No ads have been removed since tracking started.';
+  $('list').innerHTML=cars.length?cars.slice(0,shown).map(card).join(''):`<p class="empty" style="grid-column:1/-1">${none}</p>`;
+  $('morecars').hidden=cars.length<=shown;
 }
 function fill(id,first,vals){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+vals.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');$(id).value=v;if($(id).selectedIndex<0)$(id).value=''}
 function chart(){
   const pts=data.checks.filter(c=>c.avg),box=$('chart');
+  if(pts.length&&data.checks.at(-1).avg&&meta.t>pts.at(-1).t)pts.push({...pts.at(-1),t:meta.t});
   $('table').innerHTML='<table><tr><th>Check</th><th>Cars</th><th>Average</th><th>Cheapest</th></tr>'+pts.slice(-48).reverse().map(c=>`<tr><td>${time(c.t)}</td><td>${c.n}</td><td>${rs(c.avg)}</td><td>${rs(c.min)}</td></tr>`).join('')+'</table>';
-  if(pts.length<2){box.innerHTML='<p class="empty">The line appears after the second hourly check.</p>';return}
-  const W=box.clientWidth,H=200,L=52,R=14,T=12,B=26,v=pts.map(p=>p.avg);
-  const step=[25e3,5e4,1e5,2e5,5e5,1e6].find(s=>(Math.max(...v)-Math.min(...v)+s)/s<=4)||2e6;
+  if(pts.length<2){box.innerHTML='<p class="empty">The line appears after the second check.</p>';return}
+  const W=box.clientWidth,H=200,L=56,R=14,T=12,B=26,v=pts.map(p=>p.avg);
+  const span=Math.max(...v)-Math.min(...v),step=[25e3,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7].find(s=>(span+s)/s<=4)||5e7;
   const lo=Math.floor(Math.min(...v)/step)*step;let hi=Math.ceil(Math.max(...v)/step)*step;if(hi===lo)hi+=step;
-  const t0=+new Date(pts[0].t),t1=+new Date(pts.at(-1).t),x=t=>L+(new Date(t)-t0)/(t1-t0)*(W-L-R),y=n=>T+(hi-n)/(hi-lo)*(H-T-B);
+  const t0=+new Date(pts[0].t),t1=+new Date(pts.at(-1).t),x=t=>L+(new Date(t)-t0)/((t1-t0)||1)*(W-L-R),y=n=>T+(hi-n)/(hi-lo)*(H-T-B);
   let g='';for(let n=lo;n<=hi;n+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="0" y="${y(n)+4}">${+(n/1e6).toFixed(3)}M</text>`;
   const lab=t1-t0<2*DAY?time:date;
-  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average asking price over time, now ${rs(v.at(-1))}">${g}<text x="${L}" y="${H-4}">${lab(t0)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${lab(t1)}</text><path d="M${pts.map(p=>x(p.t)+' '+y(p.avg)).join('L')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line id="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/><circle id="dot" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2" cx="${x(t1)}" cy="${y(v.at(-1))}"/></svg><div class="tip" hidden></div>`;
+  // The average stays the same until a check finds a change, so the line moves in steps.
+  let d=`M${x(pts[0].t)} ${y(pts[0].avg)}`;for(const p of pts.slice(1))d+=`H${x(p.t)}V${y(p.avg)}`;
+  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average asking price over time, now ${rs(v.at(-1))}">${g}<text x="${L}" y="${H-4}">${lab(t0)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${lab(t1)}</text><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line id="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/><circle id="dot" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2" cx="${x(t1)}" cy="${y(v.at(-1))}"/></svg><div class="tip" hidden></div>`;
   const svg=box.firstChild,tip=box.lastChild;
   const at=p=>{$('dot').setAttribute('cx',x(p.t));$('dot').setAttribute('cy',y(p.avg))};
   svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;const p=pts.reduce((a,b)=>Math.abs(x(b.t)-px)<Math.abs(x(a.t)-px)?b:a);at(p);const c=$('cross');c.setAttribute('x1',x(p.t));c.setAttribute('x2',x(p.t));c.setAttribute('visibility','visible');tip.hidden=false;tip.innerHTML=`<b>${rs(p.avg)}</b><br>${time(p.t)}, ${p.n} cars`;tip.style.left=Math.max(0,Math.min(x(p.t)+10,W-tip.offsetWidth))+'px'};
   svg.onpointerleave=()=>{at(pts.at(-1));$('cross').setAttribute('visibility','hidden');tip.hidden=true};
 }
-function head(){
-  $('last').textContent=`Last check ${ago(data.updatedAt)}. New check every hour.`;
-  const old=Date.now()-new Date(data.updatedAt)>3*36e5;$('late').hidden=!old;
-  $('late').textContent=`The hourly check is late. These prices are from ${time(data.updatedAt)}.`;
-}
-function draw(){
-  head();
-  const p=live().map(now).filter(Boolean),week=Date.now()-7*DAY;
-  const drops=live().filter(c=>c.prices.some((q,i)=>i&&q.p<c.prices[i-1].p&&new Date(q.t)>week)).length;
-  $('stats').innerHTML=[['Cars for sale now',live().length,'main'],['Average price',rs(p.length&&avg(p))],['Cheapest',rs(p.length&&Math.min(...p))],['Price drops, last 7 days',drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+function model(){
+  years={};for(const c of live())if(now(c)&&!c.odd){const y=years[c.year]??={n:0,sum:0};y.n++;y.sum+=now(c)}
+  $('stats').innerHTML=[['Cars for sale now',meta.n,'main'],['Average price',rs(meta.avg)],['Cheapest',rs(meta.min)],['Price drops, last 7 days',meta.drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const u=a=>[...new Set(a)].filter(Boolean).sort();
   fill('year','Any year',u(data.cars.map(c=>c.year)).reverse().map(y=>[y,y]));
   fill('town','Any town',u(data.cars.map(c=>c.town)).map(t=>[t,t]));
-  const all=data.cars.map(now).filter(Boolean),opts=[];
-  for(let n=Math.ceil(Math.min(...all)/5e5)*5e5;n<=Math.ceil(Math.max(...all)/5e5)*5e5;n+=5e5)opts.push([n,'Up to '+rs(n)]);
+  const all=data.cars.filter(c=>!c.odd).map(now).filter(Boolean),opts=[];
+  if(all.length){const lo=Math.min(...all),hi=Math.max(...all),s=[5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7,5e7].find(s=>(hi-lo)/s<=12)||1e8;for(let n=Math.ceil(lo/s)*s;n<=Math.ceil(hi/s)*s;n+=s)opts.push([n,'Up to '+rs(n)])}
   fill('max','Any price',opts);
   chart();list();
 }
-async function load(){
-  try{const r=await fetch('data.json?t='+Date.now());if(!r.ok)throw 0;const d=await r.json();const fresh=!data||d.updatedAt!==data.updatedAt;data=d;fresh?draw():head()}
-  catch{if(!data)$('last').textContent='Could not load the prices. Please refresh the page.'}
+
+function head(){
+  const t=meta?meta.t:models.reduce((a,m)=>m.t>a?m.t:a,''),every=meta?meta.every:1;
+  $('title').textContent=meta?name(meta):'Car Price Tracker';document.title=meta?name(meta)+' prices':'Car Price Tracker';
+  $('last').textContent=meta?`Last check ${ago(t)}. New check every ${every===1?'hour':every+' hours'}.`:`${models.reduce((a,m)=>a+m.n,0).toLocaleString('en')} cars for sale on ikman.lk. Last check ${ago(t)}.`;
+  $('late').hidden=Date.now()-new Date(t)<every*3*36e5;
+  $('late').textContent=`The check is late. These prices are from ${time(t)}.`;
+  $('back').hidden=$('followbtn').hidden=!meta;$('home').hidden=!!meta;$('car').hidden=!meta;
+  if(meta){const f=follows(meta.key);$('followbtn').textContent=f?'Following':'Follow';$('followbtn').className=f?'on':'primary'}
 }
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;list();$('tabs').querySelector(`[data-tab=${tab}]`).focus()}};
-for(const id of['year','max','km','town','sort'])$(id).onchange=list;
+let turn=0;
+async function load(move){
+  const my=++turn;
+  try{
+    const list=(await getJson('index.json')).models,key=decodeURIComponent(location.hash.slice(1)),m=list.find(x=>x.key===key);
+    const same=!move&&meta&&m&&meta.key===m.key&&meta.t===m.t;
+    const d=m?(same?data:await getJson('m/'+m.key+'.json')):null;
+    if(my!==turn)return;
+    models=list;meta=m;data=d;
+    if(move){tab='sale';shown=60;for(const id of['year','max','km','town'])$(id).value='';scrollTo(0,0)}
+    head();
+    if(meta){if(!same)model()}else{const b=[...new Set(models.map(m=>m.brand))].sort();fill('brand','All brands',b.map(x=>[x,x]));home()}
+  }catch{if(my===turn)(models.length?$('late'):$('last')).textContent='Could not load the prices. Please refresh the page.',models.length&&($('late').hidden=false)}
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;shown=60;list();$('tabs').querySelector(`[data-tab=${tab}]`).focus()}};
+for(const id of['year','max','km','town','sort'])$(id).onchange=()=>{shown=60;list()};
+$('morecars').onclick=()=>{shown+=60;list()};
+$('moremodels').onclick=()=>{rows+=50;home()};
+$('q').oninput=$('brand').onchange=()=>{rows=25;home()};
+$('models').onclick=e=>{const b=e.target.closest('[data-follow]');if(b){const k=b.dataset.follow;toggle(k);home();$('models').querySelector(`[data-follow="${k}"]`)?.focus()}};
+$('followbtn').onclick=()=>{toggle(meta.key);head()};
 const label=()=>$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';
 $('theme').onclick=()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';label()};label();
-let w=innerWidth;addEventListener('resize',()=>{if(data&&innerWidth!==w){w=innerWidth;chart()}});
-load();setInterval(load,3e5);
+let w=innerWidth;addEventListener('resize',()=>{if(meta&&data&&innerWidth!==w){w=innerWidth;chart()}});
+addEventListener('hashchange',()=>load(true));
+load();setInterval(()=>load(),3e5);
 </script></body></html>
