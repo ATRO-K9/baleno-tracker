@@ -1,4 +1,5 @@
-import { unpack, deal, verdict, worthIn, costOf3Years, firstOffer, readBudget, pick, moneyBuys, daysOnSale, leaseShare, leaseLimit, leaseOf, readMonthly } from './advice.js';
+import { unpack, deal, verdict, worthIn, costOf3Years, firstOffer, readBudget, pick, moneyBuys, daysOnSale, leaseShare, leaseLimit, leaseOf, readMonthly, filterCars, whyNone, rank } from './advice.js';
+import { seatsOf } from './seats.js';
 const $=id=>document.getElementById(id), DAY=864e5;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>n?'Rs '+Math.round(n).toLocaleString('en'):'No price';
@@ -53,6 +54,7 @@ function reasons(c){
   if(c.kmTypical&&c.km<c.kmTypical*.8)out.push(['Lower km than usual']);
   if(c.dropped)out.push([`Seller dropped ${rs(c.dropped)}`]);
   if(c.kmTypical&&c.km>c.kmTypical*1.25)out.push(['Higher km than usual',1]);
+  if(want.seats&&c.seats)out.push(want.seats===7&&c.seats.min<7?['Some have 5 seats, so check',1]:[want.seats===5?`${c.seats.text} seats, good width for 5`:`Usually ${c.seats.text} seats`]);
   if(days>=45)out.push([`On sale for ${days} days, ask why`,1]);
   if(leasing()&&today-c.year>10)out.push(['Over 10 years old. Some lenders say no',1]);
   if(leasing()&&newUsed(c))out.push(['Ask when it was first registered',1]);
@@ -62,7 +64,7 @@ function reasons(c){
 // ---- Home
 const SHAPES={'':'M4 20h5m12 0h22m12 0h5v-6l-9-3-9-7H22l-9 7-9 3v6','Hatchback':'M5 20h4m12 0h22m12 0h3v-7l-5-9H27l-11 8-11 3v5','Saloon':'M3 20h6m12 0h22m12 0h6v-6l-11-2-9-7H25l-9 7-13 2v6','SUV / 4x4':'M4 20h5m12 0h22m12 0h5V11l-4-8H22l-7 8-11 2v7','MPV':'M4 20h5m12 0h22m12 0h5V5l-3-3H20l-9 10-7 2v6','Station wagon':'M3 20h6m12 0h22m12 0h6V9l-4-5H25l-9 7-13 2v7'};
 const shape=b=>`<svg viewBox="0 0 64 28" aria-hidden="true"><path d="${SHAPES[b]}"/><circle cx="15" cy="21" r="5"/><circle cx="49" cy="21" r="5"/></svg>`;
-const want={mode:'cash',budget:75e5,body:'',km:0,town:'',condition:'',...store('want',{})};
+const want={mode:'cash',budget:75e5,body:'',km:0,town:'',condition:'',seats:0,brand:'',model:'',...store('want',{})};
 want.lease={down:3e6,monthly:1e5,years:5,rate:15,...want.lease};
 // A nearly new used car may be registered for under a year, and then only 40% can be leased.
 const newUsed=c=>c.condition==='Used'&&c.year>=today-2;
@@ -72,23 +74,61 @@ function reach(){
   const l=want.lease,used=leaseLimit(l,.6),other=leaseLimit(l,.4);
   $('reach').innerHTML=l.down&&l.monthly?`<p>You can look at used cars up to</p><strong>${about(used.price)}</strong><p>Reconditioned and brand new cars: up to ${about(other.price)}.</p><p class="soft">${used.by==='down'?'Your down payment sets this limit. By Central Bank rules, a lease covers up to 60% of a used car and 40% of an unregistered one.':'Your monthly amount sets this limit. A longer lease or a bigger down payment lets you go higher.'}</p>`:'<p>Type your down payment and what you can pay each month.</p>';
 }
-let pickTurn=0;
-async function advise(){
+let pickTurn=0,allRows=24,matches=[];
+const pickCard=c=>{const url=carUrl(c.key,c.id);return `<article class="car"><a class="pic" href="${url}" tabindex="-1"><span data-photo="${esc(c.id)}"><span class="noimg"></span></span>${priceTag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(c.price)}</div>${perMonth(c)}<p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition.toLowerCase()):''}</p>${c.fair?reasons(c):''}<div class="acts"><a class="btn" href="${url}">See this car</a>${cmpBtn(c.key,c.id)}</div></div></article>`};
+// Photos are in each model's own file, so the cards show first and the photos follow.
+function addPhotos(box,list){
+  for(const c of list)modelFile(info.get(c.key)).then(d=>{const x=d.cars.find(x=>x.id===c.id),el=box.querySelector(`[data-photo="${CSS.escape(c.id)}"]`);if(x&&el)el.outerHTML=photo(x,c.title)}).catch(()=>{});
+}
+const LABEL={seats:()=>`${want.seats} people`,body:()=>want.body,km:()=>`up to ${num(want.km)} km`,town:()=>want.town,condition:()=>want.condition};
+function tellNone(f){
+  const {cheapest:c,relax}=whyNone(cars,f),what=want.model?info.get(want.model).name:want.brand||'car',acts=[];
+  let msg='';
+  if(c){
+    if(leasing()){
+      const o=leaseOf(c,want.lease);
+      msg=`The cheapest one that fits your other choices is ${rs(c.price)}. To lease it you need about ${about(Math.max(o.minDown,want.lease.down))} down and ${about(leaseOf(c,{...want.lease,down:Math.max(o.minDown,want.lease.down)}).month,100)} a month for ${want.lease.years} years.`;
+    }else{msg=`The cheapest one that fits your other choices is ${rs(c.price)}. That is ${rs(c.price-want.budget)} more than your budget.`;acts.push(`<button data-fix="budget" data-v="${c.price}">Use ${rs(c.price)}</button>`)}
+    acts.unshift(`<a class="btn primary" href="${carUrl(c.key,c.id)}">See that car</a>`);
+  }else if(want.model&&want.seats){const s=seatsOf(want.model,today);msg=s?`This model usually has ${s.text} seats.`:'We do not know how many seats this model has.'}
+  for(const r of relax.slice(0,3))acts.push(`<button data-fix="${r.what}">Without "${esc(LABEL[r.what]())}" (${num(r.n)} car${r.n>1?'s':''})</button>`);
+  if(!msg)msg=relax.length?'One of your choices is stopping it. Try without it:':'Your choices together are too narrow. Try removing a few.';
+  if(!c&&!relax.length)acts.push('<button data-fix="all">Clear my choices</button>');
+  $('tell').innerHTML=`<h2>No ${esc(what)} fits what you want right now</h2><p>${msg}</p><div class="acts">${acts.join('')}</div>`;
+}
+function drawAll(){
+  const by={best:null,cheap:(a,b)=>a.price-b.price,new:(a,b)=>b.posted.localeCompare(a.posted),km:(a,b)=>(a.km??1e15)-(b.km??1e15)}[$('allsort').value];
+  const list=(by?[...matches].sort(by):matches).slice(0,allRows);
+  $('all').innerHTML=list.map(pickCard).join('');addPhotos($('all'),list);
+  $('moreall').hidden=matches.length<=allRows;
+}
+function advise(){
+  if(want.model&&!info.has(want.model))want.model='';
   keep('want',want);
   $('lakhs').textContent=want.budget?`${num(Math.round(want.budget/1e4)/10)} lakhs`:'';
   $('quick').innerHTML=[30,50,75,100,150,250].map(l=>`<button data-l="${l}" aria-pressed="${want.budget===l*1e5}">${l} lakhs</button>`).join('');
   const bodies=['Hatchback','Saloon','SUV / 4x4','MPV','Station wagon'].filter(b=>cars.some(c=>c.body===b));
-  $('bodies').innerHTML=bodies.length?[['','Any'],...bodies.map(b=>[b,b])].map(([v,l])=>`<button data-body="${esc(v)}" aria-pressed="${v===want.body}">${shape(v)}${esc(l)}</button>`).join(''):'';
+  $('bodies').innerHTML=[['','Any'],...bodies.map(b=>[b,b])].map(([v,l])=>`<button data-body="${esc(v)}" aria-pressed="${v===want.body}">${shape(v)}${esc(l)}</button>`).join('');
+  $('seats').innerHTML=[[0,'Any'],[4,'4 people'],[5,'5 people, comfortable'],[7,'7 people']].map(([v,l])=>`<button data-seats="${v}" aria-pressed="${v===want.seats}">${l}</button>`).join('');
+  fill('fbrand','Any brand',[...new Set(models.filter(m=>m.n).map(m=>m.brand))].sort().map(x=>[x,x]));$('fbrand').value=want.brand;
+  fill('fmodel',want.brand?'Any model':'Choose a brand first',models.filter(m=>m.brand===want.brand&&m.n).sort((a,b)=>b.n-a.n).map(m=>[m.key,`${m.model} (${m.n})`]));$('fmodel').value=want.model;$('fmodel').disabled=!want.brand;
   for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.mode===want.mode);
   $('cashbox').hidden=leasing();$('leasebox').hidden=!leasing();if(leasing())reach();
-  const f={...want,lease:leasing()?want.lease:null},ready=leasing()?want.lease.down&&want.lease.monthly:want.budget;
-  const my=++pickTurn,best=ready?pick(cars,f):[],buys=ready?moneyBuys(cars,f).slice(0,8):[];
+  const ready=leasing()?want.lease.down&&want.lease.monthly:want.budget;
+  let f={...want,lease:leasing()?want.lease:null},found=ready?filterCars(cars,f):[],other=false;
+  $('tell').hidden=!ready||!!found.length;
+  if(ready&&!found.length){
+    tellNone(f);
+    if(want.brand){f={...f,brand:'',model:''};found=filterCars(cars,f);other=true}
+  }
+  const best=pick(found,f),ids=new Set(best.map(c=>c.id));
+  $('pickbox').hidden=!best.length;$('pickhead').textContent=other?'Other cars that fit you':best.length===1?'Our pick for you':`Our ${best.length} best picks for you`;
+  $('picks').innerHTML=best.map(pickCard).join('');addPhotos($('picks'),best);
+  matches=rank(found.filter(c=>!ids.has(c.id)));allRows=24;
+  $('allbox').hidden=!matches.length;$('allhead').textContent=best.length?`${num(matches.length)} more car${matches.length>1?'s':''} that fit${matches.length>1?'':'s'}`:`${num(matches.length)} car${matches.length>1?'s':''} that fit${matches.length>1?'':'s'}`;
+  drawAll();
+  const buys=ready?moneyBuys(found,f).slice(0,8):[];
   $('buys').innerHTML=buys.length?`<table><tr><th>Car</th><th>Usual year</th><th class="wide">Usual km</th><th>Resale</th><th class="wide">For sale</th></tr>${buys.map(b=>`<tr><td><a href="#${esc(b.key)}">${esc(b.name)}</a></td><td>${b.year||'-'}</td><td class="wide">${b.km==null?'-':num(Math.round(b.km/1e3)*1e3)}</td><td>${keepTag(b.loss)}</td><td class="wide">${b.n}</td></tr>`).join('')}</table>`:'<p class="empty">Not many cars near this price. Try another amount or fewer choices.</p>';
-  if(!best.length){$('picks').innerHTML='<p class="empty" style="grid-column:1/-1">No good match yet. Try a little more money or fewer choices.</p>';return}
-  const draw=full=>$('picks').innerHTML=best.map((c,i)=>{const url=carUrl(c.key,c.id);return `<article class="car"><a class="pic" href="${url}" tabindex="-1">${photo(full?.[i],c.title)}${priceTag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(c.price)}</div>${perMonth(c)}<p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition.toLowerCase()):''}</p>${reasons(c)}<div class="acts"><a class="btn" href="${url}">See this car</a>${cmpBtn(c.key,c.id)}</div></div></article>`}).join('');
-  draw();
-  const full=await Promise.all(best.map(c=>modelFile(info.get(c.key)).then(d=>d.cars.find(x=>x.id===c.id)).catch(()=>null)));
-  if(my===pickTurn)draw(full);
 }
 function keeps(){
   const all=[...info.values()].filter(m=>m.loss!=null&&m.n>=20).sort((a,b)=>a.loss-b.loss);
@@ -194,7 +234,7 @@ function one(id){
   const c=data.cars.find(x=>x.id===id),f=byId.get(id);
   if(!c){$('one').innerHTML='<p class="empty">This car is no longer in our list.</p>';return}
   const days=daysOnSale(c),sale=!c.removed;
-  const facts=[['Year',c.year||'-'],['Km',kms(c.km)+(f?.kmTypical?` (usual ${num(f.kmTypical)})`:'')],['Type',c.body],['Condition',c.condition],['Town',c.town],['Seller',c.shop],['On sale for',sale?`${days} day${days===1?'':'s'}`:'Removed']].filter(x=>x[1]);
+  const facts=[['Year',c.year||'-'],['Km',kms(c.km)+(f?.kmTypical?` (usual ${num(f.kmTypical)})`:'')],['Seats',seatsOf(meta.key,c.year)?'Usually '+seatsOf(meta.key,c.year).text:'Not known, check'],['Type',c.body],['Condition',c.condition],['Town',c.town],['Seller',c.shop],['On sale for',sale?`${days} day${days===1?'':'s'}`:'Removed']].filter(x=>x[1]);
   const ask=[];
   if(f&&verdict(f)==='suspicious')ask.push('The price is far below similar cars. Ask if it is the full price or only a down payment, and if the car had an accident.');
   if(c.condition==='Import')ask.push('This may be a pre-order. Ask if the car is in Sri Lanka now, and the final price with taxes.');
@@ -234,7 +274,7 @@ async function compare(){
   if(!got.length)return '<p class="empty">No cars chosen yet. Press Compare on two or three cars you like.</p>';
   const row=(name,val,show,best)=>{const v=got.map(val),ok=v.filter(x=>x!=null),b=best&&ok.length>1&&new Set(ok).size>1?best(...ok):null;return `<tr><th scope="row">${name}</th>${v.map(x=>`<td><span class="${x!=null&&x===b?'best':''}">${x==null?'Not known':show(x)}</span></td>`).join('')}</tr>`},lo=Math.min,hi=Math.max;
   return `<div class="cmpwrap"><table class="cmp"><tr><td></td>${got.map(({c,m,id})=>`<td>${photo(c,c.title)}<p style="margin:8px 0"><a class="name" href="${carUrl(m.key,id)}">${esc(c.title)}</a></p><button data-remove="${esc(id)}">Remove</button></td>`).join('')}</tr>
-  ${row('Asking price',g=>g.f.price,rs,lo)}${leasing()?row(`Lease a month, ${want.lease.years} years`,g=>{const o=leaseOf({...g.f,condition:g.c.condition},want.lease);return o.allowed?Math.round(o.month/100)*100:null},rs,lo).replaceAll('Not known','Down payment too low'):''}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>g.f.loss==null||!g.f.fair?null:Math.min(g.f.price,worthIn(g.f,g.f.loss,3)),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
+  ${row('Asking price',g=>g.f.price,rs,lo)}${leasing()?row(`Lease a month, ${want.lease.years} years`,g=>{const o=leaseOf({...g.f,condition:g.c.condition},want.lease);return o.allowed?Math.round(o.month/100)*100:null},rs,lo).replaceAll('Not known','Down payment too low'):''}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>g.f.loss==null||!g.f.fair?null:Math.min(g.f.price,worthIn(g.f,g.f.loss,3)),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Usual seats',g=>seatsOf(g.m.key,g.c.year)?.text||null,String)}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
 }
 
 // ---- Pages
@@ -292,6 +332,12 @@ let typing;
 $('budget').oninput=()=>{want.budget=readBudget($('budget').value);clearTimeout(typing);typing=setTimeout(advise,250)};
 $('budget').onchange=()=>{if(want.budget)$('budget').value=num(want.budget)};
 const soon=()=>{clearTimeout(typing);typing=setTimeout(advise,250)};
+$('seats').onclick=e=>{const b=e.target.closest('[data-seats]');if(b){want.seats=+b.dataset.seats;advise();$('seats').querySelector(`[data-seats="${want.seats}"]`).focus()}};
+$('fbrand').onchange=()=>{want.brand=$('fbrand').value;want.model='';advise()};$('fmodel').onchange=()=>{want.model=$('fmodel').value;advise()};
+$('allsort').onchange=()=>{allRows=24;drawAll()};$('moreall').onclick=()=>{allRows+=24;drawAll()};
+$('tell').onclick=e=>{const b=e.target.closest('[data-fix]');if(!b)return;const k=b.dataset.fix,clear={seats:0,body:'',km:0,town:'',condition:''};
+  if(k==='budget'){want.budget=+b.dataset.v;$('budget').value=num(want.budget)}else if(k==='all')Object.assign(want,clear);else want[k]=clear[k];
+  $('fkm').value=want.km||'';$('ftown').value=want.town;$('fcond').value=want.condition;advise()};
 $('mode').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){want.mode=b.dataset.mode;advise()}};
 $('ldown').oninput=()=>{want.lease.down=readBudget($('ldown').value);soon()};$('ldown').onchange=()=>{if(want.lease.down)$('ldown').value=num(want.lease.down)};
 $('lmonth').oninput=()=>{want.lease.monthly=readMonthly($('lmonth').value);soon()};$('lmonth').onchange=()=>{if(want.lease.monthly)$('lmonth').value=num(want.lease.monthly)};

@@ -1,5 +1,7 @@
 // The advice rules. Used by the website, by build.mjs and by the tests.
 // Every number comes from asking prices on ikman.lk, so these are estimates.
+import { seatsOf, seatsFit } from './seats.js';
+
 export const NEAR = 0.05;        // within 5% counts as a fair price (the estimate itself is about 4% off)
 export const TOO_CHEAP = 0.15;   // more than 15% under the fair price is a warning, not a bargain
 export const MAX_AGE = 15;       // resale is worked out from the last 15 model years only
@@ -29,7 +31,7 @@ export function unpack(d, thisYear = new Date().getFullYear()) {
   return d.cars.map(([m, id, title, year, km, price, fair, kmTypical, town, body, condition, posted, dropped]) => ({
     id, title, year, km, price, town, body, condition, posted, dropped, fair: fair || null, // On nearly new cars a small km difference means nothing, so it is ignored.
     kmTypical: kmTypical >= 20000 ? kmTypical : null,
-    key: d.models[m].key, name: d.models[m].name, loss: year >= thisYear - MAX_AGE ? d.models[m].loss : null,
+    key: d.models[m].key, brand: d.models[m].brand, seats: seatsOf(d.models[m].key, year), name: d.models[m].name, loss: year >= thisYear - MAX_AGE ? d.models[m].loss : null,
   }));
 }
 
@@ -70,29 +72,54 @@ export function readMonthly(text) {
 }
 const limit = (c, f) => f.lease ? leaseLimit(f.lease, leaseShare(c)).price : f.budget;
 
-export function filterCars(cars, f) {
-  return cars.filter(c => c.price <= limit(c, f)
-    && (!f.body || c.body === f.body)
-    && (!f.km || (c.km != null && c.km <= f.km))
-    && (!f.town || c.town === f.town)
-    && (f.condition ? c.condition === f.condition : c.condition !== 'Import'));
+const TESTS = {
+  price: (c, f) => c.price <= limit(c, f),
+  body: (c, f) => !f.body || c.body === f.body,
+  km: (c, f) => !f.km || (c.km != null && c.km <= f.km),
+  town: (c, f) => !f.town || c.town === f.town,
+  condition: (c, f) => f.condition ? c.condition === f.condition : c.condition !== 'Import',
+  seats: (c, f) => !f.seats || seatsFit(c.seats, f.seats),
+  brand: (c, f) => !f.brand || c.brand === f.brand,
+  model: (c, f) => !f.model || c.key === f.model,
+};
+export function filterCars(cars, f, skip) {
+  const tests = Object.entries(TESTS).filter(([k]) => k !== skip).map(([, t]) => t);
+  return cars.filter(c => tests.every(t => t(c, f)));
 }
 
-// Best value: the smallest share of your money lost after 3 years, with a small
-// bonus for low km. Only cars with a fair price and a clear resale number can win.
+// Nothing matches: the cheapest car if only the price is wrong, and which single
+// choice, when removed, would give results.
+export function whyNone(cars, f) {
+  const cheapest = filterCars(cars, f, 'price').sort((a, b) => a.price - b.price)[0] || null;
+  const relax = ['seats', 'body', 'km', 'town', 'condition'].filter(k => f[k])
+    .map(k => ({ what: k, n: filterCars(cars, f, k).length })).filter(x => x.n).sort((a, b) => b.n - a.n);
+  return { cheapest, relax };
+}
+
+// Lower is better: the share of your money lost after 3 years, with a small bonus for low
+// km. Without a clear resale number, 8% a year is used for the order only, never shown.
+function score(c) {
+  const km = c.kmTypical ? Math.max(-1, Math.min(1, (c.kmTypical - c.km) / c.kmTypical)) : 0;
+  return costOf3Years(c, c.loss ?? 0.08) / c.price - 0.03 * km;
+}
+const sameAd = c => [c.key, c.year, c.km, c.price].join();
+
+// Best value first. Cars above the fair price, without one, or suspiciously cheap come last.
+export function rank(list) {
+  const group = c => ({ below: 0, fair: 0, above: 1, unknown: 2, suspicious: 3 })[verdict(c)];
+  return list.map(c => ({ c, g: group(c), s: c.fair ? score(c) : c.price })).sort((a, b) => a.g - b.g || a.s - b.s).map(x => x.c);
+}
+
+// The first picks: a good or fair price only. Models with a clear resale number go first.
+// One car per model, unless the visitor asked for a brand (2 each) or one model.
 export function pick(cars, f, count = 6) {
-  const scored = filterCars(cars, f)
-    .filter(c => c.price >= limit(c, f) * 0.7 && c.loss != null && ['below', 'fair'].includes(verdict(c)))
-    .map(c => {
-      const km = c.kmTypical ? Math.max(-1, Math.min(1, (c.kmTypical - c.km) / c.kmTypical)) : 0;
-      return { ...c, score: costOf3Years(c, c.loss) / c.price - 0.03 * km };
-    })
-    .sort((a, b) => a.score - b.score);
-  const used = new Set(), out = [];
-  for (const c of scored) {
-    if (used.has(c.key)) continue; // one per model, so people see real choices
-    used.add(c.key);
-    out.push(c);
+  const chosen = f.brand || f.model, most = f.model ? count : f.brand ? 2 : 1;
+  const good = filterCars(cars, f).filter(c => ['below', 'fair'].includes(verdict(c)) && (chosen || c.price >= limit(c, f) * 0.7));
+  const order = [...rank(good.filter(c => c.loss != null)), ...rank(good.filter(c => c.loss == null))];
+  const perModel = {}, ads = new Set(), out = [];
+  for (const c of order) {
+    if ((perModel[c.key] || 0) >= most || ads.has(sameAd(c))) continue;
+    perModel[c.key] = (perModel[c.key] || 0) + 1; ads.add(sameAd(c)); out.push(c);
     if (out.length === count) break;
   }
   return out;

@@ -40,10 +40,14 @@
     <div class="reach" id="reach" aria-live="polite"></div>
    </div>
    <div class="types" id="bodies" role="group" aria-label="Type of car"></div>
+   <div class="line"><span class="lab" id="seatlab">How many people?</span><div class="chips" id="seats" role="group" aria-labelledby="seatlab"></div></div>
+   <div class="line"><span class="lab">Want a certain car?</span><div class="pair"><select id="fbrand" aria-label="Brand"></select><select id="fmodel" aria-label="Model"></select></div></div>
    <details id="filters"><summary>More choices</summary><div class="bar"><select id="fkm" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="ftown" aria-label="Town"></select><select id="fcond" aria-label="Condition"><option value="">Any condition</option><option>Used</option><option>Reconditioned</option><option>Brand New</option><option value="Import">Import or pre-order</option></select></div></details>
   </div></div></section>
  <div class="wrap">
-  <section class="block"><div class="blockhead"><h2>Our picks for you</h2><p>Good prices, on models that keep their value. Always have a car inspected before you pay.</p></div><div class="grid" id="picks"></div></section>
+ <div class="tell" id="tell" role="status" hidden></div>
+  <section class="block" id="pickbox"><div class="blockhead"><h2 id="pickhead"></h2><p>Good or fair prices only. Cars likely to lose the least value come first. Always have a car inspected before you pay.</p></div><div class="grid" id="picks"></div></section>
+  <section class="block" id="allbox"><div class="allhead"><h2 id="allhead"></h2><select id="allsort" aria-label="Sort"><option value="best">Best value first</option><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="km">Lowest km</option></select></div><div class="grid" id="all"></div><button class="more" id="moreall">Show more cars</button></section>
   <section class="block"><div class="blockhead"><h2>What this money usually buys</h2></div><div class="models" id="buys"></div></section>
  </div>
 </div>
@@ -69,7 +73,7 @@
 <div id="compare" hidden></div>
 </div>
 </main>
-<footer><div class="wrap foot"><details><summary>How we work out the numbers</summary><p>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale compares what older model years ask today, and the market can change. Prices that look wrong are left out. Lease instalments use a normal reducing-balance loan. They do not include insurance, fees or valuation. The 60% and 40% lease limits are from the Central Bank of Sri Lanka (Directions No. 1 and No. 3 of 2026) and use the professional valuation, not the asking price. My cars and Compare are saved only in this browser. This site is not connected to ikman.lk.</p></details><button class="quiet" id="theme"></button></div></footer>
+<footer><div class="wrap foot"><details><summary>How we work out the numbers</summary><p>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale compares what older model years ask today, and the market can change. Prices that look wrong are left out. Seats are what the model usually has, because the ads do not say, so count them when you see the car. Lease instalments use a normal reducing-balance loan. They do not include insurance, fees or valuation. The 60% and 40% lease limits are from the Central Bank of Sri Lanka (Directions No. 1 and No. 3 of 2026) and use the professional valuation, not the asking price. My cars and Compare are saved only in this browser. This site is not connected to ikman.lk.</p></details><button class="quiet" id="theme"></button></div></footer>
 <div id="tray" hidden></div>
 <script type="module" src="app.js"></script>
 </body></html>

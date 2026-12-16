@@ -50,7 +50,7 @@ export function build(dir) {
     const live = JSON.parse(fs.readFileSync(new URL(`m/${m.key}.json`, dir), 'utf8')).cars.filter(c => !c.removed && !c.odd && c.prices.length);
     const fair = mixed ? new Map() : fairPrices(live, name);
     const { loss, years } = mixed ? { loss: null, years: [] } : resale(live, new Date().getFullYear());
-    models.push({ key: m.key, name, loss, years });
+    models.push({ key: m.key, brand: m.brand, name, loss, years });
     for (const c of live) {
       const kms = mixed ? [] : live.filter(o => o !== c && o.km != null && Math.abs(o.year - c.year) <= 1).map(o => o.km);
       const first = c.prices[0].p;

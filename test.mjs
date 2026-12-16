@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { merge, toCar, parsePage, findModel, stats, priceDrops, markOdd } from './lib.mjs';
 import { fairPrices, resale } from './build.mjs';
-import { pick, verdict, readBudget, firstOffer, costOf3Years, moneyBuys, monthlyFor, loanFor, leaseLimit, leaseOf, readMonthly } from './site/advice.js';
+import { pick, verdict, readBudget, firstOffer, costOf3Years, moneyBuys, monthlyFor, loanFor, leaseLimit, leaseOf, readMonthly, whyNone, filterCars } from './site/advice.js';
+import { seatsOf, seatsFit, allSeatKeys } from './site/seats.js';
 
 const empty = { cars: [], checks: [] };
 const T = h => new Date(Date.UTC(2026, 11, 16, h)).toISOString();
@@ -76,7 +77,7 @@ test('budget can be rupees or lakhs', () => {
 test('picks prefer good resale, and skip suspicious, over budget and import cars', () => {
   const c = (key, price, fair, loss, more) => ({ key, name: key, price, fair, loss, km: 5e4, kmTypical: 5e4, condition: 'Used', ...more });
   const cars = [c('keeps', 7e6, 7e6, 0.03), c('drops', 7e6, 7e6, 0.12), c('fake', 6e6, 9e6, 0.03), c('over', 9e6, 9e6, 0.01), c('import', 7e6, 7e6, 0.01, { condition: 'Import' }), c('unknown', 7e6, 7e6, null)];
-  assert.deepEqual(pick(cars, { budget: 75e5 }).map(x => x.key), ['keeps', 'drops']);
+  assert.deepEqual(pick(cars, { budget: 75e5 }).map(x => x.key), ['keeps', 'drops', 'unknown']);
   assert.equal(verdict(cars[2]), 'suspicious');
   assert.equal(pick([1, 2, 3].map(() => cars[0]), { budget: 75e5 }).length, 1);
   assert.equal(moneyBuys([1, 2, 3].map(() => cars[0]), { budget: 75e5 })[0].n, 3);
@@ -103,4 +104,22 @@ test('lease limits: 60% for a used car, 40% for others', () => {
 });
 test('monthly amount can be typed short', () => {
   assert.equal(readMonthly('85'), 85000); assert.equal(readMonthly('100,000'), 1e5); assert.equal(readMonthly('1.2 lakhs'), 12e4);
+});
+test('seats: kei cars have 4, small cars are tight for 5, and unknown never matches', () => {
+  assert.equal(seatsFit(seatsOf('suzuki-wagonr-fx', 2018), 5), false);
+  assert.equal(seatsFit(seatsOf('toyota-vitz', 2018), 5), false);
+  assert.equal(seatsFit(seatsOf('suzuki-baleno', 2016), 5), true);
+  assert.equal(seatsFit(seatsOf('honda-civic', 1999), 5), false);
+  assert.equal(seatsFit(seatsOf('honda-civic', 2017), 5), true);
+  assert.equal(seatsFit(seatsOf('toyota-land-cruiser-prado', 2018), 7), true);
+  assert.equal(seatsFit(seatsOf('no-such-model', 2018), 4), false);
+  const keys = allSeatKeys(); assert.equal(new Set(keys).size, keys.length, 'a model is listed twice');
+});
+test('a brand or model choice, and the reason when nothing fits', () => {
+  const c = (id, key, price, more) => ({ id, key, brand: key.split('-')[0], name: key, price, fair: price, loss: 0.03, km: 5e4 + price / 1e3, condition: 'Used', town: 'Colombo', ...more });
+  const cars = [c(1, 'toyota-prado', 2e7), c(2, 'toyota-vitz', 6e6), c(3, 'toyota-vitz', 62e5), c(4, 'honda-fit', 6e6)];
+  assert.equal(pick(cars, { budget: 75e5, model: 'toyota-vitz' }).length, 2);
+  assert.equal(filterCars(cars, { budget: 75e5, brand: 'toyota' }).length, 2);
+  assert.equal(whyNone(cars, { budget: 75e5, model: 'toyota-prado' }).cheapest.price, 2e7);
+  assert.deepEqual(whyNone(cars, { budget: 75e5, model: 'honda-fit', town: 'Galle' }), { cheapest: null, relax: [{ what: 'town', n: 1 }] });
 });
