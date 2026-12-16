@@ -47,12 +47,11 @@
 </div>
 
 <div id="car" hidden>
+ <div class="top"><div class="panel"><h2>Price history</h2><p class="lead">Average asking price. <span id="trend"></span>. It also moves when cars are added or sold.</p><div class="chart" id="chart"></div><details><summary>Show as a table</summary><div id="table"></div></details></div><dl class="panel stats" id="stats"></dl></div>
+ <details class="panel" id="resale"></details>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div class="bar"><select id="year" aria-label="Year"></select><select id="max" aria-label="Highest price"></select><select id="km" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="town" aria-label="Town"></select><select id="sort" aria-label="Sort"><option value="deal">Best price first</option><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="drop">Biggest price drop</option><option value="km">Lowest km</option></select></div>
  <section class="grid" id="list"></section><button class="more" id="morecars">Show more cars</button>
- <section class="block"><div class="blockhead"><h2>Prices and resale</h2></div>
-  <div class="top"><dl class="panel stats" id="stats"></dl><div class="panel"><h2>Average asking price</h2><div id="chart"></div><details><summary>Show as a table</summary><div id="table"></div></details></div></div>
-  <div class="panel" id="resale"></div></section>
 </div>
 <div id="one" hidden></div>
 <div id="compare" hidden></div>

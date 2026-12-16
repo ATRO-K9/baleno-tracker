@@ -98,16 +98,19 @@ function tag(c){
   if(c.odd) return '<span class="tag new">Price looks wrong</span>';
   return priceTag(byId.get(c.id));
 }
-function history(c,meta){
-  if(c.prices.length<2) return '';
+function history(c){
+  return `<ol class="moves">${c.prices.map((q,i)=>`<li><span class="soft">${date(q.t)}</span><span>${rs(q.p)}</span><span>${i?move(q.p-c.prices[i-1].p):'First seen'}</span></li>`).reverse().join('')}</ol>`;
+}
+function spark(c){
+  if(c.prices.length<2)return '';
   const p=c.prices,t0=+new Date(p[0].t),t1=+new Date(c.lastSeen||meta.t),ps=p.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps);
   const x=t=>3+(new Date(t)-t0)/((t1-t0)||1)*194,y=v=>4+(hi-v)/(hi-lo||1)*28;
-  let d=`M${x(p[0].t)} ${y(p[0].p)}`;for(const q of p.slice(1))d+=`H${x(q.t)}V${y(q.p)}`;d+='H197';
-  return `<div class="hist"><svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><ol>${p.slice(-5).reverse().map(q=>`<li><span class="soft">${time(q.t)}</span><span>${rs(q.p)}</span></li>`).join('')}</ol></div>`;
+  let d=`M3 ${y(p[0].p)}`;for(const q of p.slice(1))d+=`H${x(q.t)}V${y(q.p)}`;
+  return `<svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="${d}H197" fill="none" stroke="var(--blue)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><p>${move(now(c)-p[0].p)} since ${date(p[0].t)}</p>`;
 }
 function card(c){
   const url=carUrl(meta.key,c.id);
-  return `<article class="car ${c.removed?'gone':''}"><a class="pic" href="${url}" tabindex="-1">${photo(c,c.title)}${tag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(now(c))}</div><p class="soft">${kms(c.km)}, ${esc(c.town)}</p>${change(c)&&!c.removed?`<ul class="why"><li class="${change(c)>0?'ask-why':''}">Price ${change(c)>0?'up':'down'} ${rs(Math.abs(change(c)))}</li></ul>`:''}<div class="acts"><a class="btn" href="${url}">See this car</a>${c.removed||c.odd?'':cmpBtn(meta.key,c.id)}</div></div></article>`;
+  return `<article class="car ${c.removed?'gone':''}"><a class="pic" href="${url}" tabindex="-1">${photo(c,c.title)}${tag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(now(c))}</div><p class="soft">${kms(c.km)}, ${esc(c.town)}</p>${spark(c)}<div class="acts"><a class="btn" href="${url}">See this car</a>${c.removed||c.odd?'':cmpBtn(meta.key,c.id)}</div></div></article>`;
 }
 const groups={sale:()=>live(),changes:()=>data.cars.filter(c=>c.prices.length>1),removed:()=>data.cars.filter(c=>c.removed)};
 function list(){
@@ -123,29 +126,43 @@ function list(){
   $('morecars').hidden=hit.length<=shown;
 }
 function fill(id,first,vals){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+vals.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');$(id).value=v;if($(id).selectedIndex<0)$(id).value=''}
-function chart(){
-  const pts=data.checks.filter(c=>c.avg),box=$('chart');
-  if(pts.length&&data.checks.at(-1).avg&&meta.t>pts.at(-1).t)pts.push({...pts.at(-1),t:meta.t});
-  $('table').innerHTML='<table><tr><th>Check</th><th>Cars</th><th>Average</th><th>Cheapest</th></tr>'+pts.slice(-48).reverse().map(c=>`<tr><td>${time(c.t)}</td><td>${c.n}</td><td>${rs(c.avg)}</td><td>${rs(c.min)}</td></tr>`).join('')+'</table>';
+// Price line for a model or one car. pts: [{t,p,note}]. The price stays the same until
+// a check finds a change, so the line moves in steps.
+function lineChart(box,pts,label,dots){
   if(pts.length<2){box.innerHTML='<p class="empty">The line appears after the second check.</p>';return}
-  const W=box.clientWidth,H=200,L=56,R=14,T=12,B=26,v=pts.map(p=>p.avg);
-  const span=Math.max(...v)-Math.min(...v),step=[25e3,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7].find(s=>(span+s)/s<=4)||5e7;
-  const lo=Math.floor(Math.min(...v)/step)*step;let hi=Math.ceil(Math.max(...v)/step)*step;if(hi===lo)hi+=step;
+  const W=box.clientWidth,H=220,L=62,R=14,T=14,B=28,v=pts.map(p=>p.p),min=Math.min(...v),max=Math.max(...v),flat=min===max;
+  const step=flat?Math.max(5e4,10**Math.floor(Math.log10(min))/10):[25e3,5e4,1e5,2e5,5e5,1e6,2e6,5e6,1e7,2e7].find(s=>(max-min+s)/s<=4)||5e7;
+  // With no change yet, keep the line in the middle.
+  const lo=flat?min-step:Math.floor(min/step)*step,hi=flat?max+step:Math.ceil(max/step)*step;
   const t0=+new Date(pts[0].t),t1=+new Date(pts.at(-1).t),x=t=>L+(new Date(t)-t0)/((t1-t0)||1)*(W-L-R),y=n=>T+(hi-n)/(hi-lo)*(H-T-B);
-  let g='';for(let n=lo;n<=hi;n+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="0" y="${y(n)+4}">${+(n/1e6).toFixed(3)}M</text>`;
+  let g='';for(let n=lo;n<=hi+1;n+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="0" y="${y(n)+4}">${+(n/1e6).toFixed(2)}M</text>`;
   const lab=t1-t0<2*DAY?time:date;
-  // The average stays the same until a check finds a change, so the line moves in steps.
-  let d=`M${x(pts[0].t)} ${y(pts[0].avg)}`;for(const p of pts.slice(1))d+=`H${x(p.t)}V${y(p.avg)}`;
-  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average asking price over time, now ${rs(v.at(-1))}">${g}<text x="${L}" y="${H-4}">${lab(t0)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${lab(t1)}</text><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line id="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/><circle id="dot" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2" cx="${x(t1)}" cy="${y(v.at(-1))}"/></svg><div class="tip" hidden></div>`;
-  const svg=box.firstChild,tip=box.lastChild;
-  const at=p=>{$('dot').setAttribute('cx',x(p.t));$('dot').setAttribute('cy',y(p.avg))};
-  svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;const p=pts.reduce((a,b)=>Math.abs(x(b.t)-px)<Math.abs(x(a.t)-px)?b:a);at(p);const c=$('cross');c.setAttribute('x1',x(p.t));c.setAttribute('x2',x(p.t));c.setAttribute('visibility','visible');tip.hidden=false;tip.innerHTML=`<b>${rs(p.avg)}</b><br>${time(p.t)}, ${p.n} cars`;tip.style.left=Math.max(0,Math.min(x(p.t)+10,W-tip.offsetWidth))+'px'};
-  svg.onpointerleave=()=>{at(pts.at(-1));$('cross').setAttribute('visibility','hidden');tip.hidden=true};
+  let d=`M${x(pts[0].t)} ${y(pts[0].p)}`;for(const p of pts.slice(1))d+=`H${x(p.t)}V${y(p.p)}`;
+  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}, now ${rs(v.at(-1))}">${g}<text x="${L}" y="${H-4}">${lab(t0)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${lab(t1)}</text><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>${dots?pts.slice(0,-1).map(p=>`<circle r="4" cx="${x(p.t)}" cy="${y(p.p)}" fill="var(--blue)" stroke="var(--soft-bg)" stroke-width="2"/>`).join(''):''}<line class="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/><circle class="dot" r="6" fill="var(--blue)" stroke="var(--soft-bg)" stroke-width="2" cx="${x(t1)}" cy="${y(v.at(-1))}"/></svg><div class="tip" hidden></div>`;
+  const svg=box.firstChild,tip=box.lastChild,dot=svg.querySelector('.dot'),c=svg.querySelector('.cross');
+  const at=p=>{dot.setAttribute('cx',x(p.t));dot.setAttribute('cy',y(p.p))};
+  svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;const p=pts.reduce((a,b)=>Math.abs(x(b.t)-px)<Math.abs(x(a.t)-px)?b:a);at(p);c.setAttribute('x1',x(p.t));c.setAttribute('x2',x(p.t));c.setAttribute('visibility','visible');tip.hidden=false;tip.innerHTML=`<b>${rs(p.p)}</b><br>${time(p.t)}${p.note?', '+p.note:''}`;tip.style.left=Math.max(0,Math.min(x(p.t)+10,W-tip.offsetWidth))+'px'};
+  svg.onpointerleave=()=>{at(pts.at(-1));c.setAttribute('visibility','hidden');tip.hidden=true};
+}
+function chart(){
+  const rows=data.checks.filter(c=>c.avg);
+  if(rows.length&&data.checks.at(-1).avg&&meta.t>rows.at(-1).t)rows.push({...rows.at(-1),t:meta.t});
+  $('table').innerHTML='<table><tr><th>Check</th><th>Cars</th><th>Average</th><th>Cheapest</th></tr>'+rows.slice(-48).reverse().map(c=>`<tr><td>${time(c.t)}</td><td>${c.n}</td><td>${rs(c.avg)}</td><td>${rs(c.min)}</td></tr>`).join('')+'</table>';
+  lineChart($('chart'),rows.map(c=>({t:c.t,p:c.avg,note:c.n+' cars'})),'Average asking price over time');
+  const first=rows[0]?.avg,diff=first?rows.at(-1).avg-first:0;
+  $('trend').innerHTML=first?`${move(diff)} since tracking started on ${date(meta.since)}`:'';
+}
+// "Up Rs 100,000" or "Down Rs 100,000" in words with an arrow, never by colour alone.
+function move(d){return Math.abs(d)<5e3?'<b class="mv">No change</b>':d>0?`<b class="mv up">&#9650; Up ${rs(d)}</b>`:`<b class="mv down">&#9660; Down ${rs(-d)}</b>`}
+function carChart(c){
+  const p=c.prices;if(!p.length)return;
+  const end=c.lastSeen||meta.t,pts=p.map(q=>({t:q.t,p:q.p}));if(end>pts.at(-1).t)pts.push({t:end,p:pts.at(-1).p});
+  lineChart($('carchart'),pts,'Asking price over time',true);
 }
 function resalePanel(){
   const y=(meta.years||[]).slice(0,16),top=Math.max(...y.map(x=>x[1]));
   $('resale').hidden=!y.length;
-  $('resale').innerHTML=`<h2>Resale value</h2><p class="lead" style="margin:6px 0 14px">${meta.loss==null?'The prices by year do not show a clear pattern, so we cannot give a yearly number for this car.':`Loses about <strong>${pct(meta.loss)}</strong> a year. A car worth ${about(meta.avg)} today may sell for about ${rs(Math.round(meta.avg*(1-meta.loss)**3/1e4)*1e4)} in 3 years, if the market stays the same.`} The bars show the middle asking price for each model year.</p>${y.map(([a,p,n])=>`<div class="yr"><span>${a}</span><i style="width:${p/top*100}%"></i><span>${rs(p)} <small class="soft">${n} car${n>1?'s':''}</small></span></div>`).join('')}`;
+  $('resale').innerHTML=`<summary>Prices by model year and resale</summary><p class="lead" style="margin:6px 0 14px">${meta.loss==null?'The prices by year do not show a clear pattern, so we cannot give a yearly number for this car.':`Loses about <strong>${pct(meta.loss)}</strong> a year. A car worth ${about(meta.avg)} today may sell for about ${rs(Math.round(meta.avg*(1-meta.loss)**3/1e4)*1e4)} in 3 years, if the market stays the same.`} The bars show the middle asking price for each model year.</p>${y.map(([a,p,n])=>`<div class="yr"><span>${a}</span><i style="width:${p/top*100}%"></i><span>${rs(p)} <small class="soft">${n} car${n>1?'s':''}</small></span></div>`).join('')}`;
 }
 function model(){
   $('stats').innerHTML=[['Cars for sale now',meta.n,'main'],['Average price',about(meta.avg)],['Cheapest',rs(meta.min)],['Loses a year',meta.loss==null?'Not clear':pct(meta.loss)],['Price drops, last 7 days',meta.drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -174,8 +191,9 @@ function one(id){
   const near=f?cars.filter(x=>x.key===meta.key&&x.id!==id&&['below','fair'].includes(verdict(x))&&Math.abs(x.year-c.year)<=2).sort((a,b)=>Math.abs(a.price-f.price)-Math.abs(b.price-f.price)).slice(0,5):[];
   const y3=f?costOf3Years(f,f.loss):null;
   $('one').innerHTML=`<div class="two"><div class="shot">${photo(c,c.title)}</div><div class="buy"><div class="bigprice">${rs(now(c))}</div>${c.removed||c.odd?tag(c):`<p class="verdict">${verdictLine(f)}</p>`}${f?.fair?meter(f):'<p class="soft" style="margin:10px 0">Not enough similar cars to work out a fair price.</p>'}<dl class="facts" style="margin:18px 0">${facts.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="acts"><a class="btn primary" href="${adUrl(c)}" target="_blank" rel="noopener">Open on ikman</a>${sale&&!c.odd?cmpBtn(meta.key,id):''}</div></div></div>
+  <div class="panel" style="margin-bottom:20px"><h2>Price history</h2><p class="lead">${c.prices.length>1?`${move(total(c))} since we first saw this car on ${date(c.prices[0].t)}`:`No price change since we first saw this car on ${date(c.prices[0]?.t||meta.since)}`}</p><div class="chart" id="carchart"></div>${c.prices.length>1?history(c):''}</div>
   <div class="two"><div class="panel"><h2>If you sell it later</h2>${y3!=null?`<dl class="facts"><dt>You pay</dt><dd>${rs(f.price)}</dd>${[1,2,3].map(n=>`<dt>May sell for after ${n} year${n>1?'s':''}</dt><dd>${rs(Math.min(f.price,worthIn(f,f.loss,n)))}</dd>`).join('')}<dt>Likely loss in 3 years</dt><dd>${y3>0?rs(y3):'Very little'}</dd></dl><p class="soft" style="margin-top:12px;font-size:13px">An estimate from what older ${esc(meta.name)} cars ask today. It does not include repairs, and the market can change.</p>`:'<p class="soft">There is no clear resale pattern for this car, so we do not want to guess.</p>'}</div>
-  <div class="panel"><h2>Talking about the price</h2>${f?.fair&&sale?`<p>A first offer you can try: <strong>${rs(firstOffer(f))}</strong></p><p class="soft" style="margin-top:8px">This is 5% under the ${f.price<f.fair?'asking':'fair'} price, a simple starting point. Lower it if the inspection finds problems.</p>`:'<p class="soft">We need a fair price before we can suggest an offer.</p>'}${history(c,meta)||`<p class="soft" style="margin-top:12px">No price change seen since ${date(c.prices[0]?.t||meta.since)}.</p>`}</div></div>
+  <div class="panel"><h2>Talking about the price</h2>${f?.fair&&sale?`<p>A first offer you can try: <strong>${rs(firstOffer(f))}</strong></p><p class="soft" style="margin-top:8px">This is 5% under the ${f.price<f.fair?'asking':'fair'} price, a simple starting point. Lower it if the inspection finds problems.</p>`:'<p class="soft">We need a fair price before we can suggest an offer.</p>'}</div></div>
   <div class="panel" style="margin-bottom:32px"><h2 style="margin-bottom:16px">Before you buy</h2><ul class="checks">${ask.map(t=>`<li><label><input type="checkbox">${t}</label></li>`).join('')}</ul></div>
   ${near.length?`<div class="blockhead" style="margin-top:56px"><h2>Similar cars at a good or fair price</h2></div><div class="models"><table><tr><th>Car</th><th class="wide">Km</th><th>Price</th><th class="wide">Fair price</th><th></th></tr>${near.map(x=>`<tr><td><a href="${carUrl(x.key,x.id)}">${esc(x.title)}</a></td><td class="wide">${kms(x.km)}</td><td>${rs(x.price)}</td><td class="wide">${rs(x.fair)}</td><td>${cmpBtn(x.key,x.id)}</td></tr>`).join('')}</table></div>`:''}`;
 }
@@ -226,7 +244,7 @@ async function load(move){
       const d=await modelFile(m);if(my!==turn)return;
       const other=meta?.key!==m.key;meta=m;data=d;
       if(other){tab='sale';shown=60;for(const i of['year','max','km','town'])$(i).value=''}
-      if(id){one(id);head('one',d.cars.find(x=>x.id===id)?.title||m.name)}else{head('car',m.name);model()}
+      if(id){const c=d.cars.find(x=>x.id===id);one(id);head('one',c?.title||m.name);if(c)carChart(c)}else{head('car',m.name);model()}
     }else{
       const v=VIEWS[key]||['home',''];meta=data=null;head(...v);
       fill('brand','All brands',[...new Set(models.map(m=>m.brand))].sort().map(x=>[x,x]));
@@ -257,6 +275,6 @@ $('models').onclick=e=>{const b=e.target.closest('[data-follow]');if(b){const k=
 $('followbtn').onclick=()=>{toggle(meta.key);head('car',meta.name)};
 const label=()=>$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Use light colours':'Use dark colours';
 $('theme').onclick=()=>{const r=document.documentElement;localStorage.look=r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';label()};label();
-let w=innerWidth;addEventListener('resize',()=>{if(!$('car').hidden&&data&&innerWidth!==w){w=innerWidth;chart()}});
+let w=innerWidth;addEventListener('resize',()=>{if(!data||innerWidth===w)return;w=innerWidth;if(!$('car').hidden)chart();else if(!$('one').hidden){const c=data.cars.find(x=>x.id===decodeURIComponent(location.hash).split('/')[1]);if(c)carChart(c)}});
 addEventListener('hashchange',()=>load(true));
 load();setInterval(()=>load(),3e5);
