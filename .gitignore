@@ -1,0 +1,9 @@
+# Only the tracker is published. Everything else in this folder stays on this PC.
+/*
+!/.gitignore
+!/.github/
+!/site/
+!/README.md
+!/lib.mjs
+!/track.mjs
+!/test.mjs

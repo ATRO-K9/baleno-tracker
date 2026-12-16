@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suzuki Baleno Tracker</title>
+<meta name="description" content="Every Suzuki Baleno for sale on ikman.lk, with hourly price history.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M6 11l7 6 5-4 8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#11181f;--soft:#56616c;--line:#dfe4e8;--blue:#257de0;--link:#1c5cab;--good:#0b6b35;--goodbg:#e0f4e7;--bad:#a32626;--badbg:#fce9e8;color-scheme:light}
+[data-theme=dark]{--bg:#0f1316;--card:#1a1f23;--ink:#f1f4f6;--soft:#a5afb8;--line:#2e363c;--blue:#338ced;--link:#86b6ef;--good:#7bdc9e;--goodbg:#153523;--bad:#ff9d98;--badbg:#42201f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.035em;margin:0 0 6px;font-weight:800}
+h2{font-size:17px;margin:0;font-weight:700}
+.soft{color:var(--soft)}p{margin:0}a{color:var(--link)}
+button,select{font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.late{background:var(--badbg);color:var(--bad);padding:12px 16px;border-radius:12px;margin-bottom:16px}
+.top{display:grid;grid-template-columns:300px 1fr;gap:16px;margin-bottom:32px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.stats{display:grid;gap:14px;margin:0}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.stats div+div{border-top:1px solid var(--line);padding-top:14px}
+.stats .main{display:block}.stats dt{color:var(--soft)}.stats dd{margin:0;font-weight:700;font-size:17px}
+.stats .main dd{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.2}
+#chart{position:relative;margin-top:12px;min-height:190px}#chart svg{display:block;width:100%;touch-action:pan-y}
+#chart text{fill:var(--soft);font-size:12px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.empty{padding:44px 16px;text-align:center;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.tabs{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
+.tabs button{background:none;border-color:transparent;color:var(--soft)}
+.tabs [aria-selected=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.car img,.noimg{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.car.gone img{filter:grayscale(1);opacity:.7}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.name{font-weight:700;font-size:15px;margin:0}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--goodbg);color:var(--good)}
+.tag.up{background:var(--badbg);color:var(--bad)}.tag.new{background:var(--bg);color:var(--ink)}
+.hist{font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}.hist svg{width:100%;height:36px;display:block}
+.hist ol{margin:4px 0 0;padding:0;list-style:none}.hist li{display:flex;justify-content:space-between}
+.open{margin-top:auto;padding-top:10px;font-weight:700;min-height:44px;display:flex;align-items:flex-end}
+details summary{cursor:pointer;color:var(--soft);font-size:13px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+footer{margin-top:40px;font-size:13px;color:var(--soft);max-width:70ch}
+@media(max-width:800px){.top{grid-template-columns:1fr}.tabs{width:100%}.bar select{flex:1 1 44%;min-width:0}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div><h1>Suzuki Baleno Tracker</h1><p class="soft" id="last">Loading…</p></div><button id="theme">Dark mode</button></header>
+<main>
+<p class="late" id="late" hidden></p>
+<section class="top">
+ <dl class="panel stats" id="stats"></dl>
+ <div class="panel"><h2>Average asking price</h2><div id="chart"></div><details id="tablebox"><summary>Show as a table</summary><div id="table"></div></details></div>
+</section>
+<div class="bar">
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <select id="year" aria-label="Year"></select>
+ <select id="max" aria-label="Highest price"><option value="">Any price</option></select>
+ <select id="km" aria-label="Highest km"><option value="">Any km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select>
+ <select id="town" aria-label="Town"></select>
+ <select id="sort" aria-label="Sort"><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="drop">Biggest price drop</option><option value="km">Lowest km</option></select>
+</div>
+<section class="grid" id="list"></section>
+</main>
+<footer>Prices are what sellers ask on ikman.lk. The year comparison uses the average of the other cars from the same year and does not count km or condition. A removed ad may mean the car was sold, but ikman does not say. This site is not connected to ikman.lk.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id), DAY=864e5;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rs=n=>n?'Rs '+Math.round(n).toLocaleString('en'):'No price';
+const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Colombo'});
+const time=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Colombo'});
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),f=(n,w)=>`${n} ${w}${n===1?'':'s'} ago`;return m<1?'just now':m<60?f(m,'minute'):m<1440?f(Math.floor(m/60),'hour'):f(Math.floor(m/1440),'day')};
+let data,tab='sale';
+const now=c=>c.prices.at(-1)?.p, change=c=>c.prices.length>1?now(c)-c.prices.at(-2).p:0, total=c=>c.prices.length>1?now(c)-c.prices[0].p:0;
+const live=()=>data.cars.filter(c=>!c.removedAt);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+
+function tag(c){
+  if(c.removedAt) return `<span class="tag new">Removed, last seen ${date(c.lastSeen)}</span>`;
+  let out='';
+  if(change(c)) out+=`<span class="tag ${change(c)>0?'up':''}">${change(c)>0?'Price up':'Price down'} ${rs(Math.abs(change(c)))}</span>`;
+  const same=live().filter(o=>o.id!==c.id&&c.year&&o.year===c.year&&now(o)).map(now);
+  if(now(c)&&same.length>=3){const d=avg(same)-now(c);if(d/avg(same)>=.03) out+=`<span class="tag">${rs(d)} below other ${c.year} cars</span>`}
+  return out;
+}
+function history(c){
+  if(c.prices.length<2) return '';
+  const p=c.prices,t0=+new Date(p[0].t),t1=+new Date(c.lastSeen),ps=p.map(x=>x.p),lo=Math.min(...ps),hi=Math.max(...ps);
+  const x=t=>3+(new Date(t)-t0)/((t1-t0)||1)*194,y=v=>4+(hi-v)/(hi-lo||1)*28;
+  let d=`M${x(p[0].t)} ${y(p[0].p)}`;for(const q of p.slice(1))d+=`H${x(q.t)}V${y(q.p)}`;d+='H197';
+  return `<div class="hist"><svg viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><ol>${p.slice(-5).reverse().map(q=>`<li><span class="soft">${time(q.t)}</span><span>${rs(q.p)}</span></li>`).join('')}</ol></div>`;
+}
+function card(c){
+  const url='https://ikman.lk/en/ad/'+encodeURIComponent(c.slug);
+  const img=c.photo?`<img loading="lazy" alt="${esc(c.title)}" src="https://i.ikman-st.com/${encodeURIComponent(c.slug)}/${encodeURIComponent(c.photo)}/620/466/fitted.jpg">`:'<div class="noimg"></div>';
+  return `<article class="car ${c.removedAt?'gone':''}">${img}<div class="body"><div class="price">${rs(now(c))}</div><h3 class="name">${esc(c.title)}</h3><p class="soft">${c.km==null?'km not given':c.km.toLocaleString('en')+' km'}, ${esc(c.town)}</p><p class="soft">Posted ${date(c.posted)}${c.shop?' by '+esc(c.shop):''}</p>${tag(c)}${history(c)}<a class="open" href="${url}" target="_blank" rel="noopener">Open on ikman</a></div></article>`;
+}
+const groups={sale:()=>live(),changes:()=>data.cars.filter(c=>c.prices.length>1),removed:()=>data.cars.filter(c=>c.removedAt)};
+function list(){
+  $('tabs').innerHTML=[['sale','For sale'],['changes','Price changes'],['removed','Removed']].map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${n} (${groups[k]().length})</button>`).join('');
+  const f={y:$('year').value,m:+$('max').value,k:+$('km').value,t:$('town').value};
+  const sorts={cheap:(a,b)=>(now(a)||1/0)-(now(b)||1/0),new:(a,b)=>b.posted.localeCompare(a.posted),drop:(a,b)=>total(a)-total(b),km:(a,b)=>(a.km??1/0)-(b.km??1/0)};
+  const cars=groups[tab]().filter(c=>(!f.y||c.year==f.y)&&(!f.m||now(c)<=f.m)&&(!f.k||(c.km!=null&&c.km<=f.k))&&(!f.t||c.town===f.t)).sort(sorts[$('sort').value]);
+  const none=groups[tab]().length?'No cars match these filters.':tab==='changes'?`No price changes seen since tracking started on ${date(data.checks[0].t)}.`:'No ads have been removed since tracking started.';
+  $('list').innerHTML=cars.length?cars.map(card).join(''):`<p class="empty" style="grid-column:1/-1">${none}</p>`;
+}
+function fill(id,first,vals){const v=$(id).value;$(id).innerHTML=`<option value="">${first}</option>`+vals.map(([a,b])=>`<option value="${esc(a)}">${esc(b)}</option>`).join('');$(id).value=v;if($(id).selectedIndex<0)$(id).value=''}
+function chart(){
+  const pts=data.checks.filter(c=>c.avg),box=$('chart');
+  $('table').innerHTML='<table><tr><th>Check</th><th>Cars</th><th>Average</th><th>Cheapest</th></tr>'+pts.slice(-48).reverse().map(c=>`<tr><td>${time(c.t)}</td><td>${c.n}</td><td>${rs(c.avg)}</td><td>${rs(c.min)}</td></tr>`).join('')+'</table>';
+  if(pts.length<2){box.innerHTML='<p class="empty">The line appears after the second hourly check.</p>';return}
+  const W=box.clientWidth,H=200,L=52,R=14,T=12,B=26,v=pts.map(p=>p.avg);
+  const step=[25e3,5e4,1e5,2e5,5e5,1e6].find(s=>(Math.max(...v)-Math.min(...v)+s)/s<=4)||2e6;
+  const lo=Math.floor(Math.min(...v)/step)*step;let hi=Math.ceil(Math.max(...v)/step)*step;if(hi===lo)hi+=step;
+  const t0=+new Date(pts[0].t),t1=+new Date(pts.at(-1).t),x=t=>L+(new Date(t)-t0)/(t1-t0)*(W-L-R),y=n=>T+(hi-n)/(hi-lo)*(H-T-B);
+  let g='';for(let n=lo;n<=hi;n+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${y(n)}" y2="${y(n)}" stroke="var(--line)"/><text x="0" y="${y(n)+4}">${+(n/1e6).toFixed(3)}M</text>`;
+  const lab=t1-t0<2*DAY?time:date;
+  box.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average asking price over time, now ${rs(v.at(-1))}">${g}<text x="${L}" y="${H-4}">${lab(t0)}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${lab(t1)}</text><path d="M${pts.map(p=>x(p.t)+' '+y(p.avg)).join('L')}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><line id="cross" y1="${T}" y2="${H-B}" stroke="var(--soft)" visibility="hidden"/><circle id="dot" r="5" fill="var(--blue)" stroke="var(--card)" stroke-width="2" cx="${x(t1)}" cy="${y(v.at(-1))}"/></svg><div class="tip" hidden></div>`;
+  const svg=box.firstChild,tip=box.lastChild;
+  const at=p=>{$('dot').setAttribute('cx',x(p.t));$('dot').setAttribute('cy',y(p.avg))};
+  svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;const p=pts.reduce((a,b)=>Math.abs(x(b.t)-px)<Math.abs(x(a.t)-px)?b:a);at(p);const c=$('cross');c.setAttribute('x1',x(p.t));c.setAttribute('x2',x(p.t));c.setAttribute('visibility','visible');tip.hidden=false;tip.innerHTML=`<b>${rs(p.avg)}</b><br>${time(p.t)}, ${p.n} cars`;tip.style.left=Math.max(0,Math.min(x(p.t)+10,W-tip.offsetWidth))+'px'};
+  svg.onpointerleave=()=>{at(pts.at(-1));$('cross').setAttribute('visibility','hidden');tip.hidden=true};
+}
+function head(){
+  $('last').textContent=`Last check ${ago(data.updatedAt)}. New check every hour.`;
+  const old=Date.now()-new Date(data.updatedAt)>3*36e5;$('late').hidden=!old;
+  $('late').textContent=`The hourly check is late. These prices are from ${time(data.updatedAt)}.`;
+}
+function draw(){
+  head();
+  const p=live().map(now).filter(Boolean),week=Date.now()-7*DAY;
+  const drops=live().filter(c=>c.prices.some((q,i)=>i&&q.p<c.prices[i-1].p&&new Date(q.t)>week)).length;
+  $('stats').innerHTML=[['Cars for sale now',live().length,'main'],['Average price',rs(p.length&&avg(p))],['Cheapest',rs(p.length&&Math.min(...p))],['Price drops, last 7 days',drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const u=a=>[...new Set(a)].filter(Boolean).sort();
+  fill('year','Any year',u(data.cars.map(c=>c.year)).reverse().map(y=>[y,y]));
+  fill('town','Any town',u(data.cars.map(c=>c.town)).map(t=>[t,t]));
+  const all=data.cars.map(now).filter(Boolean),opts=[];
+  for(let n=Math.ceil(Math.min(...all)/5e5)*5e5;n<=Math.ceil(Math.max(...all)/5e5)*5e5;n+=5e5)opts.push([n,'Up to '+rs(n)]);
+  fill('max','Any price',opts);
+  chart();list();
+}
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now());if(!r.ok)throw 0;const d=await r.json();const fresh=!data||d.updatedAt!==data.updatedAt;data=d;fresh?draw():head()}
+  catch{if(!data)$('last').textContent='Could not load the prices. Please refresh the page.'}
+}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;list();$('tabs').querySelector(`[data-tab=${tab}]`).focus()}};
+for(const id of['year','max','km','town','sort'])$(id).onchange=list;
+const label=()=>$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';
+$('theme').onclick=()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';label()};label();
+let w=innerWidth;addEventListener('resize',()=>{if(data&&innerWidth!==w){w=innerWidth;chart()}});
+load();setInterval(load,3e5);
+</script></body></html>
