@@ -9,7 +9,8 @@ on:
   push:
     branches: [main]
 concurrency:
-  group: track
+  # Code changes only publish, so they do not wait for a long read.
+  group: ${{ github.event_name == 'push' && 'publish' || 'track' }}
 permissions:
   contents: write
   pages: write
