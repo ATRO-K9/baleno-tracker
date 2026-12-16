@@ -11,6 +11,7 @@ const run = (...lists) => lists.reduce((d, l, i) => ({ ...merge(d, l, T(i + 1)),
 test('reads price, year, km and posted time from an ad', () => {
   const c = toCar({ id: '6b223766887cdb0051d839ed', title: 'Suzuki Baleno 2019', price: 'Rs 7,150,000', details: '108,400 km | Hatchback | Used', location: 'Colombo' });
   assert.equal(c.price, 7150000); assert.equal(c.year, 2019); assert.equal(c.km, 108400);
+  assert.equal(c.body, 'Hatchback'); assert.equal(c.condition, 'Used');
   assert.equal(c.posted.slice(0, 10), '2026-12-16');
 });
 test('the year is the last number, and a missing price is null', () => {

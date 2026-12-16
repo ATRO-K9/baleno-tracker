@@ -2,6 +2,7 @@
 // ikman's own count moves by one or two between requests.
 export const MISSES_TO_REMOVE = 3;
 const DAY = 864e5;
+const CONDITIONS = ['Used', 'Reconditioned', 'Brand New', 'Import'];
 const KEEP_REMOVED = 180 * DAY;
 
 export function parsePage(html) {
@@ -23,6 +24,9 @@ export function parsePage(html) {
 export function toCar(ad) {
   const price = Number((/^Rs\s*([\d,]+)/.exec(ad.price || '') || [])[1]?.replace(/,/g, '')) || null;
   const km = Number((/([\d,]+)\s*km/i.exec(ad.details || '') || [])[1]?.replace(/,/g, ''));
+  // Details look like "56,000 km | Hatchback | Used". The body type is sometimes missing.
+  const parts = (ad.details || '').split('|').map(x => x.trim()).filter(x => x && !/\d\s*km$/i.test(x));
+  const condition = parts.find(x => CONDITIONS.includes(x)) || '';
   return {
     id: ad.id,
     title: ad.title,
@@ -30,6 +34,8 @@ export function toCar(ad) {
     year: Number((/\b(19|20)\d{2}\s*$/.exec(ad.title) || /\b(19|20)\d{2}\b/.exec(ad.title) || [])[0]) || null,
     km: Number.isFinite(km) ? km : null,
     town: ad.location || '',
+    body: parts.find(x => x !== condition) || '',
+    condition,
     shop: ad.shopName || '',
     photo: ad.images?.ids?.[0] || null,
     // The first 8 characters of an ikman ad id are the time it was created.
