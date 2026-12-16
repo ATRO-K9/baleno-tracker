@@ -6,10 +6,11 @@ const date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short
 const time=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Colombo'});
 const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/6e4)),f=(n,w)=>`${n} ${w}${n===1?'':'s'} ago`;return m<1?'just now':m<60?f(m,'minute'):m<1440?f(Math.floor(m/60),'hour'):f(Math.floor(m/1440),'day')};
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const about=n=>n?rs(Math.round(n/1e4)*1e4):'No price';
 const getJson=async f=>{const r=await fetch('data/'+f+'?t='+Date.now());if(!r.ok)throw new Error(r.status);return r.json()};
 const num=n=>n.toLocaleString('en'), kms=n=>n==null?'km not given':num(n)+' km', pct=x=>(x*100).toFixed(1).replace('.0','')+'%';
 const store=(k,d)=>{try{return JSON.parse(localStorage[k])??d}catch{return d}}, keep=(k,v)=>localStorage[k]=JSON.stringify(v);
-let models=[],info=new Map(),cars=[],byId=new Map(),meta,data,tab='sale',shown=60,rows=25,keepRows=8,stamp='';
+let models=[],info=new Map(),cars=[],byId=new Map(),meta,data,tab='sale',shown=60,rows=25,keepRows=20,stamp='';
 // A model's photos, shop names and price history are in its own file, loaded when needed.
 const files=new Map();
 const modelFile=m=>{const k=m.key+m.t;if(!files.has(k)){const p=getJson('m/'+m.key+'.json');p.catch(()=>files.delete(k));files.set(k,p)}return files.get(k)};
@@ -31,9 +32,15 @@ const cmpBtn=(key,id)=>`<button data-cmp="${esc(key)}" data-id="${esc(id)}" clas
 function tray(){$('tray').hidden=!cmp.length||location.hash==='#compare';$('tray').innerHTML=`<span role="status">${cmp.length} of 3 cars chosen</span><a class="btn" href="#compare">${cmp.length>1?'Compare now':'Open'}</a>`}
 
 // ---- Advice in words
+const keepWord=l=>l==null?['Resale not clear','mid']:l<=.035?['Keeps its value very well','']:l<=.06?['Keeps its value well','']:l<=.09?['Average resale','mid']:['Loses value fast','low'];
+const keepTag=l=>{const [w,c]=keepWord(l);return `<span class="keep ${c}">${w}</span>`};
 function priceTag(f){
-  const v=f&&verdict(f),d=f?.fair&&Math.abs(f.fair-f.price);
-  return {below:`<span class="tag">${rs(d)} below fair price</span>`,fair:'<span class="tag new">Fair price</span>',above:`<span class="tag up">${rs(d)} above fair price</span>`,suspicious:'<span class="tag up">Very low price. Find out why</span>'}[v]||'';
+  const v=f&&verdict(f);
+  return {below:'<span class="tag">Good price</span>',fair:'<span class="tag new">Fair price</span>',above:'<span class="tag up">Above fair price</span>',suspicious:'<span class="tag up">Very low, find out why</span>'}[v]||'';
+}
+function verdictLine(f){
+  const v=f&&verdict(f),d=f?.fair&&rs(Math.abs(f.fair-f.price));
+  return {below:`Good price. ${d} below similar cars.`,fair:'Fair price. Close to similar cars.',above:`${d} above similar cars.`,suspicious:`${d} below similar cars. Find out why before you go.`}[v]||'';
 }
 function meter(c){
   const x=Math.max(2,Math.min(98,50+(c.price/c.fair-1)/.4*100));
@@ -41,42 +48,45 @@ function meter(c){
 }
 function reasons(c){
   const out=[],days=daysOnSale(c);
-  out.push([deal(c)>=.05?rs(c.fair-c.price)+' below the fair price':'Asking price is close to the fair price']);
-  if(c.loss!=null)out.push([`Model loses about ${pct(c.loss)} a year`]);
-  if(c.kmTypical&&c.km<c.kmTypical*.8)out.push([`Lower km than usual (usual is ${num(c.kmTypical)})`]);
-  if(c.dropped)out.push([`Seller already dropped ${rs(c.dropped)}`]);
-  if(c.kmTypical&&c.km>c.kmTypical*1.25)out.push([`Higher km than usual (usual is ${num(c.kmTypical)})`,1]);
+  out.push([deal(c)>=.05?rs(c.fair-c.price)+' below fair price':'Close to the fair price']);
+  if(c.loss!=null)out.push([keepWord(c.loss)[0],c.loss>.09]);
+  if(c.kmTypical&&c.km<c.kmTypical*.8)out.push(['Lower km than usual']);
+  if(c.dropped)out.push([`Seller dropped ${rs(c.dropped)}`]);
+  if(c.kmTypical&&c.km>c.kmTypical*1.25)out.push(['Higher km than usual',1]);
   if(days>=45)out.push([`On sale for ${days} days, ask why`,1]);
   return `<ul class="why">${out.map(([t,q])=>`<li class="${q?'ask-why':''}">${t}</li>`).join('')}</ul>`;
 }
 
 // ---- Home
+const SHAPES={'':'M4 20h5m12 0h22m12 0h5v-6l-9-3-9-7H22l-9 7-9 3v6','Hatchback':'M5 20h4m12 0h22m12 0h3v-7l-5-9H27l-11 8-11 3v5','Saloon':'M3 20h6m12 0h22m12 0h6v-6l-11-2-9-7H25l-9 7-13 2v6','SUV / 4x4':'M4 20h5m12 0h22m12 0h5V11l-4-8H22l-7 8-11 2v7','MPV':'M4 20h5m12 0h22m12 0h5V5l-3-3H20l-9 10-7 2v6','Station wagon':'M3 20h6m12 0h22m12 0h6V9l-4-5H25l-9 7-13 2v7'};
+const shape=b=>`<svg viewBox="0 0 64 28" aria-hidden="true"><path d="${SHAPES[b]}"/><circle cx="15" cy="21" r="5"/><circle cx="49" cy="21" r="5"/></svg>`;
 const want={budget:75e5,body:'',km:0,town:'',condition:'',...store('want',{})};
 let pickTurn=0;
 async function advise(){
   keep('want',want);
-  $('lakhs').textContent=want.budget?`${rs(want.budget)} (${num(want.budget/1e5)} lakhs)`:'Type an amount, for example 75 lakhs';
+  $('lakhs').textContent=want.budget?`${num(Math.round(want.budget/1e4)/10)} lakhs`:'';
+  $('quick').innerHTML=[30,50,75,100,150,250].map(l=>`<button data-l="${l}" aria-pressed="${want.budget===l*1e5}">${l} lakhs</button>`).join('');
   const bodies=['Hatchback','Saloon','SUV / 4x4','MPV','Station wagon'].filter(b=>cars.some(c=>c.body===b));
-  $('bodies').innerHTML=bodies.length?[['','Any type'],...bodies.map(b=>[b,b])].map(([v,l])=>`<button data-body="${esc(v)}" aria-pressed="${v===want.body}">${esc(l)}</button>`).join(''):'';
+  $('bodies').innerHTML=bodies.length?[['','Any'],...bodies.map(b=>[b,b])].map(([v,l])=>`<button data-body="${esc(v)}" aria-pressed="${v===want.body}">${shape(v)}${esc(l)}</button>`).join(''):'';
   const my=++pickTurn,best=want.budget?pick(cars,want):[],buys=want.budget?moneyBuys(cars,want).slice(0,8):[];
-  $('buys').innerHTML=buys.length?`<table><tr><th>Car</th><th>Usual year</th><th class="wide">Usual km</th><th>Loses a year</th><th class="wide">Cars at this price</th></tr>${buys.map(b=>`<tr><td><a href="#${esc(b.key)}">${esc(b.name)}</a></td><td>${b.year||'-'}</td><td class="wide">${b.km==null?'-':num(b.km)}</td><td>${b.loss==null?'Not clear':pct(b.loss)}</td><td class="wide">${b.n}</td></tr>`).join('')}</table>`:'<p class="empty">Not enough cars near this price. Try a different amount or fewer filters.</p>';
-  if(!best.length){$('picks').innerHTML='<p class="empty" style="grid-column:1/-1">No car passes our checks for this choice. Try a higher amount or fewer filters.</p>';return}
-  const draw=full=>$('picks').innerHTML=best.map((c,i)=>{const url=carUrl(c.key,c.id);return `<article class="car">${photo(full?.[i],c.title)}<div class="body"><div class="price">${rs(c.price)}</div><a class="name" href="${url}">${esc(c.title)}</a><p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition):''}</p>${meter(c)}${reasons(c)}<div class="acts"><a class="btn" href="${url}">Details</a>${cmpBtn(c.key,c.id)}</div></div></article>`}).join('');
+  $('buys').innerHTML=buys.length?`<table><tr><th>Car</th><th>Usual year</th><th class="wide">Usual km</th><th>Resale</th><th class="wide">For sale</th></tr>${buys.map(b=>`<tr><td><a href="#${esc(b.key)}">${esc(b.name)}</a></td><td>${b.year||'-'}</td><td class="wide">${b.km==null?'-':num(Math.round(b.km/1e3)*1e3)}</td><td>${keepTag(b.loss)}</td><td class="wide">${b.n}</td></tr>`).join('')}</table>`:'<p class="empty">Not many cars near this price. Try another amount or fewer choices.</p>';
+  if(!best.length){$('picks').innerHTML='<p class="empty" style="grid-column:1/-1">No good match yet. Try a little more money or fewer choices.</p>';return}
+  const draw=full=>$('picks').innerHTML=best.map((c,i)=>{const url=carUrl(c.key,c.id);return `<article class="car"><a class="pic" href="${url}" tabindex="-1">${photo(full?.[i],c.title)}${priceTag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(c.price)}</div><p class="soft">${kms(c.km)}, ${esc(c.town)}${c.condition&&c.condition!=='Used'?', '+esc(c.condition.toLowerCase()):''}</p>${reasons(c)}<div class="acts"><a class="btn" href="${url}">See this car</a>${cmpBtn(c.key,c.id)}</div></div></article>`}).join('');
   draw();
   const full=await Promise.all(best.map(c=>modelFile(info.get(c.key)).then(d=>d.cars.find(x=>x.id===c.id)).catch(()=>null)));
   if(my===pickTurn)draw(full);
 }
 function keeps(){
   const all=[...info.values()].filter(m=>m.loss!=null&&m.n>=20).sort((a,b)=>a.loss-b.loss);
-  $('keeps').innerHTML=`<table><tr><th>Car</th><th>Loses a year</th><th class="wide">Average today</th><th>Rs 10M becomes, in 3 years</th></tr>${all.slice(0,keepRows).map(m=>`<tr><td><a href="#${esc(m.key)}">${esc(m.name)}</a></td><td>${pct(m.loss)}</td><td class="wide">${rs(m.avg)}</td><td>${rs(Math.round(100*(1-m.loss)**3)*1e5)}</td></tr>`).join('')}</table>`;
+  $('keeps').innerHTML=`<table><tr><th>Car</th><th class="wide">Resale</th><th>Loses a year</th><th class="wide">Average price</th><th>Rs 10M after 3 years</th></tr>${all.slice(0,keepRows).map(m=>`<tr><td><a href="#${esc(m.key)}">${esc(m.name)}</a></td><td class="wide">${keepTag(m.loss)}</td><td>${pct(m.loss)}</td><td class="wide">${about(m.avg)}</td><td>${(10*(1-m.loss)**3).toFixed(1)}M</td></tr>`).join('')}</table>`;
   $('morekeeps').hidden=all.length<=keepRows;
 }
 function home(){
   const my=mine.map(k=>info.get(k)).filter(Boolean);
-  $('mine').innerHTML=my.length?my.map(m=>`<a class="follow" href="#${esc(m.key)}"><b>${esc(m.name)}</b><div class="price">${rs(m.avg)}</div><div class="soft">average of ${m.n} for sale</div><div class="soft">Cheapest ${rs(m.min)}</div>${m.drops?`<span class="tag">${m.drops} price drop${m.drops>1?'s':''} this week</span>`:''}</a>`).join(''):'<p class="soft" style="grid-column:1/-1">No trackers yet. Find a car below and press Follow.</p>';
+  $('mine').innerHTML=my.length?my.map(m=>`<a class="follow" href="#${esc(m.key)}"><b>${esc(m.name)}</b><div class="price">${about(m.avg)}</div><div class="soft">average of ${m.n} for sale</div><div class="soft">Cheapest ${rs(m.min)}</div>${m.drops?`<span class="tag">${m.drops} price drop${m.drops>1?'s':''} this week</span>`:''}</a>`).join(''):'<p class="empty">Nothing here yet. Open <a href="#all-cars">All cars</a> and press Follow on a car you like.</p>';
   const q=$('q').value.trim().toLowerCase(),b=$('brand').value;
   const hit=models.filter(m=>(!b||m.brand===b)&&m.name.toLowerCase().includes(q)).sort((x,y)=>y.n-x.n);
-  $('models').innerHTML=hit.length?`<table><tr><th>Car</th><th>For sale</th><th>Average</th><th class="wide">Cheapest</th><th class="wide">Loses a year</th><th></th></tr>${hit.slice(0,rows).map(m=>`<tr><td><a href="#${esc(m.key)}">${esc(m.name)}</a></td><td>${m.n}</td><td>${m.avg?rs(m.avg):'-'}</td><td class="wide">${m.min?rs(m.min):'-'}</td><td class="wide">${m.loss==null?'Not clear':pct(m.loss)}</td><td><button data-follow="${esc(m.key)}" class="${follows(m.key)?'on':''}" aria-label="${follows(m.key)?'Stop following':'Follow'} ${esc(m.name)}">${follows(m.key)?'Following':'Follow'}</button></td></tr>`).join('')}</table>`:'<p class="empty">No car matches that search.</p>';
+  $('models').innerHTML=hit.length?`<table><tr><th>Car</th><th>For sale</th><th>Average</th><th class="wide">Cheapest</th><th class="wide">Resale</th><th></th></tr>${hit.slice(0,rows).map(m=>`<tr><td><a href="#${esc(m.key)}">${esc(m.name)}</a></td><td>${m.n}</td><td>${m.avg?about(m.avg):'-'}</td><td class="wide">${m.min?rs(m.min):'-'}</td><td class="wide">${keepTag(m.loss)}</td><td><button data-follow="${esc(m.key)}" class="${follows(m.key)?'on':''}" aria-label="${follows(m.key)?'Stop following':'Follow'} ${esc(m.name)}">${follows(m.key)?'Following':'Follow'}</button></td></tr>`).join('')}</table>`:'<p class="empty">No car matches that search.</p>';
   $('moremodels').hidden=hit.length<=rows;
 }
 
@@ -85,8 +95,8 @@ const now=c=>c.prices.at(-1)?.p, change=c=>c.prices.length>1?now(c)-c.prices.at(
 const live=()=>data.cars.filter(c=>!c.removed);
 function tag(c){
   if(c.removed) return `<span class="tag new">Removed, last seen ${date(c.lastSeen)}</span>`;
-  if(c.odd) return '<span class="tag new">Price looks wrong, not counted</span>';
-  return priceTag(byId.get(c.id))+(change(c)?`<span class="tag ${change(c)>0?'up':''}">${change(c)>0?'Price up':'Price down'} ${rs(Math.abs(change(c)))}</span>`:'');
+  if(c.odd) return '<span class="tag new">Price looks wrong</span>';
+  return priceTag(byId.get(c.id));
 }
 function history(c,meta){
   if(c.prices.length<2) return '';
@@ -97,7 +107,7 @@ function history(c,meta){
 }
 function card(c){
   const url=carUrl(meta.key,c.id);
-  return `<article class="car ${c.removed?'gone':''}">${photo(c,c.title)}<div class="body"><div class="price">${rs(now(c))}</div><a class="name" href="${url}">${esc(c.title)}</a><p class="soft">${kms(c.km)}, ${esc(c.town)}</p><p class="soft">Posted ${date(c.posted)}${c.shop?' by '+esc(c.shop):''}</p>${tag(c)}${history(c,meta)}<div class="acts"><a class="btn" href="${url}">Details</a>${c.removed||c.odd?'':cmpBtn(meta.key,c.id)}</div></div></article>`;
+  return `<article class="car ${c.removed?'gone':''}"><a class="pic" href="${url}" tabindex="-1">${photo(c,c.title)}${tag(c)}</a><div class="body"><a class="name" href="${url}">${esc(c.title)}</a><div class="price">${rs(now(c))}</div><p class="soft">${kms(c.km)}, ${esc(c.town)}</p>${change(c)&&!c.removed?`<ul class="why"><li class="${change(c)>0?'ask-why':''}">Price ${change(c)>0?'up':'down'} ${rs(Math.abs(change(c)))}</li></ul>`:''}<div class="acts"><a class="btn" href="${url}">See this car</a>${c.removed||c.odd?'':cmpBtn(meta.key,c.id)}</div></div></article>`;
 }
 const groups={sale:()=>live(),changes:()=>data.cars.filter(c=>c.prices.length>1),removed:()=>data.cars.filter(c=>c.removed)};
 function list(){
@@ -135,10 +145,10 @@ function chart(){
 function resalePanel(){
   const y=(meta.years||[]).slice(0,16),top=Math.max(...y.map(x=>x[1]));
   $('resale').hidden=!y.length;
-  $('resale').innerHTML=`<h2>Resale value</h2><p class="lead" style="margin:6px 0 14px">${meta.loss==null?'The prices by year do not show a clear pattern, so we cannot give a yearly number for this car.':`Loses about <strong>${pct(meta.loss)}</strong> a year. A car worth ${rs(meta.avg)} today may sell for about ${rs(Math.round(meta.avg*(1-meta.loss)**3/1e4)*1e4)} in 3 years, if the market stays the same.`} The bars show the middle asking price for each model year.</p>${y.map(([a,p,n])=>`<div class="yr"><span>${a}</span><i style="width:${p/top*100}%"></i><span>${rs(p)}<br><small class="soft">${n} car${n>1?'s':''}</small></span></div>`).join('')}`;
+  $('resale').innerHTML=`<h2>Resale value</h2><p class="lead" style="margin:6px 0 14px">${meta.loss==null?'The prices by year do not show a clear pattern, so we cannot give a yearly number for this car.':`Loses about <strong>${pct(meta.loss)}</strong> a year. A car worth ${about(meta.avg)} today may sell for about ${rs(Math.round(meta.avg*(1-meta.loss)**3/1e4)*1e4)} in 3 years, if the market stays the same.`} The bars show the middle asking price for each model year.</p>${y.map(([a,p,n])=>`<div class="yr"><span>${a}</span><i style="width:${p/top*100}%"></i><span>${rs(p)} <small class="soft">${n} car${n>1?'s':''}</small></span></div>`).join('')}`;
 }
 function model(){
-  $('stats').innerHTML=[['Cars for sale now',meta.n,'main'],['Average price',rs(meta.avg)],['Cheapest',rs(meta.min)],['Loses a year',meta.loss==null?'Not clear':pct(meta.loss)],['Price drops, last 7 days',meta.drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('stats').innerHTML=[['Cars for sale now',meta.n,'main'],['Average price',about(meta.avg)],['Cheapest',rs(meta.min)],['Loses a year',meta.loss==null?'Not clear':pct(meta.loss)],['Price drops, last 7 days',meta.drops]].map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   const u=a=>[...new Set(a)].filter(Boolean).sort();
   fill('year','Any year',u(data.cars.map(c=>c.year)).reverse().map(y=>[y,y]));
   fill('town','Any town',u(data.cars.map(c=>c.town)).map(t=>[t,t]));
@@ -163,31 +173,36 @@ function one(id){
   ask.push('Match the chassis and engine numbers with the registration book (CR).','Ask if there is a lease or loan on the car, and how many owners it had.','See the service records and check when the next big service is due.','Start the engine cold, then drive it. Listen for noise and watch for smoke.','Pay a mechanic you trust to inspect it before you pay any advance.');
   const near=f?cars.filter(x=>x.key===meta.key&&x.id!==id&&['below','fair'].includes(verdict(x))&&Math.abs(x.year-c.year)<=2).sort((a,b)=>Math.abs(a.price-f.price)-Math.abs(b.price-f.price)).slice(0,5):[];
   const y3=f?costOf3Years(f,f.loss):null;
-  $('one').innerHTML=`<div class="two"><div class="hero">${photo(c,c.title)}</div><div class="panel"><div class="bigprice">${rs(now(c))}</div>${c.removed||c.odd?tag(c):priceTag(f)}${f?.fair?meter(f):'<p class="soft" style="margin:10px 0">Not enough similar cars to work out a fair price.</p>'}<dl class="facts" style="margin-top:16px">${facts.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="acts"><a class="btn primary" href="${adUrl(c)}" target="_blank" rel="noopener">Open on ikman</a>${sale&&!c.odd?cmpBtn(meta.key,id):''}</div></div></div>
-  <div class="two"><div class="panel"><h2>If you sell it later</h2>${y3!=null?`<dl class="facts"><dt>You pay</dt><dd>${rs(f.price)}</dd>${[1,2,3].map(n=>`<dt>May sell for after ${n} year${n>1?'s':''}</dt><dd>${rs(worthIn(f,f.loss,n))}</dd>`).join('')}<dt>Likely loss in 3 years</dt><dd>${y3>0?rs(y3):'Very little'}</dd></dl><p class="soft" style="margin-top:12px;font-size:13px">An estimate from what older ${esc(meta.name)} cars ask today. It does not include repairs, and the market can change.</p>`:'<p class="soft">There is no clear resale pattern for this car, so we do not want to guess.</p>'}</div>
+  $('one').innerHTML=`<div class="two"><div class="shot">${photo(c,c.title)}</div><div class="buy"><div class="bigprice">${rs(now(c))}</div>${c.removed||c.odd?tag(c):`<p class="verdict">${verdictLine(f)}</p>`}${f?.fair?meter(f):'<p class="soft" style="margin:10px 0">Not enough similar cars to work out a fair price.</p>'}<dl class="facts" style="margin:18px 0">${facts.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><div class="acts"><a class="btn primary" href="${adUrl(c)}" target="_blank" rel="noopener">Open on ikman</a>${sale&&!c.odd?cmpBtn(meta.key,id):''}</div></div></div>
+  <div class="two"><div class="panel"><h2>If you sell it later</h2>${y3!=null?`<dl class="facts"><dt>You pay</dt><dd>${rs(f.price)}</dd>${[1,2,3].map(n=>`<dt>May sell for after ${n} year${n>1?'s':''}</dt><dd>${rs(Math.min(f.price,worthIn(f,f.loss,n)))}</dd>`).join('')}<dt>Likely loss in 3 years</dt><dd>${y3>0?rs(y3):'Very little'}</dd></dl><p class="soft" style="margin-top:12px;font-size:13px">An estimate from what older ${esc(meta.name)} cars ask today. It does not include repairs, and the market can change.</p>`:'<p class="soft">There is no clear resale pattern for this car, so we do not want to guess.</p>'}</div>
   <div class="panel"><h2>Talking about the price</h2>${f?.fair&&sale?`<p>A first offer you can try: <strong>${rs(firstOffer(f))}</strong></p><p class="soft" style="margin-top:8px">This is 5% under the ${f.price<f.fair?'asking':'fair'} price, a simple starting point. Lower it if the inspection finds problems.</p>`:'<p class="soft">We need a fair price before we can suggest an offer.</p>'}${history(c,meta)||`<p class="soft" style="margin-top:12px">No price change seen since ${date(c.prices[0]?.t||meta.since)}.</p>`}</div></div>
-  <div class="panel" style="margin-bottom:32px"><h2 style="margin-bottom:12px">Before you buy</h2><ul class="checks">${ask.map(t=>`<li>${t}</li>`).join('')}</ul></div>
-  ${near.length?`<h2 class="sec">Similar cars, not above the fair price</h2><div class="models"><table><tr><th>Car</th><th class="wide">Km</th><th>Price</th><th class="wide">Fair price</th><th></th></tr>${near.map(x=>`<tr><td><a href="${carUrl(x.key,x.id)}">${esc(x.title)}</a></td><td class="wide">${kms(x.km)}</td><td>${rs(x.price)}</td><td class="wide">${rs(x.fair)}</td><td>${cmpBtn(x.key,x.id)}</td></tr>`).join('')}</table></div>`:''}`;
+  <div class="panel" style="margin-bottom:32px"><h2 style="margin-bottom:16px">Before you buy</h2><ul class="checks">${ask.map(t=>`<li><label><input type="checkbox">${t}</label></li>`).join('')}</ul></div>
+  ${near.length?`<div class="blockhead" style="margin-top:56px"><h2>Similar cars at a good or fair price</h2></div><div class="models"><table><tr><th>Car</th><th class="wide">Km</th><th>Price</th><th class="wide">Fair price</th><th></th></tr>${near.map(x=>`<tr><td><a href="${carUrl(x.key,x.id)}">${esc(x.title)}</a></td><td class="wide">${kms(x.km)}</td><td>${rs(x.price)}</td><td class="wide">${rs(x.fair)}</td><td>${cmpBtn(x.key,x.id)}</td></tr>`).join('')}</table></div>`:''}`;
 }
 
 // ---- Compare
 async function compare(){
   const got=(await Promise.all(cmp.map(async({key,id})=>{const m=info.get(key);if(!m)return null;const c=(await modelFile(m)).cars.find(x=>x.id===id);return c&&{c,f:byId.get(id)||{price:now(c),year:c.year},m,id}}))).filter(Boolean);
-  if(!got.length)return '<p class="empty">No cars chosen yet. Press Compare on two or three cars.</p>';
+  if(!got.length)return '<p class="empty">No cars chosen yet. Press Compare on two or three cars you like.</p>';
   const row=(name,val,show,best)=>{const v=got.map(val),ok=v.filter(x=>x!=null),b=best&&ok.length>1&&new Set(ok).size>1?best(...ok):null;return `<tr><th scope="row">${name}</th>${v.map(x=>`<td><span class="${x!=null&&x===b?'best':''}">${x==null?'Not known':show(x)}</span></td>`).join('')}</tr>`},lo=Math.min,hi=Math.max;
-  return `<div class="panel cmpwrap"><table class="cmp"><tr><td></td>${got.map(({c,m,id})=>`<td>${photo(c,c.title)}<p style="margin:8px 0"><a class="name" href="${carUrl(m.key,id)}">${esc(c.title)}</a></p><button data-remove="${esc(id)}">Remove</button></td>`).join('')}</tr>
-  ${row('Asking price',g=>g.f.price,rs,lo)}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>worthIn(g.f,g.f.loss,3),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
+  return `<div class="cmpwrap"><table class="cmp"><tr><td></td>${got.map(({c,m,id})=>`<td>${photo(c,c.title)}<p style="margin:8px 0"><a class="name" href="${carUrl(m.key,id)}">${esc(c.title)}</a></p><button data-remove="${esc(id)}">Remove</button></td>`).join('')}</tr>
+  ${row('Asking price',g=>g.f.price,rs,lo)}${row('Fair price',g=>g.f.fair||null,rs)}${row('Against fair price',g=>g.f.fair?Math.round(deal(g.f)*100):null,d=>d===0?'Same':`${Math.abs(d)}% ${d>0?'below':'above'}${d>15?' (find out why)':''}`)}${row('Model loses a year',g=>g.f.loss??null,pct,lo)}${row('May sell for in 3 years',g=>g.f.loss==null||!g.f.fair?null:Math.min(g.f.price,worthIn(g.f,g.f.loss,3)),rs)}${row('Likely loss in 3 years',g=>costOf3Years(g.f,g.f.loss),x=>x>0?rs(x):'Very little',lo)}${row('Year',g=>g.c.year,String,hi)}${row('Km',g=>g.c.km,kms,lo)}${row('On sale for',g=>g.c.removed?null:daysOnSale(g.c),d=>d+' days')}${row('Type',g=>g.c.body||null,esc)}${row('Condition',g=>g.c.condition||null,esc)}${row('Town',g=>g.c.town||null,esc)}</table></div>`;
 }
 
 // ---- Pages
-function head(page,title){
-  const t=meta?meta.t:stamp,every=meta?meta.every:1;
-  $('title').textContent=title;document.title=page==='home'?title:title+' | Car Price Tracker';
-  $('last').textContent=meta?`Last check ${ago(t)}. New check every ${every===1?'hour':every+' hours'}.`:`${num(models.reduce((a,m)=>a+m.n,0))} cars for sale on ikman.lk. Last check ${ago(t)}.`;
+const PAGES=['home','keepview','mineview','carsview','car','one','compare'];
+const VIEWS={'resale-value':['keepview','Cars that keep their value','Buy one of these and you lose less when you sell. Worked out from what older years ask today.'],'my-cars':['mineview','My cars','The cars you follow, with the latest prices.'],'all-cars':['carsview','All cars','Choose a car to see every one for sale, and its prices.']};
+function head(page,title,sub){
+  const t=meta?meta.t:stamp,every=meta?meta.every:1,count=num(models.reduce((a,m)=>a+m.n,0));
+  $('title').textContent=title;document.title=page==='home'?'Car Price Tracker':title+' | Car Price Tracker';
+  $('last').textContent=sub||(page==='car'?`${num(meta.n)} for sale, average ${about(meta.avg)}. Checked ${ago(t)}.`:page==='one'?`Checked ${ago(t)}.`:'');
+  $('homelast').textContent=`We compared ${count} cars on ikman.lk, ${ago(t)}.`;
   $('late').hidden=Date.now()-new Date(t)<every*3*36e5;
   $('late').textContent=`The check is late. These prices are from ${time(t)}.`;
-  for(const p of ['home','car','one','compare'])$(p).hidden=p!==page;
-  $('back').hidden=page==='home';$('back').href=page==='one'?'#'+meta.key:'#';$('back').textContent=page==='one'?'All '+meta.name+' cars':'Home';
+  for(const p of PAGES)$(p).hidden=p!==page;
+  $('pagehead').hidden=page==='home';
+  $('back').hidden=!['car','one','compare'].includes(page);$('back').href=page==='one'?'#'+meta.key:page==='car'?'#all-cars':'#';$('back').textContent=page==='one'?'All '+meta.name+' cars':page==='car'?'All cars':'Find a car';
+  for(const a of $('nav').children)a.dataset.nav===page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   $('followbtn').hidden=page!=='car';
   if(meta){const f=follows(meta.key);$('followbtn').textContent=f?'Following':'Follow';$('followbtn').className=f?'on':'primary'}
   tray();
@@ -213,12 +228,12 @@ async function load(move){
       if(other){tab='sale';shown=60;for(const i of['year','max','km','town'])$(i).value=''}
       if(id){one(id);head('one',d.cars.find(x=>x.id===id)?.title||m.name)}else{head('car',m.name);model()}
     }else{
-      meta=data=null;head('home','Car Price Tracker');
+      const v=VIEWS[key]||['home',''];meta=data=null;head(...v);
       fill('brand','All brands',[...new Set(models.map(m=>m.brand))].sort().map(x=>[x,x]));
       fill('ftown','Any town',[...new Set(cars.map(c=>c.town))].filter(Boolean).sort().map(x=>[x,x]));
       if(document.activeElement!==$('budget'))$('budget').value=want.budget?num(want.budget):'';
-      $('fkm').value=want.km||'';$('ftown').value=want.town;$('fcond').value=want.condition;
-      advise();keeps();home();
+      $('fkm').value=want.km||'';$('ftown').value=want.town;$('fcond').value=want.condition;if(want.km||want.town||want.condition)$('filters').open=true;
+      if(v[0]==='home')advise();keeps();home();
     }
     if(move)scrollTo(0,0);
   }catch(e){console.error(e);if(my===turn){$('late').hidden=false;$('late').textContent='Could not load the prices. Please refresh the page.';if(!stamp)$('last').textContent=''}}
@@ -228,6 +243,7 @@ async function load(move){
 let typing;
 $('budget').oninput=()=>{want.budget=readBudget($('budget').value);clearTimeout(typing);typing=setTimeout(advise,250)};
 $('budget').onchange=()=>{if(want.budget)$('budget').value=num(want.budget)};
+$('quick').onclick=e=>{const b=e.target.closest('[data-l]');if(b){want.budget=b.dataset.l*1e5;$('budget').value=num(want.budget);advise();$('quick').querySelector(`[data-l="${b.dataset.l}"]`).focus()}};
 $('bodies').onclick=e=>{const b=e.target.closest('[data-body]');if(b){want.body=b.dataset.body;advise();[...$('bodies').children].find(x=>x.dataset.body===want.body)?.focus()}};
 $('fkm').onchange=()=>{want.km=+$('fkm').value;advise()};$('ftown').onchange=()=>{want.town=$('ftown').value;advise()};$('fcond').onchange=()=>{want.condition=$('fcond').value;advise()};
 $('morekeeps').onclick=()=>{keepRows+=20;keeps()};
@@ -239,8 +255,8 @@ $('moremodels').onclick=()=>{rows+=50;home()};
 $('q').oninput=$('brand').onchange=()=>{rows=25;home()};
 $('models').onclick=e=>{const b=e.target.closest('[data-follow]');if(b){const k=b.dataset.follow;toggle(k);home();$('models').querySelector(`[data-follow="${k}"]`)?.focus()}};
 $('followbtn').onclick=()=>{toggle(meta.key);head('car',meta.name)};
-const label=()=>$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';
-$('theme').onclick=()=>{const r=document.documentElement;localStorage.theme=r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';label()};label();
+const label=()=>$('theme').textContent=document.documentElement.dataset.theme==='dark'?'Use light colours':'Use dark colours';
+$('theme').onclick=()=>{const r=document.documentElement;localStorage.look=r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';label()};label();
 let w=innerWidth;addEventListener('resize',()=>{if(!$('car').hidden&&data&&innerWidth!==w){w=innerWidth;chart()}});
 addEventListener('hashchange',()=>load(true));
 load();setInterval(()=>load(),3e5);

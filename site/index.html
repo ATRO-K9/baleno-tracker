@@ -4,47 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Car Price Tracker</title>
-<meta name="description" content="Find the best value car for your money in Sri Lanka: fair prices, resale value and price history for cars on ikman.lk.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23257de0'/><path d='M6 11l7 6 5-4 8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="description" content="Find a good car for your money in Sri Lanka: fair prices, resale value and price history for cars on ikman.lk.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='10' fill='%2312523f'/><path d='M6 21v-4l4-1 4-5h8l4 5 3 1v4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='11.500' cy='22' r='2.600' fill='white'/><circle cx='23.500' cy='22' r='2.600' fill='white'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.look||'light'}catch{}</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body><div class="wrap">
-<header><div><a class="back" id="back" href="#" hidden>Home</a><h1 id="title">Car Price Tracker</h1><p class="soft" id="last">Loading…</p></div><div class="headbtns"><button id="followbtn" hidden></button><button id="theme">Dark mode</button></div></header>
+<body>
+<header class="topbar"><div class="wrap">
+ <a class="brand" href="#"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--brand)"/><path d="M6 21v-4l4-1 4-5h8l4 5 3 1v4" fill="none" stroke="var(--brand-ink)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.500" cy="22" r="2.600" fill="var(--brand-ink)"/><circle cx="23.500" cy="22" r="2.600" fill="var(--brand-ink)"/></svg>Car Price Tracker</a>
+ <nav id="nav" aria-label="Main"><a href="#" data-nav="home">Find a car</a><a href="#resale-value" data-nav="keepview">Resale</a><a href="#my-cars" data-nav="mineview">My cars</a><a href="#all-cars" data-nav="carsview">All cars</a></nav>
+</div></header>
 <main>
-<p class="late" id="late" hidden></p>
+<div class="wrap"><p class="late" id="late" hidden></p></div>
+
 <div id="home" hidden>
- <section class="ask"><h2><label for="budget">How much can you spend?</label></h2>
-  <div class="money"><input id="budget" inputmode="numeric" autocomplete="off"><span class="soft" id="lakhs"></span></div>
-  <div class="chips" id="bodies" role="group" aria-label="Type of car"></div>
-  <div class="bar"><select id="fkm" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="ftown" aria-label="Town"></select><select id="fcond" aria-label="Condition"><option value="">Any condition</option><option>Used</option><option>Reconditioned</option><option>Brand New</option><option value="Import">Import or pre-order</option></select></div></section>
- <section class="block"><h2 class="sec">Best value for your money</h2><p class="lead">Chosen by price against the fair price, how well the model keeps its value, and km. An ad cannot show accidents or engine problems, so always have the car inspected.</p><div class="grid" id="picks"></div></section>
- <section class="block"><h2 class="sec">What your money usually buys</h2><div class="models" id="buys"></div></section>
- <section class="block"><h2 class="sec">Cars that keep their value best</h2><p class="lead">How much less each older year asks today. With a low number, you lose less when you sell.</p><div class="models" id="keeps"></div><button class="more" id="morekeeps">Show more</button></section>
- <section class="block"><h2 class="sec">My trackers</h2><div class="grid" id="mine"></div></section>
- <section class="block"><h2 class="sec">All cars</h2>
-  <div class="bar"><select id="brand" aria-label="Brand"></select><input id="q" type="search" placeholder="Search, for example Aqua" aria-label="Search models"></div>
-  <div class="models" id="models"></div><button class="more" id="moremodels">Show more models</button></section>
+ <section class="intro"><div class="wrap">
+  <h1>Find a good car for your money</h1>
+  <p class="sub" id="homelast"></p>
+  <div class="ask">
+   <label class="big" for="budget">How much can you spend?</label>
+   <div class="money"><b>Rs</b><input id="budget" inputmode="numeric" autocomplete="off"><span id="lakhs"></span></div>
+   <div class="chips" id="quick" role="group" aria-label="Common budgets"></div>
+   <div class="types" id="bodies" role="group" aria-label="Type of car"></div>
+   <details id="filters"><summary>More choices</summary><div class="bar"><select id="fkm" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="ftown" aria-label="Town"></select><select id="fcond" aria-label="Condition"><option value="">Any condition</option><option>Used</option><option>Reconditioned</option><option>Brand New</option><option value="Import">Import or pre-order</option></select></div></details>
+  </div></div></section>
+ <div class="wrap">
+  <section class="block"><div class="blockhead"><h2>Our picks for you</h2><p>Good prices, on models that keep their value. Always have a car inspected before you pay.</p></div><div class="grid" id="picks"></div></section>
+  <section class="block"><div class="blockhead"><h2>What this money usually buys</h2></div><div class="models" id="buys"></div></section>
+ </div>
 </div>
+
+<div class="wrap">
+<div class="pagehead" id="pagehead" hidden><div><a class="back" id="back" href="#" hidden></a><h1 id="title"></h1><p id="last"></p></div><button id="followbtn" hidden></button></div>
+
+<div id="keepview" hidden><div class="models" id="keeps"></div><button class="more" id="morekeeps">Show more</button></div>
+<div id="mineview" hidden><div class="grid" id="mine"></div></div>
+<div id="carsview" hidden>
+ <div class="bar"><input id="q" type="search" placeholder="Type a car, for example Aqua" aria-label="Search cars"><select id="brand" aria-label="Brand"></select></div>
+ <div class="models" id="models"></div><button class="more" id="moremodels">Show more</button>
+</div>
+
 <div id="car" hidden>
-<section class="top">
- <dl class="panel stats" id="stats"></dl>
- <div class="panel"><h2>Average asking price</h2><div id="chart"></div><details><summary>Show as a table</summary><div id="table"></div></details></div>
-</section>
-<section class="panel" id="resale" style="margin-bottom:32px"></section>
-<div class="bar">
  <div class="tabs" role="tablist" id="tabs"></div>
- <select id="year" aria-label="Year"></select><select id="max" aria-label="Highest price"></select><select id="km" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="town" aria-label="Town"></select><select id="sort" aria-label="Sort"><option value="deal">Best against fair price</option><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="drop">Biggest price drop</option><option value="km">Lowest km</option></select>
-</div>
-<section class="grid" id="list"></section><button class="more" id="morecars">Show more cars</button>
+ <div class="bar"><select id="year" aria-label="Year"></select><select id="max" aria-label="Highest price"></select><select id="km" aria-label="Highest km"><option value="">Any km</option><option value="30000">Up to 30,000 km</option><option value="60000">Up to 60,000 km</option><option value="80000">Up to 80,000 km</option><option value="100000">Up to 100,000 km</option><option value="130000">Up to 130,000 km</option></select><select id="town" aria-label="Town"></select><select id="sort" aria-label="Sort"><option value="deal">Best price first</option><option value="cheap">Cheapest first</option><option value="new">Newest first</option><option value="drop">Biggest price drop</option><option value="km">Lowest km</option></select></div>
+ <section class="grid" id="list"></section><button class="more" id="morecars">Show more cars</button>
+ <section class="block"><div class="blockhead"><h2>Prices and resale</h2></div>
+  <div class="top"><dl class="panel stats" id="stats"></dl><div class="panel"><h2>Average asking price</h2><div id="chart"></div><details><summary>Show as a table</summary><div id="table"></div></details></div></div>
+  <div class="panel" id="resale"></div></section>
 </div>
 <div id="one" hidden></div>
 <div id="compare" hidden></div>
-</main>
-<footer>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale numbers compare what older model years ask today, and the market can change. Prices that look wrong are left out. My trackers and Compare are saved only in this browser. This site is not connected to ikman.lk.</footer>
 </div>
+</main>
+<footer><div class="wrap foot"><details><summary>How we work out the numbers</summary><p>All numbers come from asking prices on ikman.lk, not final sale prices. The fair price is an estimate from similar cars: same model, close year, km and edition. For half of the cars it is within about 4% of the asking price. Resale compares what older model years ask today, and the market can change. Prices that look wrong are left out. My cars and Compare are saved only in this browser. This site is not connected to ikman.lk.</p></details><button class="quiet" id="theme"></button></div></footer>
 <div id="tray" hidden></div>
 <script type="module" src="app.js"></script>
 </body></html>
