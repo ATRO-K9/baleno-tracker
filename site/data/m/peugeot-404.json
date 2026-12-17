@@ -1,4 +1,4 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1300000}],"id":"6af171cf51ff235d0efe6365","title":"Peugeot 404 1968","slug":"peugeot-404-1968-for-sale-jaffna","year":1968,"km":150000,"town":"Jaffna","shop":"","photo":"8bfdd807-36db-4722-9c99-c1d2dfb45efa","posted":"2026-11-09T07:10:07.000Z","body":"Saloon","condition":"Used"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1950000}],"id":"6ae753fe35492999d1e5f877","title":"Peugeot 404 1974","slug":"peugeot-404-good-1974-for-sale-trincomalee","year":1974,"km":36000,"town":"Trincomalee","shop":"","photo":"f783cf1e-1ef3-4e78-ad2a-5b32406e5d5f","posted":"2026-11-01T15:00:14.000Z","body":"Saloon","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1625000,"min":1300000}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1625000,"min":1300000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":1625000,"min":1300000}]}

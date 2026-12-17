@@ -1,4 +1,4 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2875000}],"id":"6b0a74793a4b1547715e373f","title":"Toyota Caldina 1996","slug":"toyota-caldina-1996-for-sale-kegalle","year":1996,"km":232000,"town":"Kegalle","shop":"","photo":"3bbcceba-9def-4d2f-b277-31f09b5c1f22","posted":"2026-11-28T06:28:09.000Z","body":"Station wagon","condition":"Used"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2650000}],"id":"6af5c37c538513be61250a15","title":"Toyota Caldina 1997","slug":"toyota-caldina-1997-for-sale-kegalle-1","year":1997,"km":243600,"town":"Kegalle","shop":"","photo":"9b63866e-7efb-495c-a1c0-49a7c4c25005","posted":"2026-11-12T13:47:40.000Z","body":"Station wagon","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":2762500,"min":2650000}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":2762500,"min":2650000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":2762500,"min":2650000}]}
