@@ -1,3 +1,4 @@
 {"cars":[
-{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1850000}],"id":"6ae404b0b50d1f9afcd1fcaa","title":"Daihatsu F50 1980","slug":"daihatsu-f50-1980-for-sale-colombo","year":1980,"km":180000,"town":"Colombo","shop":"","photo":"95bd5c73-4a78-48eb-8361-ed370aba7e3e","posted":"2026-10-30T02:45:04.000Z","body":"SUV / 4x4","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":1850000,"min":1850000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":1850000,"min":1850000}]}
+{"prices":[{"t":"2026-12-16T09:59:10.975Z","p":1850000}],"id":"6ae404b0b50d1f9afcd1fcaa","title":"Daihatsu F50 1980","slug":"daihatsu-f50-1980-for-sale-colombo","year":1980,"km":180000,"town":"Colombo","shop":"","photo":"95bd5c73-4a78-48eb-8361-ed370aba7e3e","posted":"2026-10-30T02:45:04.000Z","body":"SUV / 4x4","condition":"Used"},
+{"prices":[{"t":"2026-12-18T19:07:19.642Z","p":2250000}],"id":"6b256d23c2a45d201e173700","title":"Daihatsu F50 1983","slug":"daihatsu-f50-1983-for-sale-gampaha","year":1983,"km":400000,"town":"Gampaha","body":"SUV / 4x4","condition":"Used","shop":"","photo":"932c8ee0-e0ac-4ecf-8bf9-d3ca1698ccee","posted":"2026-12-18T17:28:03.000Z"}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":1850000,"min":1850000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":1850000,"min":1850000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":2050000,"min":1850000}]}

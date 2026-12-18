@@ -1,4 +1,4 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":4680000}],"id":"6af4b10cd653a8641b46cc8b","title":"Mazda Tribute 2003","slug":"mazda-tribute-2003-for-sale-anuradhapura","year":2003,"km":220962,"town":"Anuradhapura","shop":"","photo":"c6e0f38c-cc2e-425f-afa2-3d81ee7b5e3e","posted":"2026-11-11T18:16:44.000Z","body":"","condition":"Used"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2000000}],"id":"6ae5abb0436b230058bc29de","title":"Mazda Tribute 2003","slug":"mazda-tribute-2003-for-sale-gampaha","year":2003,"km":160000,"town":"Gampaha","shop":"","photo":"3b781102-4d67-4353-9e98-61d1ceb46bfd","posted":"2026-10-31T08:49:52.000Z","body":"SUV / 4x4","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":3340000,"min":2000000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":3340000,"min":2000000}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":3340000,"min":2000000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":3340000,"min":2000000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":3340000,"min":2000000}]}
