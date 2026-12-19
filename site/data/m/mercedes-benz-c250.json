@@ -1,3 +1,3 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T12:39:00.125Z","p":22000000}],"id":"6b2228b146ba72ad47fd773f","title":"Mercedes Benz C250 AMG Coupe 2016","slug":"mercedes-benz-c250-amg-coupe-2016-for-sale-colombo-4","year":2016,"km":90000,"town":"Colombo","body":"Coupé/Sports","condition":"Used","shop":"Premium Cars (Pvt) Ltd","photo":"6ec60d40-dd91-41f4-ae75-e4d1a2de4933","posted":"2026-12-16T05:59:13.000Z","misses":3,"lastSeen":"2026-12-17T13:07:18.815Z","removed":true}
-],"checks":[{"t":"2026-12-16T12:39:00.125Z","n":1,"avg":22000000,"min":22000000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":22000000,"min":22000000},{"t":"2026-12-18T13:07:17.650Z","n":0,"avg":null,"min":null}]}
+],"checks":[{"t":"2026-12-16T12:39:00.125Z","n":1,"avg":22000000,"min":22000000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":22000000,"min":22000000},{"t":"2026-12-18T13:07:17.650Z","n":0,"avg":null,"min":null},{"t":"2026-12-19T13:07:37.789Z","n":0,"avg":null,"min":null}]}

@@ -1,3 +1,3 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":53000000}],"id":"6acfb2842f89537e2c6e30ab","title":"Lexus IS 300h F Sport Hybrid 2026","slug":"lexus-is-300h-f-sport-hybrid-2026-for-sale-colombo","year":2026,"km":0,"town":"Colombo","shop":"","photo":"5ee4a8fa-8f8c-4937-9fcf-202d4875aceb","posted":"2026-10-14T16:49:08.000Z","body":"Saloon","condition":"Import","misses":3,"lastSeen":"2026-12-17T13:07:18.815Z","removed":true}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":53000000,"min":53000000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":53000000,"min":53000000},{"t":"2026-12-18T13:07:17.650Z","n":0,"avg":null,"min":null}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":1,"avg":53000000,"min":53000000},{"t":"2026-12-17T13:07:18.815Z","n":1,"avg":53000000,"min":53000000},{"t":"2026-12-18T13:07:17.650Z","n":0,"avg":null,"min":null},{"t":"2026-12-19T13:07:37.789Z","n":0,"avg":null,"min":null}]}
