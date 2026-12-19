@@ -1,4 +1,4 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":875000}],"id":"6b150aa56dcceed2e6e4f321","title":"Opel Astra 1996","slug":"opel-astra-1996-for-sale-kegalle","year":1996,"km":252000,"town":"Kegalle","shop":"","photo":"2f775aea-eb4c-4d0f-9447-2e82be5d2de7","posted":"2026-12-06T07:11:33.000Z","body":"Saloon","condition":"Used"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2800000}],"id":"6af3d330b5bfea55b1b16eae","title":"Opel Astra 2002","slug":"opel-astra-2002-for-sale-jaffna","year":2002,"km":160548,"town":"Jaffna","shop":"","photo":"2ce9f089-de3c-449f-bddd-82ba6b46b0f5","posted":"2026-11-11T02:30:08.000Z","body":"Saloon","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1837500,"min":875000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":1837500,"min":875000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":1837500,"min":875000}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":1837500,"min":875000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":1837500,"min":875000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":1837500,"min":875000},{"t":"2026-12-19T19:07:37.646Z","n":2,"avg":1837500,"min":875000}]}

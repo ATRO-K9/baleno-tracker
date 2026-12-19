@@ -1,4 +1,4 @@
 {"cars":[
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":3000000}],"id":"6af672ec2dbeacf19662e2d7","title":"Kia Sephia 2002","slug":"kia-sephia-2002-for-sale-kegalle","year":2002,"km":754685,"town":"Kegalle","shop":"","photo":"b5b7a4ee-2fa1-4756-92f1-b465f4876934","posted":"2026-11-13T02:16:12.000Z","body":"Saloon","condition":"Used"},
 {"prices":[{"t":"2026-12-16T09:59:10.975Z","p":2300000}],"id":"6ae595f186ab1f8af345425e","title":"Kia Sephia 2003","slug":"kia-sephia-2003-for-sale-kilinochchi","year":2003,"km":180000,"town":"Kilinochchi","shop":"","photo":"239a8176-dc45-4bb0-95ef-202df6a10272","posted":"2026-10-31T07:17:05.000Z","body":"Saloon","condition":"Used"}
-],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":2650000,"min":2300000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":2650000,"min":2300000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":2650000,"min":2300000}]}
+],"checks":[{"t":"2026-12-16T09:59:10.975Z","n":2,"avg":2650000,"min":2300000},{"t":"2026-12-17T13:07:18.815Z","n":2,"avg":2650000,"min":2300000},{"t":"2026-12-18T19:07:19.642Z","n":2,"avg":2650000,"min":2300000},{"t":"2026-12-19T19:07:37.646Z","n":2,"avg":2650000,"min":2300000}]}
