@@ -501,7 +501,7 @@
 {"key":"subaru-xv","brand":"Subaru","model":"XV","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":8,"avg":8875000,"min":7900000,"drops":2},
 {"key":"suzuki-a-star","brand":"Suzuki","model":"A-Star","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":9,"avg":4218333,"min":3750000,"drops":1},
 {"key":"suzuki-alto","brand":"Suzuki","model":"Alto","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":312,"avg":4961618,"min":1525000,"drops":7},
-{"key":"suzuki-baleno","brand":"Suzuki","model":"Baleno","every":1,"since":"2026-12-16T08:36:25.559Z","t":"2026-12-26T00:47:21.391Z","n":19,"avg":6954211,"min":3075000,"drops":0},
+{"key":"suzuki-baleno","brand":"Suzuki","model":"Baleno","every":1,"since":"2026-12-16T08:36:25.559Z","t":"2026-12-26T01:47:16.809Z","n":19,"avg":6954211,"min":3075000,"drops":0},
 {"key":"suzuki-celerio","brand":"Suzuki","model":"Celerio","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":51,"avg":5255588,"min":4475000,"drops":2},
 {"key":"suzuki-cultus","brand":"Suzuki","model":"Cultus","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":3,"avg":1891667,"min":1700000,"drops":0},
 {"key":"suzuki-ertiga","brand":"Suzuki","model":"Ertiga","every":6,"since":"2026-12-16T09:59:10.975Z","t":"2026-12-26T01:07:19.386Z","n":1,"avg":6000000,"min":6000000,"drops":0},
