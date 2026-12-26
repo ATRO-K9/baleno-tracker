@@ -1,3 +1,3 @@
 {"cars":[
 {"prices":[{"t":"2026-12-25T13:07:19.371Z","p":3500000}],"id":"6b2e63079affb977ebf136ad","title":"Toyota Platz 2002","slug":"toyota-platz-2002-for-sale-ratnapura","year":2002,"km":180000,"town":"Ratnapura","body":"Saloon","condition":"Used","shop":"","photo":"3f07e6f9-d0c8-4c14-9f6f-ec8cfd3ea7fa","posted":"2026-12-25T12:35:19.000Z"}
-],"checks":[{"t":"2026-12-25T13:07:19.371Z","n":1,"avg":3500000,"min":3500000}]}
+],"checks":[{"t":"2026-12-25T13:07:19.371Z","n":1,"avg":3500000,"min":3500000},{"t":"2026-12-26T13:07:35.595Z","n":1,"avg":3500000,"min":3500000}]}
