@@ -1,3 +1,3 @@
 {"cars":[
-{"prices":[{"t":"2026-12-30T07:07:20.290Z","p":3625000}],"id":"6b346177fdcf2b9f115d65df","title":"Daihatsu Esse G 2010","slug":"daihatsu-esse-g-2010-for-sale-colombo","year":2010,"km":230000,"town":"Colombo","body":"Hatchback","condition":"Used","shop":"","photo":"2cdf1a44-6fa5-4a95-98ee-3532a579ffba","posted":"2026-12-30T01:42:15.000Z"}
+{"prices":[{"t":"2026-12-30T07:07:20.290Z","p":3625000}],"id":"6b346177fdcf2b9f115d65df","title":"Daihatsu Esse G 2010","slug":"daihatsu-esse-g-2010-for-sale-colombo","year":2010,"km":230000,"town":"Colombo","body":"Hatchback","condition":"Used","shop":"","photo":"2cdf1a44-6fa5-4a95-98ee-3532a579ffba","posted":"2026-12-30T01:42:15.000Z","misses":1,"lastSeen":"2026-12-30T07:07:20.290Z"}
 ],"checks":[{"t":"2026-12-30T07:07:20.290Z","n":1,"avg":3625000,"min":3625000}]}
